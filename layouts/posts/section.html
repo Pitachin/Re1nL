@@ -1,0 +1,7 @@
+{{ define "main" }}
+  {{ $pages := .Paginate .RegularPages }}
+  {{ range $index, $article := $pages.Pages }}
+    {{ partial "post.html" (dict "index" $index "ctx" . "page" $article) }}
+  {{ end }}
+  {{ partial "pagination.html" . }}
+{{ end }}

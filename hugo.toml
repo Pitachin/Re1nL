@@ -1,13 +1,80 @@
 baseURL = 'https://pitachin.github.io/Re1nL/'
 defaultContentLanguage = 'zh'
 timeZone = 'America/Toronto'
-theme = 'PaperMod'
+theme = 'reimu'
 
 [params]
 mainSections = ['posts']
-defaultTheme = 'auto'
-showToc = true
-displayFullLangName = true
+author = 'Re1nL'
+email = ''
+banner = 'images/re1nl-snow.png'
+avatar = 're1nl.png'
+cover = 'rgb(29, 26, 40)'
+menu = [
+  { name = 'home', url = '' },
+  { name = 'archives', url = 'archives/' },
+  { name = 'tag', url = 'tags/' },
+  { name = 'search', url = 'search/' },
+]
+
+[params.layout]
+max_width = '1180px'
+
+[params.footer]
+since = 2026
+busuanzi = false
+
+[params.preloader]
+enable = false
+
+[params.firework]
+enable = false
+
+[params.pace]
+enable = false
+
+[params.reimu_cursor]
+enable = false
+
+[params.font]
+enable = false
+
+[params.math.katex]
+enable = false
+
+[params.internal_theme.light]
+'--red-0' = '#a43b70'
+'--red-1' = '#aa3f78'
+'--red-2' = '#bf6596'
+'--red-3' = '#d48eb5'
+'--red-4' = '#e4b3d2'
+'--red-5' = '#f4e9f8'
+'--red-5-5' = '#f8f2fa'
+'--red-6' = '#fbf6fd'
+'--color-red-6-shadow' = 'rgba(113, 70, 148, 0.14)'
+'--color-red-3-shadow' = 'rgba(113, 70, 148, 0.22)'
+
+[params.internal_theme.dark]
+'--red-4' = 'rgba(230, 162, 212, 0.28)'
+'--red-5' = 'rgba(174, 122, 205, 0.17)'
+'--red-5-5' = 'rgba(174, 122, 205, 0.08)'
+'--red-6' = 'rgba(174, 122, 205, 0.19)'
+
+[[module.mounts]]
+source = 'static'
+target = 'static'
+
+[[module.mounts]]
+source = 'content/posts/gaussian-integral-to-euclidean-ball/snow.png'
+target = 'static/images/re1nl-snow.png'
+
+[[module.mounts]]
+source = 'themes/reimu/static/images/taichi.png'
+target = 'static/avatar/re1nl.png'
+
+[[module.mounts]]
+source = 'themes/reimu/i18n/zh-CN.yml'
+target = 'i18n/zh.yml'
 
 [outputs]
 home = ['HTML', 'RSS', 'JSON']
@@ -21,28 +88,7 @@ hasCJKLanguage = true
 
 [languages.zh.params]
 description = '记录学习、项目与日常。'
-
-[languages.zh.params.homeInfoParams]
-Title = '最新文章'
-Content = '记录学习、项目与日常。'
-
-[[languages.zh.menus.main]]
-identifier = 'archives'
-name = '归档'
-url = 'archives/'
-weight = 10
-
-[[languages.zh.menus.main]]
-identifier = 'tags'
-name = '标签'
-url = 'tags/'
-weight = 20
-
-[[languages.zh.menus.main]]
-identifier = 'search'
-name = '搜索'
-url = 'search/'
-weight = 30
+subtitle = '记录学习、项目与日常。'
 
 [languages.en]
 title = 'Re1nL'
@@ -52,28 +98,10 @@ weight = 2
 
 [languages.en.params]
 description = 'Notes on learning, projects, and everyday life.'
+subtitle = 'Notes on learning, projects, and everyday life.'
 
-[languages.en.params.homeInfoParams]
-Title = 'Latest posts'
-Content = 'Notes on learning, projects, and everyday life.'
-
-[[languages.en.menus.main]]
-identifier = 'archives'
-name = 'Archives'
-url = 'archives/'
-weight = 10
-
-[[languages.en.menus.main]]
-identifier = 'tags'
-name = 'Tags'
-url = 'tags/'
-weight = 20
-
-[[languages.en.menus.main]]
-identifier = 'search'
-name = 'Search'
-url = 'search/'
-weight = 30
+[markup.goldmark.renderHooks.image]
+useEmbedded = 'always'
 
 [markup.goldmark.extensions.passthrough]
 enable = true

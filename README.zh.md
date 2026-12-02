@@ -2,7 +2,7 @@
 
 # Re1nL
 
-这里记录学习、项目与日常。网站使用 Hugo 和 PaperMod，提供中英文切换、标签、归档、搜索和深浅色模式。LaTeX 公式由 Hugo 内置的 KaTeX 在构建时排版，所需样式和字体随网站发布。
+这里记录学习、项目与日常。网站使用 Hugo 和 Reimu，提供中英文切换、标签、归档、搜索和深浅色模式。LaTeX 公式由 Hugo 内置的 KaTeX 在构建时排版，所需样式和字体随网站发布。
 
 [中文网站](https://pitachin.github.io/Re1nL/) · [English site](https://pitachin.github.io/Re1nL/en/)
 
@@ -11,7 +11,7 @@
 Hugo 的部署版本为 `0.171.0`。首次预览时，在仓库根目录运行以下命令。
 
 ```sh
-brew install hugo
+brew install hugo dart-sass
 git submodule update --init --recursive
 hugo server -D
 ```
@@ -48,6 +48,6 @@ $$
 - 提交并推送到 `main` 后，GitHub Actions 会重新构建并发布网站。
 - 在 `hugo.toml` 中修改中英文标题、简介和菜单。
 - 首次发布或迁移到新仓库时，在 GitHub 仓库的 **Settings → Pages** 把 **Source** 设为 **GitHub Actions**，然后在 **Actions → Deploy blog to GitHub Pages** 运行工作流。部署会使用 Pages 传给工作流的网站地址。迁移后也请更新 `hugo.toml` 中用于本地生产构建的 `baseURL`。
-- `themes/PaperMod` 通过 Git 子模块固定版本。复制仓库时可用 `git clone --recurse-submodules`。`static/katex/` 保存与 Hugo 内置版本配套的 KaTeX 0.18.4 样式、字体和许可证。
+- `themes/reimu` 通过 Git 子模块固定版本。复制仓库时可用 `git clone --recurse-submodules`。`static/katex/` 保存与 Hugo 内置版本配套的 KaTeX 0.18.4 样式、字体和许可证。
 
 参考 [Hugo 数学渲染](https://gohugo.io/functions/transform/tomath/) 和 [Hugo 的 GitHub Pages 部署文档](https://gohugo.io/host-and-deploy/deploy-to-github-pages/)。

@@ -1,0 +1,102 @@
+html[data-theme="dark"]:root {
+    --red-0: #efaace;
+    --red-1: #e89ec7;
+    --red-2: #d28fbe;
+    --red-3: #b378a9;
+    --color-default: #c5c1cc;
+}
+
+body:has(.article-entry) #header {
+    min-height: 0;
+    height: clamp(250px, 37vh, 340px);
+}
+
+#header-title #logo h1 {
+    line-height: 1.22;
+    text-wrap: balance;
+    text-shadow: 0 2px 16px rgb(11 10 26 / 75%);
+}
+
+#header-title #subtitle {
+    text-shadow: 0 2px 10px rgb(11 10 26 / 85%);
+}
+
+#i18n-nav .re1nl-language-switch {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 0.8rem;
+    border: 1px solid rgb(255 255 255 / 34%);
+    border-radius: 999px;
+    color: white;
+    background: rgb(27 22 43 / 42%);
+    font-size: 0.875rem;
+}
+
+#main .post-wrap:has(.post-cover img[data-src$="/images/re1nl-snow.png"]) .post-cover {
+    display: none;
+}
+
+#main .post-wrap:has(.post-cover img[data-src$="/images/re1nl-snow.png"]) .post-info {
+    width: 100%;
+    flex: 1;
+}
+
+#main .post-wrap:has(.post-cover img[data-src$="/images/re1nl-snow.png"]) {
+    height: auto;
+    min-height: 10rem;
+}
+
+#main .katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-block: 0.2em;
+}
+
+#main .re1nl-search {
+    padding: clamp(1.25rem, 4vw, 2rem);
+    border-radius: 16px;
+    background: var(--color-wrap, var(--red-5-5));
+    color: var(--color-default);
+}
+
+#main .re1nl-search label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+#main .re1nl-search input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--red-3);
+    border-radius: 10px;
+    color: inherit;
+    background: var(--red-5-5);
+    font: inherit;
+}
+
+#main .re1nl-search ul {
+    margin-top: 1rem;
+    padding-left: 1.25rem;
+    line-height: 1.9;
+}
+
+#main .re1nl-search a {
+    color: var(--color-link);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #header-outer #header-title {
+        opacity: 1;
+        filter: none;
+        animation: none;
+    }
+
+    body [data-aos] {
+        opacity: 1;
+        transform: none;
+        animation: none;
+        transition: none;
+    }
+}

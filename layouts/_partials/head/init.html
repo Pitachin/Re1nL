@@ -1,0 +1,19 @@
+<link rel="canonical" href="{{ .Permalink }}">
+<noscript><link rel="stylesheet" href="{{ "katex/katex.min.css" | relURL }}"></noscript>
+{{- $styles := resources.Get "css/re1nl.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $styles.RelPermalink }}" integrity="{{ $styles.Data.Integrity }}">
+{{- $currentPage := . }}
+{{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
+{{- end }}
+{{- range hugo.Sites }}
+  {{- if ne .Language.Lang $currentPage.Language.Lang }}
+    {{- $target := .Home }}
+    {{- range $currentPage.AllTranslations }}
+      {{- if eq .Language.Lang $target.Language.Lang }}{{ $target = . }}{{ end }}
+    {{- end }}
+<meta id="re1nl-language" data-url="{{ $target.RelPermalink }}" data-locale="{{ .Language.Locale }}" data-label="{{ .Language.Label }}">
+  {{- end }}
+{{- end }}
+{{- $script := resources.Get "js/re1nl.js" | minify | fingerprint }}
+<script type="module" src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>

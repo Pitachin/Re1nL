@@ -1,0 +1,9 @@
+{{ define "main" }}
+  <section class="re1nl-search" aria-label="{{ .Title }}" data-index="{{ with site.Home.OutputFormats.Get "json" }}{{ .RelPermalink }}{{ end }}">
+    <label for="searchInput">{{ .Title }}</label>
+    <input id="searchInput" type="search" placeholder="{{ .Params.placeholder }}" autocomplete="off">
+    <p id="searchEmpty" role="status" hidden>{{ if eq .Lang "zh" }}没有找到文章。{{ else }}No posts found.{{ end }}</p>
+    <p id="searchError" role="status" hidden>{{ if eq .Lang "zh" }}搜索暂时无法使用，请刷新页面。{{ else }}Search is unavailable. Refresh the page to try again.{{ end }}</p>
+    <ul id="searchResults"></ul>
+  </section>
+{{ end }}

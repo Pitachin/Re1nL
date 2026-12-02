@@ -2,7 +2,7 @@
 
 # Re1nL
 
-A personal blog about learning, projects, and everyday life. The site uses Hugo and PaperMod and offers Chinese and English editions, tags, archives, search, and light and dark modes. Hugo renders LaTeX with its built-in KaTeX at build time. The stylesheet and fonts are served with the site.
+A personal blog about learning, projects, and everyday life. The site uses Hugo and Reimu and offers Chinese and English editions, tags, archives, search, and light and dark modes. Hugo renders LaTeX with its built-in KaTeX at build time. The stylesheet and fonts are served with the site.
 
 [中文网站](https://pitachin.github.io/Re1nL/) · [English site](https://pitachin.github.io/Re1nL/en/)
 
@@ -11,7 +11,7 @@ A personal blog about learning, projects, and everyday life. The site uses Hugo 
 The deployment uses Hugo `0.171.0`. For the first preview, run these commands from the repository root.
 
 ```sh
-brew install hugo
+brew install hugo dart-sass
 git submodule update --init --recursive
 hugo server -D
 ```
@@ -48,6 +48,6 @@ The sample post also shows aligned equations. [Chinese Markdown](content/posts/m
 - Commit and push to `main` to have GitHub Actions rebuild and deploy the site.
 - Edit the Chinese and English titles, descriptions, and menus in `hugo.toml`.
 - On the first deployment or after moving to a new repository, set **Source** to **GitHub Actions** under **Settings → Pages**, then run **Actions → Deploy blog to GitHub Pages**. The workflow uses the site address from Pages. Update `baseURL` in `hugo.toml` for production builds on your machine after a move.
-- `themes/PaperMod` is pinned as a Git submodule. Use `git clone --recurse-submodules` when cloning. `static/katex/` contains the KaTeX 0.18.4 stylesheet, fonts, and license that match the version in Hugo.
+- `themes/reimu` is pinned as a Git submodule. Use `git clone --recurse-submodules` when cloning. `static/katex/` contains the KaTeX 0.18.4 stylesheet, fonts, and license that match the version in Hugo.
 
 [Hugo math rendering](https://gohugo.io/functions/transform/tomath/) · [Hugo GitHub Pages deployment guide](https://gohugo.io/host-and-deploy/deploy-to-github-pages/)

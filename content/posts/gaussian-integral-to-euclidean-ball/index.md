@@ -2,6 +2,8 @@
 title: "从 Gaussian Integral 到高维几何：n 维 Euclidean Ball 的体积"
 date: 2026-11-07
 draft: false
+cover: posts/gaussian-integral-to-euclidean-ball/snow.png
+banner: rgb(29, 26, 40)
 tags: ["机器学习", "勒贝格积分"]
 ---
 
