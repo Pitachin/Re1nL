@@ -5,7 +5,7 @@ draft: false
 tags: ["机器学习", "勒贝格积分"]
 ---
 
-![冬天快到了 www 期待下雪](../figures/snow.png)
+![冬天快到了 www 期待下雪](snow.png)
 
 ---
 
