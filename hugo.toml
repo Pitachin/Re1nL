@@ -1,0 +1,42 @@
+baseURL = 'https://pitachin.github.io/re1nl-math-blog/'
+title = "Re1nL's Blog"
+locale = 'zh-CN'
+defaultContentLanguage = 'zh'
+hasCJKLanguage = true
+timeZone = 'America/Toronto'
+theme = 'PaperMod'
+
+[params]
+description = '数学笔记、证明与例题。'
+mainSections = ['posts']
+defaultTheme = 'auto'
+showToc = true
+
+[params.homeInfoParams]
+Title = '数学笔记'
+Content = '记录定理、证明和帮助理解它们的例子。'
+
+[outputs]
+home = ['HTML', 'RSS', 'JSON']
+
+[[menus.main]]
+name = '归档'
+pageRef = '/archives'
+weight = 10
+
+[[menus.main]]
+name = '标签'
+pageRef = '/tags'
+weight = 20
+
+[[menus.main]]
+name = '搜索'
+pageRef = '/search'
+weight = 30
+
+[markup.goldmark.extensions.passthrough]
+enable = true
+
+[markup.goldmark.extensions.passthrough.delimiters]
+inline = [['\(', '\)'], ['$', '$']]
+block = [['\[', '\]'], ['$$', '$$']]

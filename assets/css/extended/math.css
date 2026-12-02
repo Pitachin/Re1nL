@@ -1,0 +1,5 @@
+.post-content .katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-block: 0.2em;
+}
