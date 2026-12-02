@@ -1,0 +1,53 @@
+[中文](README.md) · **English**
+
+# Blog
+
+A personal blog about learning, projects, and everyday life. The site uses Hugo and PaperMod and offers Chinese and English editions, tags, archives, search, and light and dark modes. Hugo renders LaTeX with its built-in KaTeX at build time. The stylesheet and fonts are served with the site.
+
+[中文网站](https://pitachin.github.io/re1nl-math-blog/) · [English site](https://pitachin.github.io/re1nl-math-blog/en/)
+
+## Preview on a Mac
+
+The deployment uses Hugo `0.171.0`. For the first preview, run these commands from the repository root.
+
+```sh
+brew install hugo
+git submodule update --init --recursive
+hugo server -D
+```
+
+The preview includes drafts. If the default port is busy, use the address Hugo prints in the terminal. Run `hugo build --gc --minify` to generate production files in `public/`. [Chinese preview](http://localhost:1313/re1nl-math-blog/) · [English preview](http://localhost:1313/re1nl-math-blog/en/)
+
+## Write a post
+
+```sh
+hugo new content posts/my-first-note.md
+hugo new content posts/my-first-note.en.md
+```
+
+Save posts in `content/posts/`. Use `my-first-note.md` for Chinese and `my-first-note.en.md` for English. Hugo links translations that share the same base filename. You can publish in just one language. Edit the title and tags at the top of the file, then set `draft: false` when the post is ready.
+
+Put `<!--more-->` on its own line after a short plain-text introduction to use that introduction as the excerpt in post lists.
+
+### Add equations
+
+Use `$…$` for inline equations and delimit display equations with `$$` on their own lines. The `\(…\)` and `\[…\]` delimiters also work. Write `&#36;` for a literal dollar sign.
+
+```markdown
+If $f(x)=x^2$, then $f'(x)=2x$.
+
+$$
+\int_0^1 x^2\,dx = \frac{1}{3}.
+$$
+```
+
+The sample post also shows aligned equations. [Chinese Markdown](content/posts/mean-value-theorem.md) · [English Markdown](content/posts/mean-value-theorem.en.md)
+
+## Publishing and configuration
+
+- Commit and push to `main` to have GitHub Actions rebuild and deploy the site.
+- Edit the Chinese and English titles, descriptions, and menus in `hugo.toml`.
+- On the first deployment or after moving to a new repository, set **Source** to **GitHub Actions** under **Settings → Pages**, then run **Actions → Deploy blog to GitHub Pages**. The workflow uses the site address from Pages. Update `baseURL` in `hugo.toml` for production builds on your machine after a move.
+- `themes/PaperMod` is pinned as a Git submodule. Use `git clone --recurse-submodules` when cloning. `static/katex/` contains the KaTeX 0.18.4 stylesheet, fonts, and license that match the version in Hugo.
+
+[Hugo math rendering](https://gohugo.io/functions/transform/tomath/) · [Hugo GitHub Pages deployment guide](https://gohugo.io/host-and-deploy/deploy-to-github-pages/)

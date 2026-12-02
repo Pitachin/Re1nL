@@ -1,5 +1,5 @@
 ---
 title: 搜索
 layout: search
-placeholder: 搜索数学笔记
+placeholder: 搜索文章
 ---
