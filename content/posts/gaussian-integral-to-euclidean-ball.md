@@ -5,7 +5,7 @@ draft: false
 tags: ["机器学习", "勒贝格积分"]
 ---
 
-![冬天快到了 www 期待下雪](https://files.mdnice.com/user/238337/36b2460a-019e-42a2-a086-bdcb92fb8195.jpg)
+![冬天快到了 www 期待下雪](../figures/snow.png)
 
 ---
 
