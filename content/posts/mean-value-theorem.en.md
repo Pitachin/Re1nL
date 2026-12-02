@@ -1,6 +1,9 @@
 ---
 title: "Proving the Mean Value Theorem with Rolle’s Theorem"
 date: 2026-12-02T00:00:00-05:00
+categories: ["Mathematics"]
+cover: images/banner.webp
+banner: rgb(43, 13, 24)
 description: "An auxiliary function with equal values at the endpoints lets us apply Rolle’s theorem."
 tags: ["Mathematical Analysis", "Calculus"]
 ---

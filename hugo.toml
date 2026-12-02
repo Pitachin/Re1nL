@@ -7,9 +7,9 @@ theme = 'reimu'
 mainSections = ['posts']
 author = 'Re1nL'
 email = ''
-banner = 'images/re1nl-snow.png'
-avatar = 're1nl.png'
-cover = 'rgb(29, 26, 40)'
+banner = 'images/banner.webp'
+avatar = 're1nl.webp'
+cover = 'rgb(43, 13, 24)'
 menu = [
   { name = 'home', url = '' },
   { name = 'archives', url = 'archives/' },
@@ -18,7 +18,20 @@ menu = [
 ]
 
 [params.layout]
-max_width = '1180px'
+max_width = '1350px'
+
+[params.sidebar]
+position = 'left'
+
+[params.social]
+github = 'https://github.com/Pitachin'
+
+[params.triangle_badge]
+enable = true
+link = 'https://github.com/Pitachin/Re1nL'
+
+[params.dark_mode]
+type = false
 
 [params.footer]
 since = 2026
@@ -43,34 +56,26 @@ enable = false
 enable = false
 
 [params.internal_theme.light]
-'--red-0' = '#a43b70'
-'--red-1' = '#aa3f78'
-'--red-2' = '#bf6596'
-'--red-3' = '#d48eb5'
-'--red-4' = '#e4b3d2'
-'--red-5' = '#f4e9f8'
-'--red-5-5' = '#f8f2fa'
-'--red-6' = '#fbf6fd'
-'--color-red-6-shadow' = 'rgba(113, 70, 148, 0.14)'
-'--color-red-3-shadow' = 'rgba(113, 70, 148, 0.22)'
+'--red-0' = '#b82941'
+'--red-1' = '#c62e4a'
+'--red-2' = '#ea6572'
+'--red-3' = '#ef9097'
+'--red-4' = '#f6b9bf'
+'--red-5' = '#fce9eb'
+'--red-5-5' = '#fff2f4'
+'--red-6' = '#fff7f7'
+'--color-red-6-shadow' = 'rgba(210, 43, 67, 0.16)'
+'--color-red-3-shadow' = 'rgba(210, 43, 67, 0.26)'
 
 [params.internal_theme.dark]
-'--red-4' = 'rgba(230, 162, 212, 0.28)'
-'--red-5' = 'rgba(174, 122, 205, 0.17)'
-'--red-5-5' = 'rgba(174, 122, 205, 0.08)'
-'--red-6' = 'rgba(174, 122, 205, 0.19)'
+'--red-4' = 'rgba(255, 148, 158, 0.28)'
+'--red-5' = 'rgba(250, 113, 132, 0.17)'
+'--red-5-5' = 'rgba(250, 113, 132, 0.08)'
+'--red-6' = 'rgba(250, 113, 132, 0.19)'
 
 [[module.mounts]]
 source = 'static'
 target = 'static'
-
-[[module.mounts]]
-source = 'content/posts/gaussian-integral-to-euclidean-ball/snow.png'
-target = 'static/images/re1nl-snow.png'
-
-[[module.mounts]]
-source = 'themes/reimu/static/images/taichi.png'
-target = 'static/avatar/re1nl.png'
 
 [[module.mounts]]
 source = 'themes/reimu/i18n/zh-CN.yml'
@@ -90,6 +95,13 @@ hasCJKLanguage = true
 description = '记录学习、项目与日常。'
 subtitle = '记录学习、项目与日常。'
 
+[languages.zh.params.home_categories]
+enable = true
+content = [
+  { categories = '数学笔记', cover = 'images/banner.webp' },
+  { categories = '机器学习', cover = 'posts/gaussian-integral-to-euclidean-ball/snow.png' },
+]
+
 [languages.en]
 title = 'Re1nL'
 label = 'English'
@@ -99,6 +111,10 @@ weight = 2
 [languages.en.params]
 description = 'Notes on learning, projects, and everyday life.'
 subtitle = 'Notes on learning, projects, and everyday life.'
+
+[languages.en.params.home_categories]
+enable = true
+content = [{ categories = 'Mathematics', cover = 'images/banner.webp' }]
 
 [markup.goldmark.renderHooks.image]
 useEmbedded = 'always'

@@ -1,6 +1,9 @@
 ---
 title: "用罗尔定理证明拉格朗日中值定理"
 date: 2026-12-02T00:00:00-05:00
+categories: ["数学笔记"]
+cover: images/banner.webp
+banner: rgb(43, 13, 24)
 description: "构造一个在区间两端取值相同的辅助函数，把拉格朗日中值定理转化为罗尔定理。"
 tags: ["数学分析", "微积分"]
 ---

@@ -6,6 +6,8 @@ A personal blog about learning, projects, and everyday life. The site uses Hugo 
 
 [中文网站](https://pitachin.github.io/Re1nL/) · [English site](https://pitachin.github.io/Re1nL/en/)
 
+The banner and avatar come from D-Sketon's Reimu theme. [Banner](https://github.com/D-Sketon/hugo-theme-reimu/blob/v0.16.1/static/images/banner.webp) · [Avatar](https://github.com/D-Sketon/hexo-theme-reimu/blob/main/_example/_data/avatar/avatar.webp)
+
 ## Preview on a Mac
 
 The deployment uses Hugo `0.171.0`. For the first preview, run these commands from the repository root.
