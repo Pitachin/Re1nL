@@ -22,6 +22,8 @@ hugo new content posts/my-first-note.md
 
 编辑 `content/posts/my-first-note.md`，设置标题和标签。行内公式用 `$…$`，独立公式用单独的 `$$` 行包住。也支持 `\(…\)` 和 `\[…\]`。普通美元符号可写成 `&#36;`。
 
+在开头写一段纯文字导语，随后另起一行写 `<!--more-->`，文章列表便会用这段导语作摘要。
+
 ```markdown
 由 $f(x)=x^2$ 得 $f'(x)=2x$。
 
