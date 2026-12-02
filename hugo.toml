@@ -1,4 +1,4 @@
-baseURL = 'https://pitachin.github.io/re1nl-math-blog/'
+baseURL = 'https://pitachin.github.io/Re1nL/'
 defaultContentLanguage = 'zh'
 timeZone = 'America/Toronto'
 theme = 'PaperMod'
@@ -13,7 +13,7 @@ displayFullLangName = true
 home = ['HTML', 'RSS', 'JSON']
 
 [languages.zh]
-title = '博客'
+title = 'Re1nL'
 label = '中文'
 locale = 'zh-Hans-CN'
 weight = 1
@@ -45,7 +45,7 @@ url = 'search/'
 weight = 30
 
 [languages.en]
-title = 'Blog'
+title = 'Re1nL'
 label = 'English'
 locale = 'en-US'
 weight = 2
