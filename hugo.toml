@@ -8,7 +8,7 @@ mainSections = ['posts']
 author = 'Re1nL'
 email = ''
 banner = 'images/banner.webp'
-avatar = 're1nl.webp'
+avatar = 're1nl.jpg'
 cover = 'rgb(43, 13, 24)'
 menu = [
   { name = 'home', url = '' },

@@ -6,7 +6,7 @@
 
 [中文网站](https://pitachin.github.io/Re1nL/) · [English site](https://pitachin.github.io/Re1nL/en/)
 
-横幅和头像来自 D-Sketon 的 Reimu 主题。[横幅](https://github.com/D-Sketon/hugo-theme-reimu/blob/v0.16.1/static/images/banner.webp) · [头像](https://github.com/D-Sketon/hexo-theme-reimu/blob/main/_example/_data/avatar/avatar.webp)
+横幅来自 D-Sketon 的 Reimu 主题。[横幅](https://github.com/D-Sketon/hugo-theme-reimu/blob/v0.16.1/static/images/banner.webp)
 
 ## 在 Mac 上预览
 
