@@ -92,8 +92,8 @@ weight = 1
 hasCJKLanguage = true
 
 [languages.zh.params]
-description = '记录学习、项目与日常。'
-subtitle = '记录学习、项目与日常。'
+description = '紅い月が、今宵も美しい。'
+subtitle = '只要不失去你的崇高，整个世界都会为你敞开。'
 
 [languages.zh.params.home_categories]
 enable = true
@@ -109,8 +109,8 @@ locale = 'en-US'
 weight = 2
 
 [languages.en.params]
-description = 'Notes on learning, projects, and everyday life.'
-subtitle = 'Notes on learning, projects, and everyday life.'
+description = '紅い月が、今宵も美しい。'
+subtitle = 'The world opens itself before those with noble hearts.'
 
 [languages.en.params.home_categories]
 enable = true
