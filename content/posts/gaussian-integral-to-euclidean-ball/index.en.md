@@ -1,5 +1,5 @@
 ---
-title: "From the Gaussian Integral to High-Dimensional Geometry: The Volume of an n-Dimensional Euclide"
+title: "From the Gaussian Integral to High-Dimensional Geometry: The Volume of an n-Dimensional Euclidean Ball"
 date: 2026-11-07
 draft: false
 cover: posts/gaussian-integral-to-euclidean-ball/snow.png
@@ -16,7 +16,7 @@ aliases: ["/en/posts/gaussian-integral-to-euclidean-ball/"]
 > Preface: While exploring CSC311, the machine learning course at my university, I came across an interesting phenomenon. In KNN, we compute the Euclidean distance between a test sample and the training samples, find its nearest neighbours, and use their labels to make a prediction. However, under some common distributional assumptions, distances concentrate as the dimension increases, and their relative differences become smaller. This is one manifestation of the Curse of Dimensionality: our familiar low-dimensional intuition about “near” and “far” may become less useful in high dimensions...
 ---
 
-Let us begin with a simple geometric problem. Inside the unit hypercube $0, 1^n \subseteq \mathbb{R}^n$, we want every point $x$ to have a training sample within distance $\varepsilon > 0$. How many training points do we need to guarantee this?
+Let us begin with a simple geometric problem. Inside the unit hypercube $[0, 1]^n \subseteq \mathbb{R}^n$, we want every point $x$ to have a training sample within distance $\varepsilon > 0$. How many training points do we need to guarantee this?
 
 Draw a Euclidean ball of radius $\varepsilon$ around each training point. Our requirement is equivalent to having these balls cover the entire unit hypercube. The number of points required naturally depends on the volume of each ball, which brings us to the geometric quantity we want to calculate: the volume of an $n$-dimensional Euclidean ball of radius $r$.
 
