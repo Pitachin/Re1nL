@@ -4,7 +4,7 @@
 
 这里记录学习、项目与日常。网站使用 Hugo 和 Reimu，提供中英文切换、标签、归档、搜索和深浅色模式。LaTeX 公式由 Hugo 内置的 KaTeX 在构建时排版，所需样式和字体随网站发布。
 
-[中文网站](https://pitachin.github.io/Re1nL/) · [English site](https://pitachin.github.io/Re1nL/en/)
+[中文网站](https://pitachin.github.io/Re1nL/zh/) · [English site](https://pitachin.github.io/Re1nL/)
 
 数学文章卡片上的灵梦插画来自 D-Sketon 的 Reimu 主题。[插画来源](https://github.com/D-Sketon/hugo-theme-reimu/blob/v0.16.1/static/images/banner.webp)
 
@@ -18,16 +18,16 @@ git submodule update --init --recursive
 hugo server -D
 ```
 
-本地预览包含草稿。如果默认端口已被占用，请使用 Hugo 在终端中显示的地址。运行 `hugo build --gc --minify` 可将生产文件构建到 `public/`。[中文预览](http://localhost:1313/Re1nL/) · [英文预览](http://localhost:1313/Re1nL/en/)
+本地预览包含草稿。如果默认端口已被占用，请使用 Hugo 在终端中显示的地址。运行 `hugo build --gc --minify` 可将生产文件构建到 `public/`。[中文预览](http://localhost:1313/Re1nL/zh/) · [英文预览](http://localhost:1313/Re1nL/)
 
 ## 写文章
 
 ```sh
-hugo new content posts/my-first-note.md
+hugo new content posts/my-first-note.zh.md
 hugo new content posts/my-first-note.en.md
 ```
 
-文章放在 `content/posts/`。中文用 `my-first-note.md`，英文用 `my-first-note.en.md`。使用相同的文件名主体，Hugo 就会将两篇文章关联为译文。也可以只写其中一种语言。编辑文件顶部的标题与标签，写完后把 `draft: true` 改为 `draft: false`。
+文章放在 `content/posts/`。中文用 `my-first-note.zh.md`，英文用 `my-first-note.en.md`。使用相同的文件名主体，Hugo 就会将两篇文章关联为译文。也可以只写其中一种语言。编辑文件顶部的标题与标签，写完后把 `draft: true` 改为 `draft: false`。
 
 在开头写一段纯文字导语，随后另起一行写 `<!--more-->`，文章列表便会用这段导语作摘要。
 
@@ -43,7 +43,7 @@ $$
 $$
 ```
 
-示例文章演示了多行对齐公式。[中文 Markdown](content/posts/mean-value-theorem.md) · [English Markdown](content/posts/mean-value-theorem.en.md)
+示例文章演示了多行对齐公式。[中文 Markdown](content/posts/mean-value-theorem.zh.md) · [English Markdown](content/posts/mean-value-theorem.en.md)
 
 ## 博客功能
 

@@ -6,6 +6,7 @@ cover: posts/gaussian-integral-to-euclidean-ball/snow.png
 banner: rgb(43, 13, 24)
 categories: ["Machine Learning"]
 tags: ["High-Dimensional Geometry", "Gaussian Integral", "Gamma Function", "Measure Theory", "Curse of Dimensionality", "Machine Learning"]
+aliases: ["/en/posts/gaussian-integral-to-euclidean-ball/"]
 ---
 
 ![冬天快到了 www 期待下雪](snow.png)

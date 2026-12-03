@@ -4,7 +4,7 @@
 
 A personal blog about learning, projects, and everyday life. The site uses Hugo and Reimu and offers Chinese and English editions, tags, archives, search, and light and dark modes. Hugo renders LaTeX with its built-in KaTeX at build time. The stylesheet and fonts are served with the site.
 
-[中文网站](https://pitachin.github.io/Re1nL/) · [English site](https://pitachin.github.io/Re1nL/en/)
+[中文网站](https://pitachin.github.io/Re1nL/zh/) · [English site](https://pitachin.github.io/Re1nL/)
 
 The Reimu theme supplies the artwork on the math post cards. [Artwork](https://github.com/D-Sketon/hugo-theme-reimu/blob/v0.16.1/static/images/banner.webp)
 
@@ -18,16 +18,16 @@ git submodule update --init --recursive
 hugo server -D
 ```
 
-The preview includes drafts. If the default port is busy, use the address Hugo prints in the terminal. Run `hugo build --gc --minify` to generate production files in `public/`. [Chinese preview](http://localhost:1313/Re1nL/) · [English preview](http://localhost:1313/Re1nL/en/)
+The preview includes drafts. If the default port is busy, use the address Hugo prints in the terminal. Run `hugo build --gc --minify` to generate production files in `public/`. [Chinese preview](http://localhost:1313/Re1nL/zh/) · [English preview](http://localhost:1313/Re1nL/)
 
 ## Write a post
 
 ```sh
-hugo new content posts/my-first-note.md
+hugo new content posts/my-first-note.zh.md
 hugo new content posts/my-first-note.en.md
 ```
 
-Save posts in `content/posts/`. Use `my-first-note.md` for Chinese and `my-first-note.en.md` for English. Hugo links translations that share the same base filename. You can publish in just one language. Edit the title and tags at the top of the file, then set `draft: false` when the post is ready.
+Save posts in `content/posts/`. Use `my-first-note.zh.md` for Chinese and `my-first-note.en.md` for English. Hugo links translations that share the same base filename. You can publish in just one language. Edit the title and tags at the top of the file, then set `draft: false` when the post is ready.
 
 Put `<!--more-->` on its own line after a short plain-text introduction to use that introduction as the excerpt in post lists.
 
@@ -43,7 +43,7 @@ $$
 $$
 ```
 
-The sample post also shows aligned equations. [Chinese Markdown](content/posts/mean-value-theorem.md) · [English Markdown](content/posts/mean-value-theorem.en.md)
+The sample post also shows aligned equations. [Chinese Markdown](content/posts/mean-value-theorem.zh.md) · [English Markdown](content/posts/mean-value-theorem.en.md)
 
 ## Blog features
 

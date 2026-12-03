@@ -1,5 +1,5 @@
 ---
-title: "用罗尔定理证明拉格朗日中值定理"
+title: "用罗尔定理证明拉格朗日中值定理（test）"
 date: 2026-12-02T00:00:00-05:00
 categories: ["数学分析"]
 cover: images/banner.webp

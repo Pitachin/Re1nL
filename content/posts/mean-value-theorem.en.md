@@ -1,11 +1,12 @@
 ---
-title: "Proving the Mean Value Theorem with Rolle’s Theorem"
+title: "Proving the Mean Value Theorem with Rolle’s Theorem (test)"
 date: 2026-12-02T00:00:00-05:00
 categories: ["Analysis"]
 cover: images/banner.webp
 banner: rgb(43, 13, 24)
 description: "An auxiliary function with equal values at the endpoints lets us apply Rolle’s theorem."
 tags: ["Mathematical Analysis", "Calculus"]
+aliases: ["/en/posts/mean-value-theorem/"]
 ---
 
 Draw a secant line through two points on a curve. If the function is continuous on the interval between them and differentiable in its interior, the Mean Value Theorem guarantees that some tangent between the two points is parallel to the secant.
