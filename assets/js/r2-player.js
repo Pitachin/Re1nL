@@ -24,16 +24,47 @@ function escapeText(value) {
     return element.innerHTML;
 }
 
+function configurePlaylistToggle(container, player) {
+    const toggle = container.querySelector('.aplayer-icon-menu');
+    const list = container.querySelector('.aplayer-list');
+    list.id = 're1nl-music-playlist';
+    list.querySelector('ol').tabIndex = 0;
+    toggle.setAttribute('aria-controls', list.id);
+
+    const updateLabel = () => {
+        const language = document.querySelector('#re1nl-language');
+        const label = language?.dataset.playerPlaylist || 'Playlist';
+        toggle.setAttribute('aria-label', label);
+        toggle.title = label;
+    };
+    const updateExpanded = expanded => {
+        toggle.setAttribute('aria-expanded', String(expanded));
+        list.inert = !expanded;
+    };
+    updateLabel();
+    updateExpanded(false);
+    window.addEventListener('pjax:success', updateLabel);
+    player.on('listshow', () => updateExpanded(true));
+    player.on('listhide', () => updateExpanded(false));
+    container.addEventListener('keydown', event => {
+        if (event.key !== 'Escape' || list.inert) return;
+        event.preventDefault();
+        player.list.hide();
+        toggle.focus();
+    });
+}
+
 function attachPlayer(container, tracks) {
     const state = readState(stateKey);
     const oldVolume = readState('metingjs').volume;
     const player = new window.APlayer({
         container,
         fixed: true,
+        mini: false,
         autoplay: false,
         preload: 'none',
-        listFolded: state.listFolded ?? true,
-        listMaxHeight: 'min(45vh, 340px)',
+        listFolded: true,
+        listMaxHeight: 'min(45vh, 250px)',
         order: 'list',
         loop: ['all', 'one', 'none'].includes(state.loop) ? state.loop : 'none',
         volume: Number.isFinite(oldVolume) ? oldVolume : 0.35,
@@ -42,6 +73,11 @@ function attachPlayer(container, tracks) {
         storageName,
         audio: tracks.map(track => ({ ...track, name: escapeText(track.name), artist: escapeText(track.artist) })),
     });
+
+    // The fixed template hides its controls and measures the bar once. Let CSS lay them out.
+    container.querySelector('.aplayer-body').style.removeProperty('width');
+    container.querySelector('.aplayer-info').style.removeProperty('display');
+    configurePlaylistToggle(container, player);
 
     // APlayer's playlist template escapes text. Its now-playing labels use innerHTML.
     container.querySelectorAll('.aplayer-list li').forEach((row, index) => {
@@ -71,7 +107,6 @@ function attachPlayer(container, tracks) {
                 position: pendingPosition || player.audio.currentTime,
                 loop: player.options.loop,
                 volume: player.audio.volume,
-                listFolded: container.querySelector('.aplayer-list').classList.contains('aplayer-list-hide'),
             }));
             lastSave = performance.now();
         } catch {
@@ -88,7 +123,7 @@ function attachPlayer(container, tracks) {
         if (performance.now() - lastSave >= 5000) save();
     });
     container.addEventListener('click', event => {
-        if (event.target.closest('.aplayer-icon-loop, .aplayer-icon-menu')) save();
+        if (event.target.closest('.aplayer-icon-loop')) save();
     });
     window.addEventListener('pagehide', save);
 }

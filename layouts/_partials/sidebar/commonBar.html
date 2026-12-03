@@ -5,7 +5,7 @@
 {{- if and (reflect.IsMap $params.sidebar) (isset $params.sidebar "menu") -}}
   {{- $showMenu = $params.sidebar.menu -}}
 {{- end -}}
-<div class="sidebar-author">
+<div class="sidebar-author{{ if and .ctx.IsHome (not $mobile) }} re1nl-home-profile{{ end }}">
   <img
     data-src="{{ "avatar/" | relURL }}{{ $params.avatar }}"
     data-sizes="auto"

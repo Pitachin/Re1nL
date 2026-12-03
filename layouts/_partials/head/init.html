@@ -26,7 +26,7 @@
     {{- range $currentPage.AllTranslations }}
       {{- if eq .Language.Lang $target.Language.Lang }}{{ $target = . }}{{ end }}
     {{- end }}
-<meta id="re1nl-language" data-current-locale="{{ $currentPage.Language.Locale }}" data-player-label="{{ i18n "re1nl_music_label" }}" data-url="{{ $target.RelPermalink }}" data-locale="{{ .Language.Locale }}" data-label="{{ .Language.Label }}">
+<meta id="re1nl-language" data-current-locale="{{ $currentPage.Language.Locale }}" data-player-label="{{ i18n "re1nl_music_label" }}" data-player-playlist="{{ i18n "re1nl_music_playlist" }}" data-url="{{ $target.RelPermalink }}" data-locale="{{ .Language.Locale }}" data-label="{{ .Language.Label }}">
   {{- end }}
 {{- end }}
 {{- $script := resources.Get "js/re1nl.js" | minify | fingerprint }}
