@@ -5,6 +5,7 @@
   {{- $playerURL := index (partial "helpers/vendorCdn.html" (dict "item" $aplayer "ctx" $.Site)) 0 }}
   {{- partial "helpers/cdnCss.html" (dict "name" "aplayer" "ctx" $) }}
   <meta name="re1nl-r2-playlist" content="{{ . | relURL }}" data-aplayer="{{ $playerURL }}"
+    data-first-track="{{ $.Site.Params.re1nl.music.first_track }}"
     data-label="{{ i18n "re1nl_music_label" }}" data-empty="{{ i18n "re1nl_music_empty" }}"
     data-error="{{ i18n "re1nl_music_error" }}">
   <script type="module" src="{{ $music.RelPermalink }}" integrity="{{ $music.Data.Integrity }}"></script>

@@ -54,6 +54,7 @@ live2d = true
 
 [params.re1nl.music]
 playlist = 'music/playlist.json'
+first_track = '3'
 
 [params.preloader]
 enable = false

@@ -61,7 +61,7 @@ $$
 
 ### 音乐、角色与访问统计
 
-- 左下角的 APlayer 读取 `static/music/playlist.json`。Cloudflare Worker 从私有 R2 Bucket `re1nl-music` 提供清单内已授权的曲目。点击后才加载音频，同一浏览器会记住曲目、进度、音量和循环模式。默认按歌单顺序播放，同一标签页内切换站内页面时继续播放。
+- 左下角的 APlayer 读取 `static/music/playlist.json`。Cloudflare Worker 从私有 R2 Bucket `re1nl-music` 提供清单内已授权的曲目。点击后才加载音频，同一浏览器会记住曲目、进度、音量和循环模式。默认按歌单顺序播放，同一标签页内切换站内页面时继续播放。将 `[params.re1nl.music]` 下的 `first_track` 设为歌单中的曲目 ID，就能把那首歌放到第一位。
 - 桌面首页的 Live2D 按钮会在点击时加载 Reimu 自带的插件和外部模型。可在 `[params.re1nl]` 下将 `live2d` 设为 `false`。
 - 独立访客与阅读数由不蒜子 API 提供。仅在生产模式下计数，浏览器保存服务返回的访客标识。把 `visitor_stats_api` 设为空字符串可关闭。[API 文档](https://github.com/soxft/busuanzi/wiki/API)
 

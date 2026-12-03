@@ -61,7 +61,7 @@ Apply Rolle's theorem to the auxiliary function.
 
 ### Music, character, and visitor counts
 
-- The bottom-left APlayer reads `static/music/playlist.json`. Cloudflare Workers serves the approved tracks from the private R2 bucket `re1nl-music`. Audio loads on play, and track, position, volume and repeat mode are restored in the same browser. The player starts in playlist order and keeps playing as you navigate within the same tab.
+- The bottom-left APlayer reads `static/music/playlist.json`. Cloudflare Workers serves the approved tracks from the private R2 bucket `re1nl-music`. Audio loads on play, and track, position, volume and repeat mode are restored in the same browser. The player starts in playlist order and keeps playing as you navigate within the same tab. Set `first_track` under `[params.re1nl.music]` to a track ID from the playlist to put it first.
 - The desktop homepage loads Reimu's Live2D widget and its external model on click. Set `live2d = false` under `[params.re1nl]` to turn it off.
 - The Busuanzi API provides article views and site visits and visitors in production. The browser stores the visitor identifier returned by the service. Set `visitor_stats_api = ''` to turn it off. [API documentation](https://github.com/soxft/busuanzi/wiki/API)
 

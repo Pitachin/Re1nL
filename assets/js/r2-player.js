@@ -121,6 +121,8 @@ async function loadPlayer() {
             url: mediaURL(track.url, response.url),
             cover: mediaURL(track.cover, response.url),
         }));
+        const firstTrack = tracks.findIndex(track => track.id === config.dataset.firstTrack);
+        if (firstTrack > 0) tracks.unshift(...tracks.splice(firstTrack, 1));
         await new Promise((resolve, reject) => {
             const script = document.createElement('script');
             script.src = config.dataset.aplayer;
