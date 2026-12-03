@@ -25,15 +25,15 @@ position = 'left'
 
 [params.social]
 github = 'https://github.com/Pitachin'
-# discord = 'https://discord.com/users/YOUR_USER_ID'
-# youtube = 'https://www.youtube.com/@your_handle'
-# twitter = 'https://x.com/your_handle'
-# linkedin = 'https://www.linkedin.com/in/your_profile/'
+twitter = 'https://x.com/@f_citrus2077'
+linkedin = 'https://www.linkedin.com/in/jiahao-lin-2956a6384/'
+discord = 'https://discord.com/users/sayuri'
+instagram = 'https://www.instagram.com/j1aha0_r1n/'
+youtube = 'https://www.youtube.com/@Pitachin'
 
-# zhihu = 'https://www.zhihu.com/people/your_profile'
-# bilibili = 'https://space.bilibili.com/YOUR_USER_ID'
-# weixin = 'https://example.com/wechat-qr.png'
-# qq = 'https://example.com/your-qq-link'
+zhihu = 'https://www.zhihu.com/people/shi--47-48'
+bilibili = 'https://space.bilibili.com/294618388'
+
 
 [params.triangle_badge]
 enable = true
