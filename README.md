@@ -61,13 +61,17 @@ Apply Rolle's theorem to the auxiliary function.
 
 ### Music, character, and visitor counts
 
-- APlayer sits at the bottom left and plays on demand. The included recording is an Ogg transcode of Erik Satie’s *Gymnopédie No. 1*, performed by Kevin MacLeod. [Recording](https://commons.wikimedia.org/wiki/File:Gymnopedie_No._1_(ISRC_USUAN1100787).mp3) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+- APlayer sits at the bottom left and plays on demand. The bundled local recording is an Ogg transcode of Erik Satie’s *Gymnopédie No. 1*, performed by Kevin MacLeod. [Recording](https://commons.wikimedia.org/wiki/File:Gymnopedie_No._1_(ISRC_USUAN1100787).mp3) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
 - The desktop homepage loads Reimu's Live2D widget and its external model on click. Set `live2d = false` under `[params.re1nl]` to turn it off.
 - The Busuanzi API provides article views and site visits and visitors in production. The browser stores the visitor identifier returned by the service. Set `visitor_stats_api = ''` to turn it off. [API documentation](https://github.com/soxft/busuanzi/wiki/API)
 
-### Add a song
+### Use a NetEase Cloud Music playlist
 
-Place the audio file in `static/audio/`. In `hugo.toml`, append one line to the `audio = [ ... ]` list under `[params.player.aplayer.options]`. Give each track a `name`, `artist`, and `url`. The `cover` is optional. Keep the existing entries to build a playlist.
+APlayer loads the linked playlist through Meting. To switch playlists, find the number after `id=` in the NetEase share link and set it as `id` under `[params.player.meting.options]` in `hugo.toml`. Playback depends on which tracks NetEase makes available to the web player.
+
+### Add a local song
+
+Set `enable = false` under `[params.player.meting]` to switch to local songs. Place the audio file in `static/audio/`. In `hugo.toml`, append one line to the `audio = [ ... ]` list under `[params.player.aplayer.options]`. Give each track a `name`, `artist`, and `url`. The `cover` is optional. Keep the existing entries to build a playlist.
 
 ```toml
   { name = 'Song title', artist = 'Artist', url = '/Re1nL/audio/my-song.mp3', cover = '/Re1nL/images/taichi.png' },

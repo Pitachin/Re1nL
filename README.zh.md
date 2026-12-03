@@ -61,13 +61,17 @@ $$
 
 ### 音乐、角色与访问统计
 
-- 左下角的 APlayer 点击后播放。示例录音为 Erik Satie《Gymnopédie No. 1》，Kevin MacLeod 演奏，音频采用 Wikimedia Commons 的 Ogg 转码版。[录音来源](https://commons.wikimedia.org/wiki/File:Gymnopedie_No._1_(ISRC_USUAN1100787).mp3) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+- 左下角的 APlayer 点击后播放。随站附带的本地录音为 Erik Satie《Gymnopédie No. 1》，Kevin MacLeod 演奏，音频采用 Wikimedia Commons 的 Ogg 转码版。[录音来源](https://commons.wikimedia.org/wiki/File:Gymnopedie_No._1_(ISRC_USUAN1100787).mp3) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
 - 桌面首页的 Live2D 按钮会在点击时加载 Reimu 自带的插件和外部模型。可在 `[params.re1nl]` 下将 `live2d` 设为 `false`。
 - 独立访客与阅读数由不蒜子 API 提供。仅在生产模式下计数，浏览器保存服务返回的访客标识。把 `visitor_stats_api` 设为空字符串可关闭。[API 文档](https://github.com/soxft/busuanzi/wiki/API)
 
-### 添加歌曲
+### 使用网易云音乐歌单
 
-把音频文件放入 `static/audio/`，打开 `hugo.toml`，在 `[params.player.aplayer.options]` 下的 `audio = [ ... ]` 内加一行。每首歌填写 `name`、`artist` 和 `url`，`cover` 可以省略。保留已有条目就能组成播放列表。
+APlayer 通过 Meting 读取整张歌单。换歌单时，从网易云分享链接复制 `id=` 后的数字，填入 `hugo.toml` 中 `[params.player.meting.options]` 下的 `id`。曲目能否播放取决于网易云提供的网页音源。
+
+### 添加本地歌曲
+
+把 `[params.player.meting]` 下的 `enable` 改为 `false` 即可切回本地播放。把音频文件放入 `static/audio/`，打开 `hugo.toml`，在 `[params.player.aplayer.options]` 下的 `audio = [ ... ]` 内加一行。每首歌填写 `name`、`artist` 和 `url`，`cover` 可以省略。保留已有条目就能组成播放列表。
 
 ```toml
   { name = '歌名', artist = '作者', url = '/Re1nL/audio/my-song.mp3', cover = '/Re1nL/images/taichi.png' },

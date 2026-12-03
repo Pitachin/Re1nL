@@ -3,6 +3,8 @@ local: /Re1nL/resources/
 js:
   aplayer:
     src: local|aplayer@1.10.1/dist/APlayer.min.js
+  meting:
+    src: local|meting@2.0.2/dist/Meting.min.js
   clipboard:
     src: local|clipboard@2.0.11/dist/clipboard.min.js
   lazysizes:

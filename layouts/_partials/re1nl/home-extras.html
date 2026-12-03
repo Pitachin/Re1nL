@@ -6,7 +6,7 @@
       {{ i18n "re1nl_site_visitors" }} <span data-stat="site_uv"></span>
     </p>
   {{- end -}}
-  {{- if .Site.Params.player.aplayer.enable -}}
+  {{- if and .Site.Params.player.aplayer.enable (not .Site.Params.player.meting.enable) -}}
     <details>
       <summary>{{ i18n "re1nl_music_credit" }}</summary>
       <p>
