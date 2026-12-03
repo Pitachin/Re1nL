@@ -4,10 +4,6 @@
 
 A personal blog about learning, projects, and everyday life. The site uses Hugo and Reimu and offers Chinese and English editions, tags, archives, search, and light and dark modes. Hugo renders LaTeX with its built-in KaTeX at build time. The stylesheet and fonts are served with the site.
 
-[中文网站](https://pitachin.github.io/Re1nL/zh/) · [English site](https://pitachin.github.io/Re1nL/)
-
-The Reimu theme supplies the artwork on the math post cards. [Artwork](https://github.com/D-Sketon/hugo-theme-reimu/blob/v0.16.1/static/images/banner.webp)
-
 ## Preview on a Mac
 
 The deployment uses Hugo `0.171.0`. For the first preview, run these commands from the repository root.
