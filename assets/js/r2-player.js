@@ -59,8 +59,7 @@ function attachPlayer(container, tracks) {
     const oldVolume = readState('metingjs').volume;
     const player = new window.APlayer({
         container,
-        fixed: true,
-        mini: false,
+        fixed: false,
         autoplay: false,
         preload: 'none',
         listFolded: true,
@@ -74,9 +73,6 @@ function attachPlayer(container, tracks) {
         audio: tracks.map(track => ({ ...track, name: escapeText(track.name), artist: escapeText(track.artist) })),
     });
 
-    // The fixed template hides its controls and measures the bar once. Let CSS lay them out.
-    container.querySelector('.aplayer-body').style.removeProperty('width');
-    container.querySelector('.aplayer-info').style.removeProperty('display');
     configurePlaylistToggle(container, player);
 
     // APlayer's playlist template escapes text. Its now-playing labels use innerHTML.
@@ -128,12 +124,28 @@ function attachPlayer(container, tracks) {
     window.addEventListener('pagehide', save);
 }
 
+function placePlayer(container) {
+    // Match Reimu's before_sidebar placement with the same player across page changes.
+    const sidebar = document.querySelector('#content > #sidebar');
+    const slot = sidebar?.querySelector('.sidebar-wrapper-container');
+    const inline = Boolean(slot && getComputedStyle(sidebar).display !== 'none');
+    const parent = inline ? slot : document.body;
+    if (container.parentElement !== parent) {
+        if (inline) parent.prepend(container);
+        else parent.append(container);
+    }
+    container.classList.toggle('re1nl-player-inline', inline);
+}
+
 async function loadPlayer() {
     const container = document.createElement('div');
     container.id = 're1nl-music-player';
     container.setAttribute('role', 'region');
     container.setAttribute('aria-label', config.dataset.label);
-    document.body.append(container);
+    const place = () => placePlayer(container);
+    place();
+    window.matchMedia('(min-width: 960px)').addEventListener('change', place);
+    window.addEventListener('pjax:success', place);
 
     const showStatus = message => {
         const status = document.createElement('p');
