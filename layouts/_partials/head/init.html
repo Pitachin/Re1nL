@@ -1,4 +1,15 @@
 <link rel="canonical" href="{{ .Permalink }}">
+{{- $player := .Site.Params.player }}
+{{- if and $player.aplayer.enable $player.meting.enable (eq $player.meting.options.server "netease") (eq $player.meting.options.type "playlist") }}
+  {{- with resources.Get (printf "data/netease/%s.json" (string $player.meting.options.id)) }}
+    {{- $availability := . | fingerprint }}
+    {{- $playlistScript := resources.Get "js/netease-player.js" | minify | fingerprint }}
+    <meta name="re1nl-netease-playback" content="{{ $availability.RelPermalink }}"
+      data-unavailable="{{ i18n "re1nl_netease_unavailable" }}" data-skipped="{{ i18n "re1nl_netease_skipped" }}"
+      data-no-playback="{{ i18n "re1nl_netease_no_playback" }}">
+    <script type="module" src="{{ $playlistScript.RelPermalink }}" integrity="{{ $playlistScript.Data.Integrity }}"></script>
+  {{- end }}
+{{- end }}
 {{- if and hugo.IsProduction .Site.Params.re1nl.visitor_stats_api }}
 <meta name="re1nl-visitor-stats" content="{{ .Site.Params.re1nl.visitor_stats_api }}">
 {{- end }}

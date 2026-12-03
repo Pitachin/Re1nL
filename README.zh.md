@@ -67,7 +67,7 @@ $$
 
 ### 使用网易云音乐歌单
 
-APlayer 通过 Meting 读取整张歌单。换歌单时，从网易云分享链接复制 `id=` 后的数字，填入 `hugo.toml` 中 `[params.player.meting.options]` 下的 `id`。曲目能否播放取决于网易云提供的网页音源。
+APlayer 通过 Meting 读取整张歌单。换歌单时，从网易云分享链接复制 `id=` 后的数字，填入 `hugo.toml` 中 `[params.player.meting.options]` 下的 `id`。曲目能否播放取决于网易云提供的网页音源。歌单 `468804076` 的可用状态记录在 `assets/data/netease/468804076.json`，播放器会标注并跳过网易云报告无法外链播放的曲目。曲目仍会保留在完整列表中，可以手动点选重试。
 
 ### 添加本地歌曲
 

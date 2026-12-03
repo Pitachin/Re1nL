@@ -67,7 +67,7 @@ Apply Rolle's theorem to the auxiliary function.
 
 ### Use a NetEase Cloud Music playlist
 
-APlayer loads the linked playlist through Meting. To switch playlists, find the number after `id=` in the NetEase share link and set it as `id` under `[params.player.meting.options]` in `hugo.toml`. Playback depends on which tracks NetEase makes available to the web player.
+APlayer loads the linked playlist through Meting. To switch playlists, find the number after `id=` in the NetEase share link and set it as `id` under `[params.player.meting.options]` in `hugo.toml`. Playback depends on which tracks NetEase makes available to the web player. For playlist `468804076`, the snapshot in `assets/data/netease/468804076.json` lets APlayer mark and skip tracks that NetEase reported as unavailable. The full playlist still loads, and you can select a marked track to retry it.
 
 ### Add a local song
 
