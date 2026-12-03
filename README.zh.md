@@ -4,10 +4,6 @@
 
 这里记录学习、项目与日常。网站使用 Hugo 和 Reimu，提供中英文切换、标签、归档、搜索和深浅色模式。LaTeX 公式由 Hugo 内置的 KaTeX 在构建时排版，所需样式和字体随网站发布。
 
-[中文网站](https://pitachin.github.io/Re1nL/zh/) · [English site](https://pitachin.github.io/Re1nL/)
-
-数学文章卡片上的灵梦插画来自 D-Sketon 的 Reimu 主题。[插画来源](https://github.com/D-Sketon/hugo-theme-reimu/blob/v0.16.1/static/images/banner.webp)
-
 ## 在 Mac 上预览
 
 Hugo 的部署版本为 `0.171.0`。首次预览时，在仓库根目录运行以下命令。
