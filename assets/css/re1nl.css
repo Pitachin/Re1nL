@@ -59,6 +59,18 @@ body:has(.article-entry) #header {
     font-size: 0.875rem;
 }
 
+.sidebar-social:has(> .re1nl-social-row) {
+    width: 90%;
+    row-gap: 4px;
+}
+
+.re1nl-social-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+}
+
 #main .katex-display {
     overflow-x: auto;
     overflow-y: hidden;

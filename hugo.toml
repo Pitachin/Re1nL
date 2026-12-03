@@ -25,6 +25,15 @@ position = 'left'
 
 [params.social]
 github = 'https://github.com/Pitachin'
+# discord = 'https://discord.com/users/YOUR_USER_ID'
+# youtube = 'https://www.youtube.com/@your_handle'
+# twitter = 'https://x.com/your_handle'
+# linkedin = 'https://www.linkedin.com/in/your_profile/'
+
+# zhihu = 'https://www.zhihu.com/people/your_profile'
+# bilibili = 'https://space.bilibili.com/YOUR_USER_ID'
+# weixin = 'https://example.com/wechat-qr.png'
+# qq = 'https://example.com/your-qq-link'
 
 [params.triangle_badge]
 enable = true
