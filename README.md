@@ -61,21 +61,18 @@ Apply Rolle's theorem to the auxiliary function.
 
 ### Music, character, and visitor counts
 
-- APlayer sits at the bottom left and plays on demand. The bundled local recording is an Ogg transcode of Erik Satie’s *Gymnopédie No. 1*, performed by Kevin MacLeod. [Recording](https://commons.wikimedia.org/wiki/File:Gymnopedie_No._1_(ISRC_USUAN1100787).mp3) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+- The bottom-left APlayer reads `static/music/playlist.json`. Cloudflare Workers serves the approved tracks from the private R2 bucket `re1nl-music`. Audio loads on play, and track, position, volume and repeat mode are restored in the same browser. The player starts in playlist order and keeps playing as you navigate within the same tab.
 - The desktop homepage loads Reimu's Live2D widget and its external model on click. Set `live2d = false` under `[params.re1nl]` to turn it off.
 - The Busuanzi API provides article views and site visits and visitors in production. The browser stores the visitor identifier returned by the service. Set `visitor_stats_api = ''` to turn it off. [API documentation](https://github.com/soxft/busuanzi/wiki/API)
 
-### Use a NetEase Cloud Music playlist
+### Update the music playlist
 
-APlayer loads the linked playlist through Meting. To switch playlists, find the number after `id=` in the NetEase share link and set it as `id` under `[params.player.meting.options]` in `hugo.toml`. Playback depends on which tracks NetEase makes available to the web player. For playlist `468804076`, the snapshot in `assets/data/netease/468804076.json` lets APlayer mark and skip tracks that NetEase reported as unavailable. The full playlist still loads, and you can select a marked track to retry it.
+1. Keep the numeric position in each filename in the form `001 - Artist - Title.mp3`. Upload tracks to `r2:re1nl-music/touhou`. APlayer keeps the numbered order, and the generator prefers embedded ID3 titles and artists.
+2. Save a current R2 inventory with `rclone lsjson r2:re1nl-music/touhou --recursive --files-only --hash --hash-type MD5`. Keep a private JSON object that maps each approved relative filename to its SHA-256. The generator's optional `--audit` CSV lists the local SHA-256 for each file.
+3. Run `scripts/generate-music-playlist.py` with the local directory, the inventory file, `--approvals` pointing to that private JSON, and `--public-base` set to the deployed Worker origin. The script uses `mutagen==1.47.0` and verifies each file against its R2 copy before writing the playlist and the Worker allowlist.
+4. Deploy the updated Worker from `music-worker/` with `wrangler deploy`. Verify the change at the Worker URL, then commit the two generated JSON files and push the blog. Keep audio files, approval documents, and credentials outside the repository.
 
-### Add a local song
-
-Set `enable = false` under `[params.player.meting]` to switch to local songs. Place the audio file in `static/audio/`. In `hugo.toml`, append one line to the `audio = [ ... ]` list under `[params.player.aplayer.options]`. Give each track a `name`, `artist`, and `url`. The `cover` is optional. Keep the existing entries to build a playlist.
-
-```toml
-  { name = 'Song title', artist = 'Artist', url = '/Re1nL/audio/my-song.mp3', cover = '/Re1nL/images/taichi.png' },
-```
+Album artwork is maintained separately from the audio. Once approved covers have been uploaded and their checksums verified, run `scripts/apply-album-art.py` with the existing playlist, matched album metadata, and a fresh cover inventory. Deploy the updated Worker cover allowlist and commit the updated playlist. If a cover is unavailable, APlayer uses the site artwork.
 
 ## Publishing and configuration
 

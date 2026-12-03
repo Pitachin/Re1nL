@@ -61,21 +61,18 @@ $$
 
 ### 音乐、角色与访问统计
 
-- 左下角的 APlayer 点击后播放。随站附带的本地录音为 Erik Satie《Gymnopédie No. 1》，Kevin MacLeod 演奏，音频采用 Wikimedia Commons 的 Ogg 转码版。[录音来源](https://commons.wikimedia.org/wiki/File:Gymnopedie_No._1_(ISRC_USUAN1100787).mp3) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+- 左下角的 APlayer 读取 `static/music/playlist.json`。Cloudflare Worker 从私有 R2 Bucket `re1nl-music` 提供清单内已授权的曲目。点击后才加载音频，同一浏览器会记住曲目、进度、音量和循环模式。默认按歌单顺序播放，同一标签页内切换站内页面时继续播放。
 - 桌面首页的 Live2D 按钮会在点击时加载 Reimu 自带的插件和外部模型。可在 `[params.re1nl]` 下将 `live2d` 设为 `false`。
 - 独立访客与阅读数由不蒜子 API 提供。仅在生产模式下计数，浏览器保存服务返回的访客标识。把 `visitor_stats_api` 设为空字符串可关闭。[API 文档](https://github.com/soxft/busuanzi/wiki/API)
 
-### 使用网易云音乐歌单
+### 更新音乐歌单
 
-APlayer 通过 Meting 读取整张歌单。换歌单时，从网易云分享链接复制 `id=` 后的数字，填入 `hugo.toml` 中 `[params.player.meting.options]` 下的 `id`。曲目能否播放取决于网易云提供的网页音源。歌单 `468804076` 的可用状态记录在 `assets/data/netease/468804076.json`，播放器会标注并跳过网易云报告无法外链播放的曲目。曲目仍会保留在完整列表中，可以手动点选重试。
+1. 文件名保持 `001 - 艺术家 - 歌名.mp3` 的格式，再上传到 `r2:re1nl-music/touhou`。播放器按序号排列，歌名和艺术家优先读取 ID3 标签。
+2. 用 `rclone lsjson r2:re1nl-music/touhou --recursive --files-only --hash --hash-type MD5` 保存最新的 R2 清单。另存一份私有 JSON，把每个已获公开播放授权的相对文件名对应到该文件的 SHA-256。生成器的 `--audit` 参数可以导出本地校验值。
+3. 运行 `scripts/generate-music-playlist.py`，传入本地目录和 R2 清单，使用 `--approvals` 指定私有授权清单，并用 `--public-base` 指定已部署的 Worker 地址。生成器依赖 `mutagen==1.47.0`，会先校验本地文件与 R2 对象，再写出播放器清单和 Worker 的授权对象表。
+4. 在 `music-worker/` 运行 `wrangler deploy` 更新 Worker。确认新链接可播后，提交两个生成的 JSON 并推送博客。音频、授权文件和凭证均保留在仓库外。
 
-### 添加本地歌曲
-
-把 `[params.player.meting]` 下的 `enable` 改为 `false` 即可切回本地播放。把音频文件放入 `static/audio/`，打开 `hugo.toml`，在 `[params.player.aplayer.options]` 下的 `audio = [ ... ]` 内加一行。每首歌填写 `name`、`artist` 和 `url`，`cover` 可以省略。保留已有条目就能组成播放列表。
-
-```toml
-  { name = '歌名', artist = '作者', url = '/Re1nL/audio/my-song.mp3', cover = '/Re1nL/images/taichi.png' },
-```
+专辑封面与音频分开维护。已获授权的封面上传并核验校验和后，用现有播放清单、匹配后的专辑元数据和最新封面清单运行 `scripts/apply-album-art.py`，再部署新的 Worker 封面授权表并提交播放清单。缺少封面时，APlayer 继续使用站点默认图片。
 
 ## 发布与配置
 

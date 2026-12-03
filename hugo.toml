@@ -3,10 +3,6 @@ defaultContentLanguage = 'en'
 timeZone = 'America/Toronto'
 theme = 'reimu'
 
-[minify]
-# Preserve the autoplay and loop values on the MetingJS element.
-disableHTML = true
-
 [params]
 mainSections = ['posts']
 author = 'Re1nL'
@@ -56,33 +52,17 @@ qq_number = '1346751161'
 visitor_stats_api = 'https://busuanzi.9420.ltd/api'
 live2d = true
 
-[params.player.aplayer]
-enable = true
-
-[params.player.aplayer.options]
-fixed = true
-listFolded = true
-autoplay = false
-preload = 'none'
-loop = 'none'
-volume = 0.35
-audio = [
-  { name = 'Gymnopédie No. 1', artist = 'Erik Satie · Kevin MacLeod', url = '/Re1nL/audio/gymnopedie-no-1.ogg', cover = '/Re1nL/images/taichi.png' },
-]
-
-[params.player.meting]
-enable = true
-
-[params.player.meting.options]
-server = 'netease'
-type = 'playlist'
-id = '468804076'
+[params.re1nl.music]
+playlist = 'music/playlist.json'
 
 [params.preloader]
 enable = false
 
 [params.firework]
 enable = false
+
+[params.pjax]
+enable = true
 
 [params.pace]
 enable = false

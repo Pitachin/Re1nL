@@ -1,14 +1,13 @@
 <link rel="canonical" href="{{ .Permalink }}">
-{{- $player := .Site.Params.player }}
-{{- if and $player.aplayer.enable $player.meting.enable (eq $player.meting.options.server "netease") (eq $player.meting.options.type "playlist") }}
-  {{- with resources.Get (printf "data/netease/%s.json" (string $player.meting.options.id)) }}
-    {{- $availability := . | fingerprint }}
-    {{- $playlistScript := resources.Get "js/netease-player.js" | minify | fingerprint }}
-    <meta name="re1nl-netease-playback" content="{{ $availability.RelPermalink }}"
-      data-unavailable="{{ i18n "re1nl_netease_unavailable" }}" data-skipped="{{ i18n "re1nl_netease_skipped" }}"
-      data-no-playback="{{ i18n "re1nl_netease_no_playback" }}">
-    <script type="module" src="{{ $playlistScript.RelPermalink }}" integrity="{{ $playlistScript.Data.Integrity }}"></script>
-  {{- end }}
+{{- with .Site.Params.re1nl.music.playlist }}
+  {{- $music := resources.Get "js/r2-player.js" | minify | fingerprint }}
+  {{- $aplayer := hugo.Data.vendor.js.aplayer }}
+  {{- $playerURL := index (partial "helpers/vendorCdn.html" (dict "item" $aplayer "ctx" $.Site)) 0 }}
+  {{- partial "helpers/cdnCss.html" (dict "name" "aplayer" "ctx" $) }}
+  <meta name="re1nl-r2-playlist" content="{{ . | relURL }}" data-aplayer="{{ $playerURL }}"
+    data-label="{{ i18n "re1nl_music_label" }}" data-empty="{{ i18n "re1nl_music_empty" }}"
+    data-error="{{ i18n "re1nl_music_error" }}">
+  <script type="module" src="{{ $music.RelPermalink }}" integrity="{{ $music.Data.Integrity }}"></script>
 {{- end }}
 {{- if and hugo.IsProduction .Site.Params.re1nl.visitor_stats_api }}
 <meta name="re1nl-visitor-stats" content="{{ .Site.Params.re1nl.visitor_stats_api }}">
@@ -26,7 +25,7 @@
     {{- range $currentPage.AllTranslations }}
       {{- if eq .Language.Lang $target.Language.Lang }}{{ $target = . }}{{ end }}
     {{- end }}
-<meta id="re1nl-language" data-url="{{ $target.RelPermalink }}" data-locale="{{ .Language.Locale }}" data-label="{{ .Language.Label }}">
+<meta id="re1nl-language" data-current-locale="{{ $currentPage.Language.Locale }}" data-player-label="{{ i18n "re1nl_music_label" }}" data-url="{{ $target.RelPermalink }}" data-locale="{{ .Language.Locale }}" data-label="{{ .Language.Label }}">
   {{- end }}
 {{- end }}
 {{- $script := resources.Get "js/re1nl.js" | minify | fingerprint }}

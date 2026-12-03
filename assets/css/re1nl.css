@@ -360,3 +360,23 @@ body:has(.article-entry) #header {
     margin: 0 0 0.75rem;
     font-size: 0.9rem;
 }
+
+.re1nl-player-status {
+    position: fixed;
+    inset: auto auto max(12px, env(safe-area-inset-bottom)) 12px;
+    z-index: 98;
+    margin: 0;
+    padding: 0.5rem 0.8rem;
+    border-radius: 0.5rem;
+    background: var(--color-wrap);
+    color: var(--color-link);
+    box-shadow: var(--shadow-card-hover);
+    font-size: 0.85rem;
+}
+
+@media (max-width: 480px) {
+    #re1nl-music-player.aplayer-fixed:not(.aplayer-narrow) .aplayer-body {
+        box-sizing: border-box;
+        max-width: 100%;
+    }
+}
