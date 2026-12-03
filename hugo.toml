@@ -1,5 +1,5 @@
 baseURL = 'https://pitachin.github.io/Re1nL/'
-defaultContentLanguage = 'zh'
+defaultContentLanguage = 'en'
 timeZone = 'America/Toronto'
 theme = 'reimu'
 
@@ -35,8 +35,6 @@ instagram = 'https://www.instagram.com/j1aha0_r1n/'
 email = 'mailto:jackson.lin@mail.utoronto.ca'
 zhihu = 'https://www.zhihu.com/people/shi--47-48'
 bilibili = 'https://space.bilibili.com/294618388'
-weixin = 'images/weixin.jpg'
-qq = 'qq/'
 
 [params.triangle_badge]
 enable = true
@@ -143,7 +141,7 @@ home = ['HTML', 'RSS', 'JSON']
 title = 'Re1nL'
 label = '中文'
 locale = 'zh-Hans-CN'
-weight = 1
+weight = 2
 hasCJKLanguage = true
 
 [languages.zh.params]
@@ -153,7 +151,7 @@ subtitle = '只要不失去你的崇高，整个世界都会为你敞开。'
 [languages.zh.params.home_categories]
 enable = true
 content = [
-  { categories = '数学笔记', cover = 'images/banner.webp' },
+  { categories = '数学分析', cover = 'images/banner.webp' },
   { categories = '机器学习', cover = 'posts/gaussian-integral-to-euclidean-ball/snow.png' },
 ]
 
@@ -161,7 +159,7 @@ content = [
 title = 'Re1nL'
 label = 'English'
 locale = 'en-US'
-weight = 2
+weight = 1
 
 [languages.en.params]
 description = '紅い月が、今宵も美しい。'
@@ -169,7 +167,10 @@ subtitle = 'The world opens itself before those with noble hearts.'
 
 [languages.en.params.home_categories]
 enable = true
-content = [{ categories = 'Mathematics', cover = 'images/banner.webp' }]
+content = [
+  { categories = 'Analysis', cover = 'images/banner.webp' },
+  { categories = 'Machine Learning', cover = 'posts/gaussian-integral-to-euclidean-ball/snow.png'}
+  ]
 
 [markup.goldmark.renderHooks.image]
 useEmbedded = 'always'

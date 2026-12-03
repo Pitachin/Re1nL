@@ -5,7 +5,7 @@ draft: false
 cover: posts/gaussian-integral-to-euclidean-ball/snow.png
 banner: rgb(43, 13, 24)
 categories: ["机器学习"]
-tags: ["机器学习", "勒贝格积分"]
+tags: ["机器学习", "测度论"]
 ---
 
 ![冬天快到了 www 期待下雪](snow.png)
