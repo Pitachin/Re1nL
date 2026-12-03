@@ -39,8 +39,8 @@
     {{- $social = $social | append (dict "name" $name "url" $url) -}}
   {{- end -}}
 {{- end -}}
-{{- $internationalPlatforms := slice "github" "discord" "youtube" "twitter" "linkedin" -}}
-{{- $chinesePlatforms := slice "zhihu" "bilibili" "weixin" "qq" "weibo" -}}
+{{- $internationalPlatforms := slice "github" "twitter" "linkedin" "discord" "instagram" -}}
+{{- $chinesePlatforms := slice "email" "zhihu" "bilibili" "weixin" "qq" "weibo" -}}
 {{- $otherLinks := where $social "name" "not in" ($internationalPlatforms | append $chinesePlatforms) -}}
 <div class="sidebar-social" {{ if not (or $showMenu $mobile) }}style="margin-bottom: 20px;"{{ end }}>
   {{- range $index, $platforms := slice $internationalPlatforms $chinesePlatforms -}}
@@ -54,9 +54,15 @@
     {{- with $links -}}
       <div class="re1nl-social-row">
         {{- range . -}}
+          {{- $url := .url -}}
+          {{- if eq $url "qq/" -}}
+            {{- $url = $url | relLangURL -}}
+          {{- else if eq .name "weixin" -}}
+            {{- $url = $url | relURL -}}
+          {{- end -}}
           <div class="icon-{{ .name }} sidebar-social-icon">
             <a
-              href="{{ .url }}"
+              href="{{ $url }}"
               itemprop="url"
               target="_blank"
               aria-label="{{ .name }}"

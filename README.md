@@ -6,7 +6,7 @@ A personal blog about learning, projects, and everyday life. The site uses Hugo 
 
 [中文网站](https://pitachin.github.io/Re1nL/) · [English site](https://pitachin.github.io/Re1nL/en/)
 
-The banner comes from D-Sketon's Reimu theme. [Banner](https://github.com/D-Sketon/hugo-theme-reimu/blob/v0.16.1/static/images/banner.webp)
+The Reimu theme supplies the artwork on the math post cards. [Artwork](https://github.com/D-Sketon/hugo-theme-reimu/blob/v0.16.1/static/images/banner.webp)
 
 ## Preview on a Mac
 
@@ -44,6 +44,38 @@ $$
 ```
 
 The sample post also shows aligned equations. [Chinese Markdown](content/posts/mean-value-theorem.md) · [English Markdown](content/posts/mean-value-theorem.en.md)
+
+## Blog features
+
+The home calendar groups the current language's posts by publication date and shades each day by its total published word count. Add a Markdown file under `content/projects/` for a new project card. The card accepts `description`, `topics`, and `repository`.
+
+### Math blocks
+
+Use `theorem`, `definition`, `lemma`, `proof`, `exercise`, or `answer` with Markdown and the site's LaTeX delimiters. All accept optional `title` and `id` parameters. Answers are collapsed by default, and proofs accept `collapse=true`. Both can be nested inside exercises.
+
+```markdown
+{{< theorem title="Mean Value Theorem" id="mvt" >}}
+There is a $c\in(a,b)$ with $f'(c)=(f(b)-f(a))/(b-a)$.
+{{< /theorem >}}
+
+{{< proof collapse=true >}}
+Apply Rolle's theorem to the auxiliary function.
+{{< /proof >}}
+```
+
+### Music, character, and visitor counts
+
+- APlayer sits at the bottom left and plays on demand. The included recording is an Ogg transcode of Erik Satie’s *Gymnopédie No. 1*, performed by Kevin MacLeod. [Recording](https://commons.wikimedia.org/wiki/File:Gymnopedie_No._1_(ISRC_USUAN1100787).mp3) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+- The desktop homepage loads Reimu's Live2D widget and its external model on click. Set `live2d = false` under `[params.re1nl]` to turn it off.
+- The Busuanzi API provides article views and site visits and visitors in production. The browser stores the visitor identifier returned by the service. Set `visitor_stats_api = ''` to turn it off. [API documentation](https://github.com/soxft/busuanzi/wiki/API)
+
+### Add a song
+
+Place the audio file in `static/audio/`. In `hugo.toml`, append one line to the `audio = [ ... ]` list under `[params.player.aplayer.options]`. Give each track a `name`, `artist`, and `url`. The `cover` is optional. Keep the existing entries to build a playlist.
+
+```toml
+  { name = 'Song title', artist = 'Artist', url = '/Re1nL/audio/my-song.mp3', cover = '/Re1nL/images/taichi.png' },
+```
 
 ## Publishing and configuration
 

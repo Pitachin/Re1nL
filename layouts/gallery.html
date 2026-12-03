@@ -1,0 +1,32 @@
+{{ define "main" }}
+  <article class="re1nl-panel re1nl-gallery" aria-labelledby="gallery-title">
+    <h1 id="gallery-title">{{ .Title }}</h1>
+    {{- if hugo.Data.gallery }}
+    <div class="article-entry">
+      {{ .Content }}
+      <div class="re1nl-gallery-grid">
+        {{- range hugo.Data.gallery -}}
+          {{- $title := index .title $.Lang | default .title.en -}}
+          {{- $alt := index .alt $.Lang | default .alt.en -}}
+          {{- $image := printf "images/gallery/%s.webp" .file | relURL -}}
+          {{- $preview := printf "images/gallery/%s-preview.webp" .file | relURL -}}
+          <figure class="re1nl-gallery-image">
+            <a class="article-gallery-item" href="{{ $image }}" data-pswp-width="{{ .width }}" data-pswp-height="{{ .height }}">
+              <img src="{{ $preview }}" srcset="{{ $preview }} {{ .preview_width }}w, {{ $image }} {{ .width }}w"
+                sizes="(max-width: 659px) 100vw, (max-width: 959px) 50vw, 440px"
+                alt="{{ $alt }}" width="{{ .preview_width }}" height="{{ .preview_height }}" loading="lazy" decoding="async">
+            </a>
+            <figcaption>
+              <strong>{{ $title }}</strong>
+              <small><a href="{{ .source }}">{{ .author }}</a> · <a href="{{ .license_url }}">{{ .license }}</a></small>
+            </figcaption>
+          </figure>
+        {{- end -}}
+      </div>
+      <p><small>{{ i18n "re1nl_gallery_versions" }}</small></p>
+    </div>
+    {{- else }}
+      <p>{{ i18n "re1nl_gallery_empty" }}</p>
+    {{- end }}
+  </article>
+{{ end }}

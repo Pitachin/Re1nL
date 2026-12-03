@@ -1,0 +1,22 @@
+{{- $shortcode := .shortcode -}}
+{{- $title := i18n (printf "re1nl_math_%s" .kind) -}}
+{{- with $shortcode.Get "title" -}}{{- $title = printf "%s · %s" $title . -}}{{- end -}}
+{{- $id := $shortcode.Get "id" -}}
+{{- $body := $shortcode.Page.RenderString (dict "display" "block") .body -}}
+{{- if or (eq .kind "answer") (and (eq .kind "proof") (eq (lower (string ($shortcode.Get "collapse"))) "true")) -}}
+  {{- $fold := partial "re1nl/math-fold.html" (dict "kind" .kind "id" $id "title" $title "body" $body) -}}
+  {{- if and $shortcode.Parent (eq $shortcode.Parent.Name "exercise") -}}
+    {{- /* Keep rendered details outside RenderString, which strips embedded HTML. */ -}}
+    {{- $shortcode.Parent.Store.Add "re1nl-folds" (slice $fold) -}}
+  {{- else -}}
+    {{- $fold -}}
+  {{- end -}}
+{{- else -}}
+  <section class="re1nl-math re1nl-math-{{ .kind }}"{{ with $id }} id="{{ . }}"{{ end }}>
+    <p class="re1nl-math-heading"><strong>{{ $title }}</strong></p>
+    <div class="re1nl-math-body">
+      {{- $body -}}
+      {{- range $shortcode.Store.Get "re1nl-folds" -}}{{ . }}{{- end -}}
+    </div>
+  </section>
+{{- end -}}

@@ -1,0 +1,54 @@
+{{- /* Use publish dates, grouped in the site's time zone, from the current language only. */ -}}
+{{- $today := time.AsTime (now | time.Format "2006-01-02") -}}
+{{- $daysSinceMonday := mod (add (int $today.Weekday) 6) 7 -}}
+{{- $daysBack := add 357 $daysSinceMonday -}}
+{{- $start := $today.AddDate 0 0 (sub 0 $daysBack) -}}
+{{- $days := newScratch -}}
+{{- $posts := where .Site.RegularPages "Section" "in" .Site.Params.mainSections -}}
+{{- range $posts.ByPublishDate.Reverse -}}
+  {{- $date := time.AsTime (.PublishDate | time.Format "2006-01-02") -}}
+  {{- if and (not .Draft) (not ($date.Before $start)) (not ($date.After $today)) -}}
+    {{- $key := time.Format "2006-01-02" $date -}}
+    {{- $days.Add $key (slice .) -}}
+    {{- $days.Add "total" 1 -}}
+  {{- end -}}
+{{- end -}}
+<section class="re1nl-panel re1nl-writing" aria-labelledby="writing-activity">
+  <h2 id="writing-activity">{{ i18n "re1nl_activity" }}</h2>
+  <p>{{ printf (i18n "re1nl_activity_summary") ($days.Get "total" | default 0) }}</p>
+  <div class="re1nl-calendar-scroll" tabindex="0" role="region" aria-label="{{ i18n "re1nl_activity" }}">
+    <div class="re1nl-calendar">
+      {{- range seq 0 $daysBack -}}
+        {{- $date := $start.AddDate 0 0 . -}}
+        {{- $key := time.Format "2006-01-02" $date -}}
+        {{- $entries := $days.Get $key | default (slice) -}}
+        {{- $label := printf (i18n "re1nl_activity_day") $key (len $entries) -}}
+        {{- if $entries -}}
+          {{- $words := 0 -}}
+          {{- range $entries -}}{{- $words = add $words .WordCount -}}{{- end -}}
+          {{- $level := 1 -}}
+          {{- if ge $words 1000 -}}{{- $level = 3 -}}{{- else if ge $words 300 -}}{{- $level = 2 -}}{{- end -}}
+          <a id="writing-{{ $key }}" class="re1nl-calendar-day" data-level="{{ $level }}" href="{{ (index $entries 0).RelPermalink }}" title="{{ $label }}" aria-label="{{ $label }}"></a>
+        {{- else -}}
+          <span class="re1nl-calendar-day" title="{{ $label }}" aria-hidden="true"></span>
+        {{- end -}}
+      {{- end -}}
+    </div>
+  </div>
+  <div class="re1nl-calendar-legend">
+    <time datetime="{{ $start.Format "2006-01-02" }}">{{ $start.Format "2006-01-02" }}</time>
+    <span>{{ i18n "re1nl_activity_scale" }}</span>
+    <time datetime="{{ $today.Format "2006-01-02" }}">{{ $today.Format "2006-01-02" }}</time>
+  </div>
+  <details class="re1nl-activity-log">
+    <summary>{{ i18n "re1nl_activity_log" }}</summary>
+    <ul>
+      {{- range $posts.ByPublishDate.Reverse -}}
+        {{- $key := .PublishDate | time.Format "2006-01-02" -}}
+        {{- if and (not .Draft) ($days.Get $key) -}}
+          <li><time datetime="{{ $key }}">{{ $key }}</time> · <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+        {{- end -}}
+      {{- end -}}
+    </ul>
+  </details>
+</section>

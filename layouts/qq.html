@@ -1,0 +1,7 @@
+{{ define "main" }}
+  <section class="re1nl-panel" aria-labelledby="qq-title">
+    <h1 id="qq-title">{{ .Title }}</h1>
+    <p><code>{{ .Site.Params.re1nl.qq_number }}</code></p>
+    {{ .Content }}
+  </section>
+{{ end }}

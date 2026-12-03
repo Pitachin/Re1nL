@@ -1,0 +1,20 @@
+{{ define "main" }}
+  <section class="re1nl-panel re1nl-projects" aria-labelledby="projects-title">
+    <h1 id="projects-title">{{ .Title }}</h1>
+    {{ .Content }}
+    <div class="re1nl-project-grid">
+      {{- range .RegularPages.ByTitle -}}
+        <article class="re1nl-project">
+          <h2><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
+          {{- with .Description }}<p>{{ . }}</p>{{ end -}}
+          {{- with .Params.topics -}}
+            <ul class="re1nl-project-topics">
+              {{- range . -}}<li>{{ . }}</li>{{- end -}}
+            </ul>
+          {{- end -}}
+          {{- with .Params.repository }}<p><a href="{{ . }}">GitHub</a></p>{{ end -}}
+        </article>
+      {{- end -}}
+    </div>
+  </section>
+{{ end }}

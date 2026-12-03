@@ -9,10 +9,12 @@ author = 'Re1nL'
 email = ''
 banner = 'images/banner.webp'
 avatar = 're1nl.jpg'
-cover = 'rgb(43, 13, 24)'
+cover = 'images/cover.jpeg'
 menu = [
   { name = 'home', url = '' },
   { name = 'archives', url = 'archives/' },
+  { name = 'projects', url = 'projects/' },
+  { name = 're1nl_gallery', url = 'gallery/' },
   { name = 'tag', url = 'tags/' },
   { name = 'search', url = 'search/' },
 ]
@@ -29,11 +31,12 @@ twitter = 'https://x.com/@f_citrus2077'
 linkedin = 'https://www.linkedin.com/in/jiahao-lin-2956a6384/'
 discord = 'https://discord.com/users/sayuri'
 instagram = 'https://www.instagram.com/j1aha0_r1n/'
-youtube = 'https://www.youtube.com/@Pitachin'
 
+email = 'mailto:jackson.lin@mail.utoronto.ca'
 zhihu = 'https://www.zhihu.com/people/shi--47-48'
 bilibili = 'https://space.bilibili.com/294618388'
-
+weixin = 'images/weixin.jpg'
+qq = 'qq/'
 
 [params.triangle_badge]
 enable = true
@@ -45,6 +48,25 @@ type = false
 [params.footer]
 since = 2026
 busuanzi = false
+
+[params.re1nl]
+qq_number = '1346751161'
+visitor_stats_api = 'https://busuanzi.9420.ltd/api'
+live2d = true
+
+[params.player.aplayer]
+enable = true
+
+[params.player.aplayer.options]
+fixed = true
+listFolded = true
+autoplay = false
+preload = 'none'
+loop = 'none'
+volume = 0.35
+audio = [
+  { name = 'Gymnopédie No. 1', artist = 'Erik Satie · Kevin MacLeod', url = '/Re1nL/audio/gymnopedie-no-1.ogg', cover = '/Re1nL/images/taichi.png' },
+]
 
 [params.preloader]
 enable = false
@@ -59,10 +81,30 @@ enable = false
 enable = false
 
 [params.font]
-enable = false
+enable = true
+article = ['Mulish', 'Noto Serif SC']
+
+[params.custom_font]
+enable = true
+article = [
+  { name = 'LXGW WenKai', css = 'https://fontsapi.zeoseven.com/292/main/result.css' },
+]
 
 [params.math.katex]
 enable = false
+
+[related]
+includeNewer = true
+threshold = 50
+toLower = true
+
+[[related.indices]]
+name = 'tags'
+weight = 100
+
+[[related.indices]]
+name = 'categories'
+weight = 80
 
 [params.internal_theme.light]
 '--red-0' = '#b82941'
@@ -89,6 +131,10 @@ target = 'static'
 [[module.mounts]]
 source = 'themes/reimu/i18n/zh-CN.yml'
 target = 'i18n/zh.yml'
+
+[[module.mounts]]
+source = 'i18n'
+target = 'i18n'
 
 [outputs]
 home = ['HTML', 'RSS', 'JSON']

@@ -1,0 +1,19 @@
+<form class="re1nl-math re1nl-volume-lab" hidden>
+  <label>{{ i18n "re1nl_lab_dimensions" }}
+    <input name="dimensions" type="number" min="1" max="12" value="3" required>
+  </label>
+  <label>{{ i18n "re1nl_lab_samples" }}
+    <select name="samples">
+      <option value="2000">2,000</option>
+      <option value="20000" selected>20,000</option>
+      <option value="100000">100,000</option>
+    </select>
+  </label>
+  <button type="submit">{{ i18n "re1nl_lab_run" }}</button>
+  <dl role="status" aria-atomic="true" hidden>
+    <dt>{{ i18n "re1nl_lab_hits" }}</dt><dd data-result="hits"></dd>
+    <dt>{{ i18n "re1nl_lab_estimate" }}</dt><dd data-result="estimate"></dd>
+    <dt>{{ i18n "re1nl_lab_exact" }}</dt><dd data-result="exact"></dd>
+    <dt>{{ i18n "re1nl_lab_interval" }}</dt><dd data-result="interval"></dd>
+  </dl>
+</form>

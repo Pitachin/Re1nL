@@ -1,0 +1,18 @@
+{{ define "main" }}
+  <progress class="re1nl-reading-progress" max="100" value="0" aria-label="{{ i18n "re1nl_reading_progress" }}" hidden></progress>
+  {{- partial "article.html" . -}}
+  {{- if and hugo.IsProduction .Site.Params.re1nl.visitor_stats_api -}}
+    <p class="re1nl-post-views" hidden>
+      {{ i18n "re1nl_post_views" }} <span data-stat="page_pv"></span>
+    </p>
+  {{- end -}}
+  {{- $posts := where .Site.RegularPages "Section" "in" .Site.Params.mainSections -}}
+  {{- with first 3 ($posts.Related .) -}}
+    <section class="re1nl-panel" aria-labelledby="related-posts">
+      <h2 id="related-posts">{{ i18n "re1nl_related" }}</h2>
+      <ul class="re1nl-related">
+        {{- range . -}}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{- end -}}
+      </ul>
+    </section>
+  {{- end -}}
+{{ end }}

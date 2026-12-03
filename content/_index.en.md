@@ -1,0 +1,3 @@
+---
+banner: images/cover.jpeg
+---

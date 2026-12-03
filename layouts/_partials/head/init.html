@@ -1,4 +1,7 @@
 <link rel="canonical" href="{{ .Permalink }}">
+{{- if and hugo.IsProduction .Site.Params.re1nl.visitor_stats_api }}
+<meta name="re1nl-visitor-stats" content="{{ .Site.Params.re1nl.visitor_stats_api }}">
+{{- end }}
 <noscript><link rel="stylesheet" href="{{ "katex/katex.min.css" | relURL }}"></noscript>
 {{- $styles := resources.Get "css/re1nl.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $styles.RelPermalink }}" integrity="{{ $styles.Data.Integrity }}">

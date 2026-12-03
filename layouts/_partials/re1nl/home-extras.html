@@ -1,0 +1,27 @@
+<div class="re1nl-home-extras">
+  {{- if and hugo.IsProduction .Site.Params.re1nl.visitor_stats_api -}}
+    <p class="re1nl-site-stats" hidden>
+      {{ i18n "re1nl_site_views" }} <span data-stat="site_pv"></span>
+      <span aria-hidden="true"> · </span>
+      {{ i18n "re1nl_site_visitors" }} <span data-stat="site_uv"></span>
+    </p>
+  {{- end -}}
+  {{- if .Site.Params.player.aplayer.enable -}}
+    <details>
+      <summary>{{ i18n "re1nl_music_credit" }}</summary>
+      <p>
+        <a href="https://commons.wikimedia.org/wiki/File:Gymnopedie_No._1_(ISRC_USUAN1100787).mp3">Gymnopédie No. 1</a>
+        · Erik Satie · Kevin MacLeod · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>
+      </p>
+    </details>
+  {{- end -}}
+  {{- if .Site.Params.re1nl.live2d -}}
+    <div class="re1nl-character">
+      <button type="button" data-live2d="{{ "resources/D-Sketon/plugin-live2d/" | relURL }}"
+        data-loading="{{ i18n "re1nl_character_loading" }}" data-error="{{ i18n "re1nl_character_error" }}" hidden>
+        {{ i18n "re1nl_character" }}
+      </button>
+      <span role="status"></span>
+    </div>
+  {{- end -}}
+</div>
