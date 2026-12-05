@@ -3,7 +3,7 @@ title: "What Does a Dedekind Cut Actually Cut?"
 date: 2026-12-05
 draft: false
 categories: ["Analysis"]
-tags: ["Mathematical Analysis", "Real Numbers"]
+tags: ["Mathematical Analysis", "Real Numbers", "Analysis"]
 cover: posts/dedekind-cuts/cover.png
 ---
 
