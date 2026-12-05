@@ -14,6 +14,7 @@ The reason why we learn Dedekind cut is because we want to construct real number
 ### Dedekind Cuts
 
 A Dedekind cut is a subset ${}A \subseteq \mathbb{Q}{}$ s.t.
+
 (1). ${}A \neq \mathbb{Q}{}$, ${}A \neq \emptyset{}$\
 (2). If ${}\alpha \in A{}$ and ${}\beta \in \mathbb{Q},\ \beta < \alpha{}$, then ${}\beta \in A{}$\
 (3). ${}A{}$ has no largest element
