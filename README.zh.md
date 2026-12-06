@@ -69,7 +69,7 @@ $$
 
 ### 文章留言
 
-Waline 将留言保存在 Cloudflare D1 的 `re1nl-comments` 数据库。读者填写昵称即可留言，普通留言直接公开。含三个及以上链接，或同时含推广词和链接的留言进入待审核。编辑时触发规则的内容可以作为新留言提交审核。在页面顶部设定 `comments: false` 可关闭该页留言。[Waline 后台](https://re1nl-comments.r2-music.workers.dev/ui/)
+Waline 将留言保存在 Cloudflare D1 的 `re1nl-comments` 数据库。读者填写昵称即可留言，普通留言直接公开。常见的中英文人身攻击和辱骂、含三个及以上链接的留言，以及同时含推广词和链接的留言都会进入待审核。编辑时触发规则的内容可以作为新留言提交审核。在页面顶部设定 `comments: false` 可关闭该页留言。[Waline 后台](https://re1nl-comments.r2-music.workers.dev/ui/)
 
 更新 Worker 时，用有 Worker 和数据库管理权限的账号在 `comments-worker/` 运行 `npm ci` 与 `npm run deploy`。签名密钥 `JWT_TOKEN` 存放在 Worker Secrets 中。[Waline Workers 部署文档](https://waline.js.org/zh-CN/guide/deploy/worker.html)
 
