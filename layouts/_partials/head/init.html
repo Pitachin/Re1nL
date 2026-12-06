@@ -1,5 +1,8 @@
 <link rel="canonical" href="{{ .Permalink }}">
 <link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon-bocchi.png" | relURL }}">
+{{- if and .Site.Params.waline.enable .Site.Params.waline.serverURL }}
+  {{- partialCached "re1nl/waline-client.html" . }}
+{{- end }}
 {{- with .Site.Params.re1nl.music.playlist }}
   {{- $music := resources.Get "js/r2-player.js" | minify | fingerprint }}
   {{- $aplayer := hugo.Data.vendor.js.aplayer }}

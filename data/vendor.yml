@@ -14,7 +14,7 @@ js:
   snapdom:
     src: local|@zumer/snapdom@1.9.14/dist/snapdom.min.js
   waline:
-    src: local|@waline/client@2.15.8/dist/waline.mjs
+    src: local|re1nl-waline/waline.mjs
   photoswipe:
     src: local|photoswipe@5.4.4/dist/photoswipe.esm.min.js
   photoswipe_lightbox:

@@ -1,0 +1,9 @@
+{{- /* Sanitize the bundled Waline client's HTML preview before it enters the DOM. */ -}}
+{{- $source := readFile "themes/reimu/static/resources/@waline/client@2.15.8/dist/waline.mjs" -}}
+{{- $preview := "innerHTML:b.value" -}}
+{{- if ne (strings.Count $preview $source) 1 -}}
+  {{- errorf "Update the Waline preview sanitizer for the bundled client version" -}}
+{{- end -}}
+{{- $patched := replace $source $preview "innerHTML:DOMPurify.sanitize(b.value)" 1 -}}
+{{- $module := printf "%s\n%s" `import DOMPurify from './dompurify-3.5.1.mjs';` $patched -}}
+{{- (resources.FromString "resources/re1nl-waline/waline.mjs" $module).Publish -}}
