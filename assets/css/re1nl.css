@@ -340,8 +340,12 @@ body:has(.article-entry) #header {
 .re1nl-reading-progress::-webkit-progress-value { background: var(--red-1); }
 .re1nl-reading-progress::-moz-progress-bar { background: var(--red-1); }
 
-.re1nl-post-views {
-    margin-block: 0.75rem;
+.article-copyright a {
+    overflow-wrap: anywhere;
+}
+
+#comments {
+    scroll-margin-top: 5rem;
 }
 
 .article-entry .re1nl-math {

@@ -111,6 +111,13 @@ function initializeReadingProgress(signal) {
 }
 
 function initializeStats(signal) {
+    const articleFooter = document.querySelector('.article-footer');
+    const readings = document.querySelector('.re1nl-post-views');
+    if (articleFooter && readings) {
+        const categories = articleFooter.querySelector('.article-category-list, .article-tag-list');
+        articleFooter.insertBefore(readings, categories);
+    }
+
     const stats = document.querySelector('meta[name="re1nl-visitor-stats"]');
     const canonical = document.querySelector('link[rel="canonical"]');
     const fields = document.querySelectorAll('[data-stat]');

@@ -10,6 +10,7 @@ email = ''
 banner = 'images/banner.webp'
 avatar = 're1nl.jpg'
 cover = 'images/cover.jpeg'
+share = ['facebook', 'twitter', 'linkedin', 'reddit', 'weibo', 'qq', 'weixin', 'bluesky']
 menu = [
   { name = 'home', url = '' },
   { name = 'archives', url = 'archives/' },
@@ -46,6 +47,24 @@ type = false
 [params.footer]
 since = 2026
 busuanzi = false
+
+[params.article_copyright]
+enable = true
+
+[params.article_copyright.content]
+author = true
+link = true
+title = true
+date = true
+license = false
+
+[params.waline]
+enable = true
+serverURL = 'https://re1nl-comments.r2-music.workers.dev'
+pageview = false
+meta = ['nick', 'link']
+requiredMeta = ['nick']
+emoji = []
 
 [params.re1nl]
 qq_number = '1346751161'
@@ -133,13 +152,16 @@ home = ['HTML', 'RSS', 'JSON']
 [languages.zh]
 title = 'Re1nL'
 label = '中文'
-locale = 'zh-Hans-CN'
+locale = 'zh-CN'
 weight = 2
 hasCJKLanguage = true
 
 [languages.zh.params]
 description = '紅い月が、今宵も美しい。'
 subtitle = '只要不失去你的崇高，整个世界都会为你敞开。'
+
+[languages.zh.params.comment]
+title = '留言'
 
 [languages.zh.params.home_categories]
 enable = true

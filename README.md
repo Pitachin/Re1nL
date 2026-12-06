@@ -27,6 +27,8 @@ Save posts in `content/posts/`. Use `my-first-note.zh.md` for Chinese and `my-fi
 
 Put `<!--more-->` on its own line after a short plain-text introduction to use that introduction as the excerpt in post lists.
 
+Set `cover` in the post's front matter to use the same image on the article card and at the top of the article. Set `banner` when the article needs a different header image.
+
 ### Add equations
 
 Use `$…$` for inline equations and delimit display equations with `$$` on their own lines. The `\(…\)` and `\[…\]` delimiters also work. Write `&#36;` for a literal dollar sign.
@@ -64,6 +66,12 @@ Apply Rolle's theorem to the auxiliary function.
 - The APlayer above the sidebar profile opens the playlist below the controls. On narrow pages without a visible sidebar it sits at the bottom of the screen. It reads `static/music/playlist.json`. Cloudflare Workers serves the approved tracks from the private R2 bucket `re1nl-music`. Audio loads on play, and track, position, volume and repeat mode are restored in the same browser. The player starts in playlist order and keeps playing as you navigate within the same tab. Set `first_track` under `[params.re1nl.music]` to a track ID from the playlist to put it first.
 - The desktop homepage loads Reimu's Live2D widget and its external model on click. Set `live2d = false` under `[params.re1nl]` to turn it off.
 - The Busuanzi API provides article views and site visits and visitors in production. The browser stores the visitor identifier returned by the service. Set `visitor_stats_api = ''` to turn it off. [API documentation](https://github.com/soxft/busuanzi/wiki/API)
+
+### Article comments
+
+Waline saves comments in the `re1nl-comments` Cloudflare D1 database. Readers can leave a comment with a nickname. Approve pending comments in the [Waline dashboard](https://re1nl-comments.r2-music.workers.dev/ui/) from an administrator account. Use `comments: false` in a page's front matter to turn off its comment form.
+
+To update the Worker, run `npm ci` and `npm run deploy` in `comments-worker/` with an account that can manage the Worker and database. Keep the `JWT_TOKEN` signing key in Worker Secrets. [Waline Workers deployment guide](https://waline.js.org/en/guide/deploy/worker.html)
 
 ### Update the music playlist
 

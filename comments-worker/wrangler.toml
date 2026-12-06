@@ -1,0 +1,21 @@
+name = "re1nl-comments"
+main = "index.js"
+compatibility_date = "2026-09-30"
+workers_dev = true
+preview_urls = false
+
+[vars]
+SITE_NAME = "Re1nL"
+SITE_URL = "https://pitachin.github.io"
+SERVER_URL = "https://re1nl-comments.r2-music.workers.dev"
+SECURE_DOMAINS = "pitachin.github.io,re1nl-comments.r2-music.workers.dev"
+COMMENT_AUDIT = "true"
+DISABLE_REGION = "true"
+DISABLE_USERAGENT = "true"
+IPQPS = "60"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "re1nl-comments"
+database_id = "a7d5c7cc-294f-4543-affc-18463e44a566"
+migrations_dir = "node_modules/@waline/worker/migrations"

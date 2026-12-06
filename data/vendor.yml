@@ -9,6 +9,12 @@ js:
     src: local|lazysizes@5.3.2/lazysizes.min.js
   pjax:
     src: local|theme-shokax-pjax@0.0.3/dist/index.umd.js
+  qrcode:
+    src: local|qrcode@1.5.1/build/qrcode.js
+  snapdom:
+    src: local|@zumer/snapdom@1.9.14/dist/snapdom.min.js
+  waline:
+    src: local|@waline/client@2.15.8/dist/waline.mjs
   photoswipe:
     src: local|photoswipe@5.4.4/dist/photoswipe.esm.min.js
   photoswipe_lightbox:
@@ -17,6 +23,8 @@ js:
 css:
   aplayer:
     src: local|aplayer@1.10.1/dist/APlayer.min.css
+  waline:
+    src: local|@waline/client@2.15.8/dist/waline.css
   photoswipe:
     src: local|photoswipe@5.4.4/dist/photoswipe.css
   katex:

@@ -1,4 +1,5 @@
 <link rel="canonical" href="{{ .Permalink }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon-bocchi.png" | relURL }}">
 {{- with .Site.Params.re1nl.music.playlist }}
   {{- $music := resources.Get "js/r2-player.js" | minify | fingerprint }}
   {{- $aplayer := hugo.Data.vendor.js.aplayer }}

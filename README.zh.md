@@ -27,6 +27,8 @@ hugo new content posts/my-first-note.en.md
 
 在开头写一段纯文字导语，随后另起一行写 `<!--more-->`，文章列表便会用这段导语作摘要。
 
+在文章顶部设定 `cover`，文章卡片和正文顶部就会使用同一张图。需要给正文用另一张图时，可以另外设置 `banner`。
+
 ### 插入公式
 
 行内公式用 `$…$`，独立公式用单独的 `$$` 行包住。也支持 `\(…\)` 和 `\[…\]`。普通美元符号可写成 `&#36;`。
@@ -64,6 +66,12 @@ $$
 - APlayer 位于侧栏资料卡上方，歌单从播放条下方展开。在侧栏隐藏的窄屏页面上，播放器移至屏幕底部。它读取 `static/music/playlist.json`。Cloudflare Worker 从私有 R2 Bucket `re1nl-music` 提供清单内已授权的曲目。点击后才加载音频，同一浏览器会记住曲目、进度、音量和循环模式。默认按歌单顺序播放，同一标签页内切换站内页面时继续播放。将 `[params.re1nl.music]` 下的 `first_track` 设为歌单中的曲目 ID，就能把那首歌放到第一位。
 - 桌面首页的 Live2D 按钮会在点击时加载 Reimu 自带的插件和外部模型。可在 `[params.re1nl]` 下将 `live2d` 设为 `false`。
 - 独立访客与阅读数由不蒜子 API 提供。仅在生产模式下计数，浏览器保存服务返回的访客标识。把 `visitor_stats_api` 设为空字符串可关闭。[API 文档](https://github.com/soxft/busuanzi/wiki/API)
+
+### 文章留言
+
+Waline 将留言保存在 Cloudflare D1 的 `re1nl-comments` 数据库。读者填写昵称即可留言，管理员在 [Waline 后台](https://re1nl-comments.r2-music.workers.dev/ui/) 审核后公开。在页面顶部设定 `comments: false` 可关闭该页留言。
+
+更新 Worker 时，用有 Worker 和数据库管理权限的账号在 `comments-worker/` 运行 `npm ci` 与 `npm run deploy`。签名密钥 `JWT_TOKEN` 存放在 Worker Secrets 中。[Waline Workers 部署文档](https://waline.js.org/zh-CN/guide/deploy/worker.html)
 
 ### 更新音乐歌单
 

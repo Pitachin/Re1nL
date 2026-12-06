@@ -68,15 +68,19 @@ function loadScripts(scripts: HTMLScriptElement[], index: number) {
 if (window.Pjax) {
   const base = new URL(window.siteConfig.base);
   const basePath = base.pathname.replace(/\/?$/, "/");
+  const mobileMenuLinks = "#mobile-nav a.sidebar-menu-link-dummy";
+  const isInternalLink = (link: HTMLAnchorElement) => {
+    const url = new URL(link.href, location.href);
+    // Hugo also emits taxonomy links without a trailing slash.
+    const lastSegment = url.pathname.split("/").at(-1);
+    return !link.target && !link.hasAttribute("download") &&
+      url.origin === location.origin && url.pathname.startsWith(basePath) &&
+      (!lastSegment?.includes(".") || lastSegment.endsWith(".html"));
+  };
   Pjax.prototype.getElements = function (root: ParentNode) {
-    return [...root.querySelectorAll<HTMLAnchorElement>("a[href]")].filter((link) => {
-      const url = new URL(link.href, location.href);
-      // Hugo also emits taxonomy links without a trailing slash.
-      const lastSegment = url.pathname.split("/").at(-1);
-      return !link.target && !link.hasAttribute("download") &&
-        url.origin === location.origin && url.pathname.startsWith(basePath) &&
-        (!lastSegment?.includes(".") || lastSegment.endsWith(".html"));
-    });
+    return [...root.querySelectorAll<HTMLAnchorElement>("a[href]")].filter(
+      (link) => isInternalLink(link) && !link.matches(mobileMenuLinks),
+    );
   };
   const navigation = new window.Pjax({
     selectors: [
@@ -118,6 +122,9 @@ if (window.Pjax) {
         if (rss) oldEl.prepend(rss);
         this.onSwitch();
       },
+      // Replacing the nodes also clears the previous page's image and inline styles.
+      "#header>img": Pjax.switches.outerHTML,
+      "#header>picture": Pjax.switches.outerHTML,
       "#header-title": Pjax.switches.outerHTML,
       "#subtitle-wrap": Pjax.switches.outerHTML,
       "#main": function (oldEl, newEl) {
@@ -135,6 +142,15 @@ if (window.Pjax) {
       },
     },
     cacheBust: false,
+  });
+  // Reimu rebinds each mobile menu link's click handler after navigation.
+  document.addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
+        event.ctrlKey || event.shiftKey || event.altKey || !(event.target instanceof Element)) return;
+    const link = event.target.closest<HTMLAnchorElement>(mobileMenuLinks);
+    if (!link || !isInternalLink(link)) return;
+    event.preventDefault();
+    if (link.href !== location.href) navigation.loadUrl(link.href, { triggerElement: link });
   });
   window.addEventListener("re1nl:refresh-links", () => navigation.refresh());
 }

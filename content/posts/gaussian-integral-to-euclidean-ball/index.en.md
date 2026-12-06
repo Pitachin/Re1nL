@@ -3,7 +3,6 @@ title: "From the Gaussian Integral to High-Dimensional Geometry: The Volume of a
 date: 2026-11-07
 draft: false
 cover: posts/gaussian-integral-to-euclidean-ball/snow.png
-banner: rgb(43, 13, 24)
 categories: ["Machine Learning"]
 tags: ["High-Dimensional Geometry", "Gaussian Integral", "Gamma Function", "Measure Theory", "Curse of Dimensionality", "Machine Learning"]
 aliases: ["/en/posts/gaussian-integral-to-euclidean-ball/"]
