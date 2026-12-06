@@ -1,4 +1,5 @@
 projects = "Projects"
+re1nl_lab_nav = "Lab"
 re1nl_gallery = "Gallery"
 re1nl_gallery_empty = "No images yet."
 re1nl_gallery_versions = "Images resized and encoded as WebP."
@@ -32,3 +33,24 @@ re1nl_lab_hits = "Samples inside the ball"
 re1nl_lab_estimate = "Estimated volume"
 re1nl_lab_exact = "Exact volume"
 re1nl_lab_interval = "95% confidence interval"
+
+[re1nl_home_experiment]
+other = 'Monte Carlo experiment'
+[re1nl_home_lab_title]
+other = 'What happens to a ball in 10 dimensions?'
+[re1nl_home_lab_description]
+other = 'Pick a random point in a cube. What are the odds it lands inside the ball?'
+[re1nl_home_sample]
+other = 'Sample 2,000 points'
+[re1nl_home_hit_rate]
+other = 'theoretical hit rate'
+[re1nl_home_full_experiment]
+other = 'Open the full experiment'
+[re1nl_home_featured]
+other = 'Featured note'
+[re1nl_home_read]
+other = 'Read the note'
+[re1nl_home_latest]
+other = 'More notes'
+[re1nl_home_topics]
+other = 'Topics'

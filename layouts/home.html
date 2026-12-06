@@ -1,55 +1,28 @@
 {{- define "main" -}}
   {{- $ctx := . -}}
+  {{- $posts := where .Site.RegularPages "Section" "in" .Site.Params.mainSections -}}
+  {{- $featured := false -}}
+  {{- with first 1 $posts.ByDate.Reverse -}}
+    {{- $featured = index . 0 -}}
+    {{- $posts = complement (slice $featured) $posts -}}
+  {{- end -}}
   {{- $pageSize := 0 -}}
   {{- with $.Site.Params.paginate.post -}}
     {{- $pageSize = . -}}
   {{- end -}}
   {{- $paginator := "" -}}
   {{- if gt $pageSize 0 -}}
-    {{- $paginator = .Paginate (where .Site.RegularPages "Section" "in" .Site.Params.mainSections) $pageSize -}}
+    {{- $paginator = .Paginate $posts $pageSize -}}
   {{- else -}}
-    {{- $paginator = .Paginate (where .Site.RegularPages "Section" "in" .Site.Params.mainSections) -}}
+    {{- $paginator = .Paginate $posts -}}
   {{- end -}}
   {{- $sort_config := .Site.Params.sort_order.home -}}
-  {{- if and (eq 1 $paginator.PageNumber) ($ctx.Site.Params.home_categories.enable) -}}
-    <div class="post-categories-wrapper" data-aos="{{ $ctx.Site.Params.animation.options.home.post }}">
-      {{- range $k, $v := $ctx.Site.Params.home_categories.content -}}
-        {{- if $v.categories -}}
-          <div class="post-categories-wrap">
-            <a class="post-link" href="{{ (printf "%s%s" "categories/" (urlize $v.categories)) | relLangURL }}" aria-label="{{ $v.categories }}" title="{{ $v.categories }}"></a>
-            <div class="post-categories-cover">
-              {{- if $v.cover -}}
-                <img
-                  data-src="{{ $v.cover | relURL }}"
-                  data-sizes="auto"
-                  alt="{{ $v.categories }}"
-                  class="lazyload"
-                />
-              {{- else -}}
-                {{- $cover := partial "helpers/randomCover.html" $ctx -}}
-                {{- if $cover -}}
-                  <img
-                    data-src="{{ $cover | relURL }}"
-                    data-sizes="auto"
-                    alt="{{ $v.categories }}"
-                    class="lazyload"
-                  />
-                {{- else -}}
-                  <img
-                    data-src="{{ $ctx.Site.Params.banner | relURL }}"
-                    data-sizes="auto"
-                    alt="{{ $v.categories }}"
-                    class="lazyload"
-                  />
-                {{- end -}}
-              {{- end -}}
-              <h2>{{ $v.categories }}</h2>
-              <h3>{{ i18n "home_categories.count" (len (index $ctx.Site.Taxonomies.categories (lower $v.categories))) }}</h3>
-            </div>
-          </div>
-        {{- end -}}
-      {{- end -}}
-    </div>
+  <div class="re1nl-home-feed">
+  {{- if eq $paginator.PageNumber 1 -}}
+    {{- partial "re1nl/home-feature.html" (dict "article" $featured "experiment" (.GetPage "/lab")) -}}
+    {{- if $paginator.Pages -}}
+      <h2 class="re1nl-home-section-title">{{ i18n "re1nl_home_latest" }}</h2>
+    {{- end -}}
   {{- end -}}
   {{- if eq $sort_config "weight" -}}
     {{- range $k, $v := $paginator.Pages.ByWeight -}}
@@ -74,7 +47,17 @@
   {{- end -}}
   {{- partial "pagination.html" . -}}
   {{- if eq $paginator.PageNumber 1 -}}
+    {{- if $ctx.Site.Params.home_categories.enable -}}
+      <nav class="re1nl-home-topics" aria-label="{{ i18n "re1nl_home_topics" }}">
+        {{- range $ctx.Site.Params.home_categories.content -}}
+          {{- with .categories -}}
+            <a href="{{ (printf "categories/%s/" (urlize .)) | relLangURL }}">{{ . }}</a>
+          {{- end -}}
+        {{- end -}}
+      </nav>
+    {{- end -}}
     {{- partial "re1nl/writing-activity.html" . -}}
     {{- partial "re1nl/home-extras.html" . -}}
   {{- end -}}
+  </div>
 {{- end -}}

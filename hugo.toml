@@ -15,6 +15,7 @@ menu = [
   { name = 'home', url = '' },
   { name = 'archives', url = 'archives/' },
   { name = 'projects', url = 'projects/' },
+  { name = 're1nl_lab_nav', url = 'lab/' },
   { name = 're1nl_gallery', url = 'gallery/' },
   { name = 'tag', url = 'tags/' },
   { name = 'search', url = 'search/' },

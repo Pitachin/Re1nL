@@ -1,0 +1,41 @@
+<div class="re1nl-home-feature">
+  {{- with .experiment }}
+    <section class="re1nl-home-lab" aria-labelledby="home-lab-title">
+      <div class="re1nl-home-kicker">{{ i18n "re1nl_home_experiment" }}</div>
+      <h2 id="home-lab-title">{{ i18n "re1nl_home_lab_title" }}</h2>
+      <p>{{ i18n "re1nl_home_lab_description" }}</p>
+      <div class="re1nl-home-lab-actions" data-home-lab-controls hidden>
+        <div class="re1nl-dimensions" role="group" aria-label="{{ i18n "re1nl_lab_dimensions" }}">
+          <button type="button" data-dimensions="2" aria-pressed="true">2D</button>
+          <button type="button" data-dimensions="10" aria-pressed="false">10D</button>
+        </div>
+        <button type="button" class="re1nl-home-sample" data-home-sample>{{ i18n "re1nl_home_sample" }}</button>
+      </div>
+      <div class="re1nl-home-rate" role="status" aria-atomic="true">
+        <strong data-home-hit-rate>78.54%</strong> <span>{{ i18n "re1nl_home_hit_rate" }}</span>
+        <p data-home-sample-result hidden>{{ i18n "re1nl_lab_hits" }} <span data-home-hit-count></span></p>
+      </div>
+      <div class="re1nl-home-rate-bar" aria-hidden="true"><span data-home-hit-bar></span></div>
+      <a class="re1nl-home-action" href="{{ .RelPermalink }}">{{ i18n "re1nl_home_full_experiment" }} <span aria-hidden="true">→</span></a>
+    </section>
+  {{- end }}
+  {{- with .article }}
+    <article class="re1nl-home-note">
+      <a href="{{ .Params.link | default .RelPermalink }}"{{ with .Params.link }} target="_blank" rel="noopener nofollow noreferrer"{{ end }}>
+        {{- with .Params.cover }}
+          {{- if not (hasPrefix . "rgb") }}
+            <img src="{{ . | relURL }}" alt="" decoding="async">
+          {{- end }}
+        {{- end }}
+        <div class="re1nl-home-note-body">
+          <div class="re1nl-home-kicker">{{ i18n "re1nl_home_featured" }}</div>
+          <h2>{{ .Title }}</h2>
+          {{- with .Description | default .Summary }}
+            <p>{{ . | plainify | truncate 135 }}</p>
+          {{- end }}
+          <span class="re1nl-home-action">{{ i18n "re1nl_home_read" }} <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+    </article>
+  {{- end }}
+</div>

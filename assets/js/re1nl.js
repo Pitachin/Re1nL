@@ -195,7 +195,65 @@ function initializeCharacter() {
     }
 }
 
-function initializeLabs() {
+function sampleUnitBall(dimensions, samples) {
+    let hits = 0;
+    for (let sample = 0; sample < samples; sample++) {
+        let squaredNorm = 0;
+        for (let axis = 0; axis < dimensions && squaredNorm <= 1; axis++) {
+            squaredNorm += (2 * Math.random() - 1) ** 2;
+        }
+        if (squaredNorm <= 1) hits++;
+    }
+    return hits;
+}
+
+function unitBallVolume(dimensions) {
+    let volume = dimensions % 2 ? 2 : 1;
+    for (let dimension = 2 + (dimensions % 2); dimension <= dimensions; dimension += 2) {
+        volume *= 2 * Math.PI / dimension;
+    }
+    return volume;
+}
+
+function initializeHomeLab(signal) {
+    const lab = document.querySelector('.re1nl-home-lab');
+    if (!lab) return;
+
+    const format = new Intl.NumberFormat(document.documentElement.lang || undefined, { style: 'percent', maximumFractionDigits: 2 });
+    const countFormat = new Intl.NumberFormat(document.documentElement.lang || undefined);
+    const controls = lab.querySelector('[data-home-lab-controls]');
+    const choices = [...lab.querySelectorAll('[data-dimensions]')];
+    const rateLabel = lab.querySelector('[data-home-hit-rate]');
+    const bar = lab.querySelector('[data-home-hit-bar]');
+    const sampleResult = lab.querySelector('[data-home-sample-result]');
+    const hitCount = lab.querySelector('[data-home-hit-count]');
+    const samples = 2000;
+    let dimensions = Number(choices.find(choice => choice.getAttribute('aria-pressed') === 'true').dataset.dimensions);
+
+    function showRate() {
+        const rate = unitBallVolume(dimensions) / 2 ** dimensions;
+        rateLabel.textContent = format.format(rate);
+        bar.style.width = `${rate * 100}%`;
+        sampleResult.hidden = true;
+    }
+
+    for (const choice of choices) {
+        choice.addEventListener('click', () => {
+            dimensions = Number(choice.dataset.dimensions);
+            for (const button of choices) button.setAttribute('aria-pressed', String(button === choice));
+            showRate();
+        }, { signal });
+    }
+    lab.querySelector('[data-home-sample]').addEventListener('click', () => {
+        const hits = sampleUnitBall(dimensions, samples);
+        hitCount.textContent = `${countFormat.format(hits)} / ${countFormat.format(samples)}`;
+        sampleResult.hidden = false;
+    }, { signal });
+    showRate();
+    controls.hidden = false;
+}
+
+function initializeLabs(signal) {
     for (const lab of document.querySelectorAll('.re1nl-volume-lab')) {
         const format = new Intl.NumberFormat(document.documentElement.lang || undefined, { maximumSignificantDigits: 6 });
         lab.hidden = false;
@@ -203,20 +261,8 @@ function initializeLabs() {
             event.preventDefault();
             const dimensions = lab.elements.dimensions.valueAsNumber;
             const samples = Number(lab.elements.samples.value);
-            let hits = 0;
-            for (let sample = 0; sample < samples; sample++) {
-                let squaredNorm = 0;
-                for (let axis = 0; axis < dimensions && squaredNorm <= 1; axis++) {
-                    squaredNorm += (2 * Math.random() - 1) ** 2;
-                }
-                if (squaredNorm <= 1) hits++;
-            }
-
+            const hits = sampleUnitBall(dimensions, samples);
             const cubeVolume = 2 ** dimensions;
-            let exact = dimensions % 2 ? 2 : 1;
-            for (let dimension = 2 + (dimensions % 2); dimension <= dimensions; dimension += 2) {
-                exact *= 2 * Math.PI / dimension;
-            }
             const p = hits / samples;
             const z = 1.96;
             const correction = z ** 2 / samples;
@@ -227,14 +273,14 @@ function initializeLabs() {
             const results = {
                 hits: `${format.format(hits)} / ${format.format(samples)}`,
                 estimate: format.format(p * cubeVolume),
-                exact: format.format(exact),
+                exact: format.format(unitBallVolume(dimensions)),
                 interval: `${format.format(lower)} – ${format.format(upper)}`,
             };
             for (const [name, value] of Object.entries(results)) {
                 lab.querySelector(`[data-result="${name}"]`).textContent = value;
             }
             lab.querySelector('dl').hidden = false;
-        });
+        }, { signal });
     }
 }
 
@@ -246,7 +292,8 @@ function initializePage() {
     initializeReadingProgress(pageScope.signal);
     initializeStats(pageScope.signal);
     initializeCharacter();
-    initializeLabs();
+    initializeHomeLab(pageScope.signal);
+    initializeLabs(pageScope.signal);
 }
 
 initializePage();

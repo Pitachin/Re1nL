@@ -1,4 +1,5 @@
 projects = "项目"
+re1nl_lab_nav = "实验室"
 re1nl_gallery = "画廊"
 re1nl_gallery_empty = "暂无图片。"
 re1nl_gallery_versions = "图片已缩放并转换为 WebP。"
@@ -32,3 +33,24 @@ re1nl_lab_hits = "落在球内的样本"
 re1nl_lab_estimate = "体积估计"
 re1nl_lab_exact = "精确体积"
 re1nl_lab_interval = "95% 置信区间"
+
+[re1nl_home_experiment]
+other = '蒙特卡洛实验'
+[re1nl_home_lab_title]
+other = '到了 10 维，球还占多大？'
+[re1nl_home_lab_description]
+other = '在立方体里随机挑一点，它落在内切球里的概率有多大？'
+[re1nl_home_sample]
+other = '随机取 2,000 个点'
+[re1nl_home_hit_rate]
+other = '理论命中率'
+[re1nl_home_full_experiment]
+other = '打开完整实验'
+[re1nl_home_featured]
+other = '精选笔记'
+[re1nl_home_read]
+other = '读这篇笔记'
+[re1nl_home_latest]
+other = '更多笔记'
+[re1nl_home_topics]
+other = '主题'
