@@ -61,7 +61,7 @@ license = false
 [params.waline]
 enable = true
 serverURL = 'https://re1nl-comments.r2-music.workers.dev'
-pageview = false
+pageview = true
 meta = ['nick', 'link']
 requiredMeta = ['nick']
 emoji = []

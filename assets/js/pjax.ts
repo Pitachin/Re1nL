@@ -128,14 +128,15 @@ if (window.Pjax) {
       "#header-title": Pjax.switches.outerHTML,
       "#subtitle-wrap": Pjax.switches.outerHTML,
       "#main": function (oldEl, newEl) {
-        const scripts = [...newEl.querySelectorAll("script")];
+        // The success handler re-executes scripts marked data-pjax after the swap.
+        const scripts = [...newEl.querySelectorAll("script:not([data-pjax])")];
         loadScripts(scripts, 0);
         oldEl.outerHTML = newEl.outerHTML;
         this.onSwitch();
       },
       "#mobile-nav": Pjax.switches.outerHTML,
       "#lazy-script": function (oldEl, newEl) {
-        const scripts = [...newEl.querySelectorAll("script")];
+        const scripts = [...newEl.querySelectorAll("script:not([data-pjax])")];
         loadScripts(scripts, 0);
         oldEl.innerHTML = newEl.innerHTML;
         this.onSwitch();

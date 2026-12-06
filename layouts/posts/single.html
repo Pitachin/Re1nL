@@ -1,11 +1,6 @@
 {{ define "main" }}
   <progress class="re1nl-reading-progress" max="100" value="0" aria-label="{{ i18n "re1nl_reading_progress" }}" hidden></progress>
   {{- partial "article.html" . -}}
-  {{- if and hugo.IsProduction .Site.Params.re1nl.visitor_stats_api -}}
-    <span class="article-visitor-link re1nl-post-views" hidden>
-      <span data-stat="page_pv"></span> {{ i18n "reading" }}
-    </span>
-  {{- end -}}
   {{- $posts := where .Site.RegularPages "Section" "in" .Site.Params.mainSections -}}
   {{- with first 3 ($posts.Related .) -}}
     <section class="re1nl-panel" aria-labelledby="related-posts">
