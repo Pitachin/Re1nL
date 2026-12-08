@@ -1,7 +1,7 @@
 ---
 title: "Introduction to Combinatorics"
 date: 2026-12-08
-draft: true
+draft: false
 categories: ["Combinatorics"]
 tags: ["Counting", "Induction", "Pigeonhole Principle", "Graph Theory", "Inclusion-Exclusion", "Generating Function", "Recurrence"]
 cover: posts/applied-combinatorics/cover.jpeg
