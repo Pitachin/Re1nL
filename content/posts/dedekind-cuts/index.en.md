@@ -19,8 +19,8 @@ A Dedekind cut is a subset ${}A \subseteq \mathbb{Q}{}$ s.t.
 (2). If ${}\alpha \in A{}$ and ${}\beta \in \mathbb{Q},\ \beta < \alpha{}$, then ${}\beta \in A{}$\
 (3). ${}A{}$ has no largest element
 
-1. ${}\sup A \in \mathbb{Q}{}$. e.g. ${}A = \{ \alpha \in \mathbb{Q} : \alpha < 2 \}{}$. But ${}\sup A{}$ is not in ${}A{}$.
-2. ${}A{}$ has no supremum in ${}\mathbb{Q}{}$. e.g. ${}A = \{ \alpha \in \mathbb{Q} : \alpha \le 0 \text{ or } \alpha^{2} < 2 \}{}$. We need the negative rationals as well, since the cut is closed downward.
+> 1. ${}\sup A \in \mathbb{Q}{}$. e.g. ${}A = \{ \alpha \in \mathbb{Q} : \alpha < 2 \}{}$. But ${}\sup A{}$ is not in ${}A{}$.
+> 2. ${}A{}$ has no supremum in ${}\mathbb{Q}{}$. e.g. ${}A = \{ \alpha \in \mathbb{Q} : \alpha \le 0 \text{ or } \alpha^{2} < 2 \}{}$. We need the negative rationals as well, since the cut is closed downward.
 
 ### Constructing the Real number
 Now consider the following,
