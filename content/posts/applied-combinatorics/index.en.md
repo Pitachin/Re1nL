@@ -313,7 +313,7 @@ A **walk** follows adjacent vertices and may repeat them. A **path** has distinc
 
 ![The lettered ten-vertex graph from the notes, used for the walk, path, cycle, and subgraph examples.](walks-graph.png)
 
-In the drawing, ${}(a,b,g,b,c,h,f,h,i){}$ is a walk, ${}(a,f,i,d,e){}$ is a path of length 4, and ${}(c,h,j,g,i,d,c){}$ is a cycle of length 6.
+In the drawing, ${}(a,b,g,b,c,h,f,h,j){}$ is a walk, ${}(a,f,i,d,e){}$ is a path of length 4, and ${}(c,h,j,g,i,d,c){}$ is a cycle of length 6.
 
 A **subgraph** ${}H=(W,F){}$ has ${}W\subseteq V{}$ and ${}F\subseteq E{}$, with both ends of each edge in ${}W{}$. It is **spanning** if ${}W=V{}$. The path graph ${}P_n{}$ joins ${}1,2,\ldots,n{}$ consecutively. The cycle graph ${}C_n{}$ for ${}n\ge3{}$ also joins ${}n{}$ to 1. Paths and cycles in ${}G{}$ are subgraphs isomorphic to these graphs.
 
@@ -493,7 +493,7 @@ $$
 
 **Surjections.** For ${}f:[n]\to[m]{}$, a bad event is missing one specified target. If a given ${}k{}$-set of targets is missed, there are ${}(m-k)^n{}$ functions. Sum over the choices of the missing set to get
 $$
-\#\{\text{surjections }[n]\to[m]\}
+S(n, m)
 =\sum_{k=0}^m(-1)^k\binom mk(m-k)^n
 $$
 
