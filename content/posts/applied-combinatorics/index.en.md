@@ -423,9 +423,23 @@ For a simple planar graph with ${}v\ge3{}$ vertices and ${}e{}$ edges, ${}e\le3v
 
 {{< proof title="Count face boundaries" collapse=true >}}
 
-It is enough to prove the bounds for a connected graph. We can join different components with edges without introducing crossings or triangles. In a connected drawing, the sum of the face boundary lengths is ${}2e{}$, counting a bridge twice on its incident face. Each face has boundary length at least 3, or at least 4 in the triangle-free case. The potential length-two walk along a single bridge is not an entire face boundary when the connected graph has at least three vertices.
+It is enough to prove the bounds for a connected graph. We can join different components with edges without introducing crossings or triangles. This keeps the vertex count fixed and increases the edge count, so the bounds for the connected graph also hold for the original graph.
 
-Use ${}3f\le2e{}$ or ${}4f\le2e{}$ in ${}v-e+f=2{}$ to get the bounds.
+In a connected planar drawing, let ${}\ell(F){}$ be the boundary length of a face ${}F{}$, counting edge occurrences, and let ${}\mathcal F{}$ be the set of faces. Each edge has two sides, and each side contributes once to the boundary length of the face it borders. Both sides of a bridge border the same face, so that face counts the bridge twice. Each edge also has two endpoints and contributes one to the degree of each. Counting all edges in these two ways gives
+$$
+\sum_{F\in\mathcal F}\ell(F)=2e=\sum_{x\in V}\deg(x).
+$$
+
+Because the graph is simple, a boundary walk of length one would require a loop. A boundary walk of length two would have to traverse the same edge in both directions and turn back immediately at both endpoints. This would require both endpoints to have degree one, making the connected graph a single edge. Since ${}v\ge3{}$, every face has boundary length at least 3, giving ${}3f\le2e{}$. In a simple graph, a closed walk of length three forms a triangle. Thus in the triangle-free case every face has boundary length at least 4, giving ${}4f\le2e{}$.
+
+Euler's formula gives ${}f=2-v+e{}$. Hence
+$$
+3(2-v+e)\le 2e \quad\Longrightarrow\quad e\le 3v-6.
+$$
+In the triangle-free case,
+$$
+4(2-v+e)\le 2e \quad\Longrightarrow\quad e\le 2v-4.
+$$
 
 {{< /proof >}}
 
