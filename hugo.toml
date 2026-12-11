@@ -1,4 +1,4 @@
-baseURL = 'https://pitachin.github.io/Re1nL/'
+baseURL = 'https://re1nl.com/'
 defaultContentLanguage = 'en'
 timeZone = 'America/Toronto'
 theme = 'reimu'
