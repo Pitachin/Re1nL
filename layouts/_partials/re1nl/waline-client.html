@@ -5,5 +5,22 @@
   {{- errorf "Update the Waline preview sanitizer for the bundled client version" -}}
 {{- end -}}
 {{- $patched := replace $source $preview "innerHTML:DOMPurify.sanitize(b.value)" 1 -}}
-{{- $module := printf "%s\n%s" `import DOMPurify from './dompurify-3.5.1.mjs';` $patched -}}
+{{- /* Keep existing comment threads and counters keyed by their pre-migration paths. */ -}}
+{{- $pathAttribute := "e.dataset.path||e.getAttribute(\"id\")" -}}
+{{- if or (ne (strings.Count "window.location.pathname" $patched) 4) (ne (strings.Count "=location.pathname" $patched) 1) (ne (strings.Count $pathAttribute $patched) 2) -}}
+  {{- errorf "Update the Waline comment paths for the bundled client version" -}}
+{{- end -}}
+{{- $patched = replace $patched "window.location.pathname" "re1nlWalinePath(window.location.pathname)" -}}
+{{- $patched = replace $patched "=location.pathname" "=re1nlWalinePath(location.pathname)" -}}
+{{- $patched = replace $patched $pathAttribute (printf "re1nlWalinePath(%s)" $pathAttribute) -}}
+{{- $pathHelper := `
+function re1nlWalinePath(path) {
+  if (window.location.hostname !== 're1nl.com' || !path?.startsWith('/') || /^\/Re1nL(?:\/|$)/.test(path)) {
+    return path;
+  }
+
+  return '/Re1nL' + path;
+}
+` -}}
+{{- $module := printf "%s\n%s\n%s" `import DOMPurify from './dompurify-3.5.1.mjs';` $pathHelper $patched -}}
 {{- (resources.FromString "resources/re1nl-waline/waline.mjs" $module).Publish -}}

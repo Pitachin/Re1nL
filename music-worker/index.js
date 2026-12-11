@@ -1,13 +1,13 @@
 import tracks from "./allowed-tracks.json";
 import covers from "./allowed-covers.json";
 
-const blogOrigin = "https://pitachin.github.io";
+const blogOrigins = new Set(["https://re1nl.com", "https://pitachin.github.io"]);
 const previewOrigins = new Set(["http://localhost:1424", "http://127.0.0.1:1424"]);
 
 function cors(request, preview) {
     const origin = request.headers.get("Origin");
     const headers = new Headers({ Vary: "Origin" });
-    if (origin === blogOrigin || (preview && previewOrigins.has(origin))) {
+    if (blogOrigins.has(origin) || (preview && previewOrigins.has(origin))) {
         headers.set("Access-Control-Allow-Origin", origin);
         headers.set("Access-Control-Allow-Methods", "GET, HEAD, OPTIONS");
         headers.set("Access-Control-Allow-Headers", "Range");
