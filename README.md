@@ -14,7 +14,7 @@ git submodule update --init --recursive
 hugo server -D
 ```
 
-The preview includes drafts. If the default port is busy, use the address Hugo prints in the terminal. Run `hugo build --gc --minify` to generate production files in `public/`. [Chinese preview](http://localhost:1313/Re1nL/zh/) · [English preview](http://localhost:1313/Re1nL/)
+The preview includes drafts. If the default port is busy, use the address Hugo prints in the terminal. Run `hugo build --gc --minify` to generate production files in `public/`. [Chinese preview](http://localhost:1313/zh/) · [English preview](http://localhost:1313/)
 
 ## Write a post
 

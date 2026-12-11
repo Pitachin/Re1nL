@@ -14,7 +14,7 @@ git submodule update --init --recursive
 hugo server -D
 ```
 
-本地预览包含草稿。如果默认端口已被占用，请使用 Hugo 在终端中显示的地址。运行 `hugo build --gc --minify` 可将生产文件构建到 `public/`。[中文预览](http://localhost:1313/Re1nL/zh/) · [英文预览](http://localhost:1313/Re1nL/)
+本地预览包含草稿。如果默认端口已被占用，请使用 Hugo 在终端中显示的地址。运行 `hugo build --gc --minify` 可将生产文件构建到 `public/`。[中文预览](http://localhost:1313/zh/) · [英文预览](http://localhost:1313/)
 
 ## 写文章
 
