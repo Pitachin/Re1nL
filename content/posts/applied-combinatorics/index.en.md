@@ -1,5 +1,6 @@
 ---
 title: "Introduction to Combinatorics"
+description: "MAT344 combinatorics notes on counting, graph theory, generating functions, and recurrences, with worked examples and exercises."
 date: 2026-12-08
 draft: false
 categories: ["Combinatorics"]

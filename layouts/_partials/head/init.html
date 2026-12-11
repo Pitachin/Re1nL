@@ -1,4 +1,7 @@
 <link rel="canonical" href="{{ .Permalink }}">
+{{- if .IsHome }}
+<meta name="google-site-verification" content="rko4STjrZY8ZYJ-WEPf3LFvvqZ4tZOhmPxrunXcEXTk">
+{{- end }}
 <link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon-bocchi.png" | relURL }}">
 {{- if and .Site.Params.waline.enable .Site.Params.waline.serverURL }}
   {{- partialCached "re1nl/waline-client.html" . }}
