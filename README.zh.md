@@ -2,6 +2,8 @@
 
 # Re1nL
 
+[访问 Re1nL 博客](https://re1nl.com/)
+
 这里记录学习、项目与日常。网站使用 Hugo 和 Reimu，提供中英文切换、标签、归档、搜索和深浅色模式。LaTeX 公式由 Hugo 内置的 KaTeX 在构建时排版，所需样式和字体随网站发布。
 
 ## 在 Mac 上预览

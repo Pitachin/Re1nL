@@ -1,4 +1,8 @@
 <link rel="canonical" href="{{ .Permalink }}">
+{{- if and .IsHome (eq .RelPermalink "/") }}
+{{- $website := dict "@context" "https://schema.org" "@type" "WebSite" "name" .Site.Title "url" .Permalink }}
+<script type="application/ld+json">{{ $website | jsonify | safeJS }}</script>
+{{- end }}
 {{- if .IsHome }}
 <meta name="google-site-verification" content="rko4STjrZY8ZYJ-WEPf3LFvvqZ4tZOhmPxrunXcEXTk">
 {{- end }}
