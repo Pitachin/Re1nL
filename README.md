@@ -2,7 +2,7 @@
 
 # Re1nL
 
-[Visit the Re1nL blog](https://re1nl.com/)
+[Visit the Re1nL blog](https://re1nl.com/) · [MAT344 notes](https://re1nl.com/posts/applied-combinatorics/)
 
 A personal blog about learning, projects, and everyday life. The site uses Hugo and Reimu and offers Chinese and English editions, tags, archives, search, and light and dark modes. Hugo renders LaTeX with its built-in KaTeX at build time. The stylesheet and fonts are served with the site.
 

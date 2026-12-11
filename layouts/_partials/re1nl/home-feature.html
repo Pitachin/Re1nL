@@ -28,7 +28,7 @@
           {{- end }}
         {{- end }}
         <div class="re1nl-home-note-body">
-          <div class="re1nl-home-kicker">{{ i18n "re1nl_home_featured" }}</div>
+          <div class="re1nl-home-kicker">{{ .Params.featured_label | default (i18n "re1nl_home_featured") }}</div>
           <h2>{{ .Title }}</h2>
           {{- with .Description | default .Summary }}
             <p>{{ . | plainify | truncate 135 }}</p>

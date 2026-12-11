@@ -1,10 +1,13 @@
 ---
 title: "Introduction to Combinatorics"
-description: "MAT344 combinatorics notes on counting, graph theory, generating functions, and recurrences, with worked examples and exercises."
+search_title: "MAT344 Notes – Introduction to Combinatorics"
+featured_label: "MAT344 Notes"
+description: "University of Toronto MAT344 study notes on counting, induction, graph theory, generating functions, and recurrences, with worked examples and exercises."
 date: 2026-12-08
+lastmod: 2026-12-11
 draft: false
 categories: ["Combinatorics"]
-tags: ["Counting", "Induction", "Pigeonhole Principle", "Graph Theory", "Inclusion-Exclusion", "Generating Function", "Recurrence"]
+tags: ["MAT344", "Counting", "Induction", "Pigeonhole Principle", "Graph Theory", "Inclusion-Exclusion", "Generating Function", "Recurrence"]
 cover: posts/applied-combinatorics/cover.jpeg
 toc: true
 ---
@@ -17,7 +20,7 @@ I used to think combinatorics was mostly about counting. I had underestimated ho
 
 The second time I do a problem, I usually have a better idea of where to start. What I find useful is going back to see which part of the solution made it work. A binomial identity makes a lot more sense to me once I can point to what both sides count. 
 
-These are my notes from MAT344. I'll start with the basic counting rules, since we'll keep using them in the examples.
+These are my notes from MAT344 at the University of Toronto. I'll start with the basic counting rules, since we'll keep using them in the examples. [MAT344H1 course listing](https://artsci.calendar.utoronto.ca/course/mat344h1)
 
 Some proof diagrams come from the course handouts.
 
