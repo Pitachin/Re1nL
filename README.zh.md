@@ -12,7 +12,7 @@
 
 ## 在 Mac 上预览
 
-Hugo 的部署版本为 `0.171.0`。首次预览时，在仓库根目录运行以下命令。
+网站使用本机的 Hugo 和 Dart Sass 构建。首次预览时，在仓库根目录运行以下命令。
 
 ```sh
 brew install hugo dart-sass
@@ -47,7 +47,7 @@ $$
 $$
 ```
 
-示例文章演示了多行对齐公式。[中文 Markdown](content/posts/mean-value-theorem.zh.md) · [English Markdown](content/posts/mean-value-theorem.en.md)
+示例文章演示了多行对齐公式。[中文文章](https://re1nl.com/zh/posts/mean-value-theorem/) · [English article](https://re1nl.com/posts/mean-value-theorem/)
 
 ## 博客功能
 
@@ -84,15 +84,23 @@ Waline 将留言保存在 Cloudflare D1 的 `re1nl-comments` 数据库。读者�
 1. 文件名保持 `001 - 艺术家 - 歌名.mp3` 的格式，再上传到 `r2:re1nl-music/touhou`。播放器按序号排列，歌名和艺术家优先读取 ID3 标签。
 2. 用 `rclone lsjson r2:re1nl-music/touhou --recursive --files-only --hash --hash-type MD5` 保存最新的 R2 清单。另存一份私有 JSON，把每个已获公开播放授权的相对文件名对应到该文件的 SHA-256。生成器的 `--audit` 参数可以导出本地校验值。
 3. 运行 `scripts/generate-music-playlist.py`，传入本地目录和 R2 清单，使用 `--approvals` 指定私有授权清单，并用 `--public-base` 指定已部署的 Worker 地址。生成器依赖 `mutagen==1.47.0`，会先校验本地文件与 R2 对象，再写出播放器清单和 Worker 的授权对象表。
-4. 在 `music-worker/` 运行 `wrangler deploy` 更新 Worker。确认新链接可播后，提交两个生成的 JSON 并推送博客。音频、授权文件和凭证均保留在仓库外。
+4. 在 `music-worker/` 运行 `wrangler deploy` 更新 Worker。确认新链接可播后，提交两个生成的 JSON，再从仓库根目录运行 `./scripts/publish-site`。音频、授权文件和凭证均保留在仓库外。
 
 专辑封面与音频分开维护。已获授权的封面上传并核验校验和后，用现有播放清单、匹配后的专辑元数据和最新封面清单运行 `scripts/apply-album-art.py`，再部署新的 Worker 封面授权表并提交播放清单。缺少封面时，APlayer 继续使用站点默认图片。
 
 ## 发布与配置
 
-- 提交并推送到 `main` 后，GitHub Actions 会重新构建并发布网站。
+Markdown 和文章配图保存在本机的 `content/`。在另一台电脑上重新克隆仓库时，从自己的备份恢复这个文件夹。用 `hugo server -D` 预览草稿，准备发布的文章设为 `draft: false`。
+
+从仓库根目录运行下面的命令发布。
+
+```sh
+./scripts/publish-site
+```
+
+脚本在本机构建 Hugo，把生成的文件推到 `published` 分支。GitHub Actions 通过现有 Pages 环境部署网站。
 - 在 `hugo.toml` 中修改中英文标题、简介和菜单。
-- 首次发布或迁移到新仓库时，在 GitHub 仓库的 **Settings → Pages** 把 **Source** 设为 **GitHub Actions**，然后在 **Actions → Deploy blog to GitHub Pages** 运行工作流。部署会使用 Pages 传给工作流的网站地址。迁移后也请更新 `hugo.toml` 中用于本地生产构建的 `baseURL`。
+- 配置新仓库时，在 **Settings → Pages** 中把 **Source** 设为 **GitHub Actions**。生产网站地址由 `hugo.toml` 中的 `baseURL` 指定。
 - `themes/reimu` 通过 Git 子模块固定版本。复制仓库时可用 `git clone --recurse-submodules`。`static/katex/` 保存与 Hugo 内置版本配套的 KaTeX 0.18.4 样式、字体和许可证。
 
 参考 [Hugo 数学渲染](https://gohugo.io/functions/transform/tomath/) 和 [Hugo 的 GitHub Pages 部署文档](https://gohugo.io/host-and-deploy/deploy-to-github-pages/)。

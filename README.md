@@ -12,7 +12,7 @@ A personal blog about learning, projects, and everyday life. The site uses Hugo 
 
 ## Preview on a Mac
 
-The deployment uses Hugo `0.171.0`. For the first preview, run these commands from the repository root.
+The site builds locally with Hugo and Dart Sass. For the first preview, run these commands from the repository root.
 
 ```sh
 brew install hugo dart-sass
@@ -47,7 +47,7 @@ $$
 $$
 ```
 
-The sample post also shows aligned equations. [Chinese Markdown](content/posts/mean-value-theorem.zh.md) · [English Markdown](content/posts/mean-value-theorem.en.md)
+The sample post also shows aligned equations. [Chinese article](https://re1nl.com/zh/posts/mean-value-theorem/) · [English article](https://re1nl.com/posts/mean-value-theorem/)
 
 ## Blog features
 
@@ -84,15 +84,23 @@ To update the Worker, run `npm ci` and `npm run deploy` in `comments-worker/` wi
 1. Keep the numeric position in each filename in the form `001 - Artist - Title.mp3`. Upload tracks to `r2:re1nl-music/touhou`. APlayer keeps the numbered order, and the generator prefers embedded ID3 titles and artists.
 2. Save a current R2 inventory with `rclone lsjson r2:re1nl-music/touhou --recursive --files-only --hash --hash-type MD5`. Keep a private JSON object that maps each approved relative filename to its SHA-256. The generator's optional `--audit` CSV lists the local SHA-256 for each file.
 3. Run `scripts/generate-music-playlist.py` with the local directory, the inventory file, `--approvals` pointing to that private JSON, and `--public-base` set to the deployed Worker origin. The script uses `mutagen==1.47.0` and verifies each file against its R2 copy before writing the playlist and the Worker allowlist.
-4. Deploy the updated Worker from `music-worker/` with `wrangler deploy`. Verify the change at the Worker URL, then commit the two generated JSON files and push the blog. Keep audio files, approval documents, and credentials outside the repository.
+4. Deploy the updated Worker from `music-worker/` with `wrangler deploy`. Verify the change at the Worker URL, then commit the two generated JSON files and run `./scripts/publish-site` from the repository root. Keep audio files, approval documents, and credentials outside the repository.
 
 Album artwork is maintained separately from the audio. Once approved covers have been uploaded and their checksums verified, run `scripts/apply-album-art.py` with the existing playlist, matched album metadata, and a fresh cover inventory. Deploy the updated Worker cover allowlist and commit the updated playlist. If a cover is unavailable, APlayer uses the site artwork.
 
 ## Publishing and configuration
 
-- Commit and push to `main` to have GitHub Actions rebuild and deploy the site.
+Keep the Markdown and post attachments in the local `content/` folder. On a fresh checkout, restore that folder from your own backup. Preview drafts with `hugo server -D` and set `draft: false` on the articles you want to publish.
+
+From the repository root, publish with this command.
+
+```sh
+./scripts/publish-site
+```
+
+The script builds Hugo locally and sends the generated files to the `published` branch. GitHub Actions deploys the generated site from the existing Pages environment.
 - Edit the Chinese and English titles, descriptions, and menus in `hugo.toml`.
-- On the first deployment or after moving to a new repository, set **Source** to **GitHub Actions** under **Settings → Pages**, then run **Actions → Deploy blog to GitHub Pages**. The workflow uses the site address from Pages. Update `baseURL` in `hugo.toml` for production builds on your machine after a move.
+- To set up a new repository, choose **GitHub Actions** as the source under **Settings → Pages**. Use `baseURL` in `hugo.toml` for the address of the production site.
 - `themes/reimu` is pinned as a Git submodule. Use `git clone --recurse-submodules` when cloning. `static/katex/` contains the KaTeX 0.18.4 stylesheet, fonts, and license that match the version in Hugo.
 
 [Hugo math rendering](https://gohugo.io/functions/transform/tomath/) · [Hugo GitHub Pages deployment guide](https://gohugo.io/host-and-deploy/deploy-to-github-pages/)

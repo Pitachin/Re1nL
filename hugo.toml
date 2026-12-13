@@ -201,7 +201,7 @@ content = [
   ]
 
 [markup.goldmark.renderHooks.image]
-useEmbedded = 'always'
+useEmbedded = 'fallback'
 
 [markup.goldmark.extensions.passthrough]
 enable = true

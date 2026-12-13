@@ -1,0 +1,30 @@
+{{- $url := urls.Parse .Destination -}}
+{{- $source := $url.String -}}
+{{- if and $url.Path (not $url.IsAbs) (not $url.Host) -}}
+  {{- $name := strings.TrimPrefix "./" $url.Path -}}
+  {{- $page := .PageInner -}}
+  {{- $image := $page.Resources.Get $name -}}
+  {{- if and (not $image) (eq $page.BundleType "") $page.File (not (hasPrefix $name "/")) -}}
+    {{- $section := $page.CurrentSection -}}
+    {{- $prefix := printf "%s/" (strings.TrimPrefix "/" $section.Path) -}}
+    {{- $attachment := path.Join $page.File.Dir $name -}}
+    {{- if hasPrefix $attachment $prefix -}}
+      {{- $image = $section.Resources.Get (strings.TrimPrefix $prefix $attachment) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- with or $image (resources.Get $name) -}}
+    {{- $source = .RelPermalink -}}
+    {{- with $url.RawQuery -}}{{- $source = printf "%s?%s" $source . -}}{{- end -}}
+    {{- with $url.EscapedFragment -}}{{- $source = printf "%s#%s" $source . -}}{{- end -}}
+  {{- end -}}
+{{- else if and $url.IsAbs (not (in (slice "javascript" "vbscript" "file" "data") $url.Scheme)) -}}
+  {{- $source = $source | safeURL -}}
+{{- else if and (eq $url.Scheme "data") (findRE `(?i)^image/(png|gif|jpeg|webp);` $url.Opaque 1) -}}
+  {{- $source = $source | safeURL -}}
+{{- end -}}
+<img src="{{ $source }}" alt="{{ .PlainText }}"
+  {{- with .Title }} title="{{ . }}"{{- end -}}
+  {{- range $name, $value := .Attributes -}}
+    {{- with $value -}}{{- printf " %s=%q" $name (. | htmlEscape) | safeHTMLAttr -}}{{- end -}}
+  {{- end -}}>
+{{- /* Keep inline images from introducing whitespace. */ -}}

@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo_dir=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)
+repo_git_dir=$(git -C "$repo_dir" rev-parse --absolute-git-dir)
+branch_ref=refs/heads/published
+
+if [[ ! -d "$repo_dir/content/posts" ]]; then
+  printf '%s\n' 'Restore your local content/posts folder before publishing.' >&2
+  exit 1
+fi
+
+release_tmp=$(mktemp -d "${TMPDIR:-/tmp}/re1nl-publish.XXXXXX")
+trap 'rm -rf -- "$release_tmp"' EXIT
+release_dir="$release_tmp/release"
+site_dir="$release_dir/site"
+workflow=.github/workflows/verify-generated-site.yml
+mkdir -p "$site_dir" "$release_dir/.github/workflows"
+
+HUGO_RESOURCEDIR="$release_tmp/resources" hugo build \
+  --source "$repo_dir" \
+  --destination "$site_dir" \
+  --cacheDir "$release_tmp/cache" \
+  --environment production \
+  --buildDrafts=false --buildExpired=false --buildFuture=false \
+  --noBuildLock --gc --minify
+
+test -s "$site_dir/index.html"
+unexpected=$(find "$site_dir" \( -type l -o -iname '*.md' -o -iname '*.markdown' -o -name '.obsidian' -o -name '.git' \) -print -quit)
+if [[ -n "$unexpected" ]]; then
+  printf '%s\n' 'The generated website includes source files, local settings, or symlinks.' >&2
+  exit 1
+fi
+cp "$repo_dir/$workflow" "$release_dir/$workflow"
+
+remote_tip=$(git -C "$repo_dir" ls-remote --refs origin "$branch_ref")
+parent=${remote_tip%%$'\t'*}
+if [[ -n "$parent" ]]; then
+  if ! git -C "$repo_dir" cat-file -e "$parent^{commit}" 2>/dev/null; then
+    git -C "$repo_dir" fetch --no-tags origin "$parent"
+  fi
+fi
+
+# Stage only the temporary release tree in an independent Git index.
+release_git() {
+  GIT_INDEX_FILE="$release_tmp/index" git -C "$release_dir" \
+    --git-dir="$repo_git_dir" --work-tree="$release_dir" "$@"
+}
+release_git read-tree --empty
+release_git add --force --all -- site "$workflow"
+tree=$(release_git write-tree)
+if [[ -n "$parent" ]]; then
+  commit=$(git -C "$repo_dir" commit-tree "$tree" -p "$parent" -m 'Publish generated Hugo website')
+else
+  commit=$(git -C "$repo_dir" commit-tree "$tree" -m 'Publish generated Hugo website')
+fi
+
+git -C "$repo_dir" push origin "$commit:$branch_ref"
+printf 'Pushed %s. Check the GitHub Pages deployment in Actions.\n' "$commit"
