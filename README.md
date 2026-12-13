@@ -6,6 +6,10 @@
 
 A personal blog about learning, projects, and everyday life. The site uses Hugo and Reimu and offers Chinese and English editions, tags, archives, search, and light and dark modes. Hugo renders LaTeX with its built-in KaTeX at build time. The stylesheet and fonts are served with the site.
 
+## Article copyright
+
+© Re1nL. All rights reserved for the original writing in `content/posts/`. You may share links to the published articles. Reproducing, republishing, translating, adapting, or using the original writing commercially requires prior written permission, except as permitted by law. Third-party material is subject to its respective rights and terms. [Request permission](mailto:jackson.lin@mail.utoronto.ca).
+
 ## Preview on a Mac
 
 The deployment uses Hugo `0.171.0`. For the first preview, run these commands from the repository root.

@@ -59,6 +59,12 @@ title = true
 date = true
 license = false
 
+[params.article_copyright.notice]
+statement = '© Re1nL. All rights reserved for original writing.'
+reuse = 'You may share the original link. Reproducing, republishing, translating, adapting, or using the original writing commercially requires prior written permission, except as permitted by law.'
+third_party = 'Third-party images and quotations are subject to their respective rights and terms.'
+contact = 'Request permission'
+
 [params.waline]
 enable = true
 serverURL = 'https://re1nl-comments.r2-music.workers.dev'
@@ -160,6 +166,12 @@ hasCJKLanguage = true
 [languages.zh.params]
 description = '紅い月が、今宵も美しい。'
 subtitle = '只要不失去你的崇高，整个世界都会为你敞开。'
+
+[languages.zh.params.article_copyright.notice]
+statement = '© Re1nL。原创文章保留所有权利。'
+reuse = '欢迎分享原文链接。除法律允许的情形外，复制、转载、翻译、改编或商用原创文章须事先取得书面许可。'
+third_party = '第三方图片和引文适用各自的权利和使用条款。'
+contact = '联系作者申请授权'
 
 [languages.zh.params.comment]
 title = '留言'
