@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Measure Theory on Re1nL</title><link>https://re1nl.com/tags/measure-theory/</link><description>Recent content from Re1nL</description><generator>Hugo</generator><language>en-US</language><copyright>© Re1nL. All rights reserved for original writing.</copyright><lastBuildDate>Sat, 07 Nov 2026 00:00:00 -0500</lastBuildDate><atom:link href="https://re1nl.com/tags/measure-theory/index.xml" rel="self" type="application/rss+xml"/><item><title>From the Gaussian Integral to High-Dimensional Geometry: The Volume of an n-Dimensional Euclidean Ball</title><link>https://re1nl.com/posts/gaussian-integral-to-euclidean-ball/</link><pubDate>Sat, 07 Nov 2026 00:00:00 -0500</pubDate><guid>https://re1nl.com/posts/gaussian-integral-to-euclidean-ball/</guid><description>
+<![CDATA[<h1>From the Gaussian Integral to High-Dimensional Geometry: The Volume of an n-Dimensional Euclidean Ball</h1><p>Author: Re1nL()</p>
+        
+          <p><img src="/posts/gaussian-integral-to-euclidean-ball/snow.png" alt="冬天快到了 www 期待下雪"></p>
+<hr>
+<blockquote>
+<p>Preface: While exploring CSC311, the machine learning course at my university, I came across an interesting phenomenon. In KNN, we compute the Euclidean distance between a test sample and the training samples, find its nearest neighbours, and use their labels to make a prediction. However, under some common distributional assumptions, distances concentrate as the dimension increases, and their relative differences become smaller. This is one manifestation of the Curse of Dimensionality: our familiar low-dimensional intuition about “near” and “far” may become less useful in high dimensions&hellip;</p>
+</blockquote>
+        
+        <hr><p>Published on 2026-11-07 at <a href='https://re1nl.com/'>Re1nL</a>, last modified on 2026-11-07</p>]]></description><category>Machine Learning</category></item></channel></rss>

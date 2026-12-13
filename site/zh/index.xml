@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Re1nL</title><link>https://re1nl.com/zh/</link><description>Recent content from Re1nL</description><generator>Hugo</generator><language>zh-CN</language><copyright>© Re1nL。原创文章保留所有权利。</copyright><lastBuildDate>Wed, 02 Dec 2026 00:00:00 -0500</lastBuildDate><atom:link href="https://re1nl.com/zh/index.xml" rel="self" type="application/rss+xml"/><item><title>用罗尔定理证明拉格朗日中值定理（test）</title><link>https://re1nl.com/zh/posts/mean-value-theorem/</link><pubDate>Wed, 02 Dec 2026 00:00:00 -0500</pubDate><guid>https://re1nl.com/zh/posts/mean-value-theorem/</guid><description>
+<![CDATA[<h1>用罗尔定理证明拉格朗日中值定理（test）</h1><p>作者：Re1nL（）</p>
+        
+          <p>从曲线上两点连一条割线。拉格朗日中值定理说明，只要函数在这段区间上连续且内部可导，曲线中间就至少有一处切线与割线平行。</p>
+        
+        <hr><p>本文2026-12-02首发于<a href='https://re1nl.com/'>Re1nL</a>，最后修改于2026-12-02</p>]]></description><category>数学分析</category></item><item><title>从 Gaussian Integral 到高维几何：n 维 Euclidean Ball 的体积</title><link>https://re1nl.com/zh/posts/gaussian-integral-to-euclidean-ball/</link><pubDate>Sat, 07 Nov 2026 00:00:00 -0500</pubDate><guid>https://re1nl.com/zh/posts/gaussian-integral-to-euclidean-ball/</guid><description>
+<![CDATA[<h1>从 Gaussian Integral 到高维几何：n 维 Euclidean Ball 的体积</h1><p>作者：Re1nL（）</p>
+        
+          <p><img src="/posts/gaussian-integral-to-euclidean-ball/snow.png" alt="冬天快到了 www 期待下雪"></p>
+<hr>
+<blockquote>
+<p>前言：最近在摸索我校的机器学习课程 CSC311，接触到了一个很有意思的现象：在 KNN 算法中，我们通过计算测试样本与训练样本之间的 Euclidean distance 来寻找最近邻，再利用这些邻居的标签进行预测。然而，在一些常见的数据分布下，随着维度增加，点与点之间的距离会趋于集中，相对差异逐渐缩小。这也是 Curse of Dimensionality 的一种表现：我们在低维中习惯的“远近”，到了高维未必还那么好用 &hellip;&hellip;</p>
+</blockquote>
+        
+        <hr><p>本文2026-11-07首发于<a href='https://re1nl.com/'>Re1nL</a>，最后修改于2026-11-07</p>]]></description><category>机器学习</category></item></channel></rss>
