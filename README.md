@@ -75,7 +75,11 @@ Apply Rolle's theorem to the auxiliary function.
 
 ### Article comments
 
-Waline saves comments in the `re1nl-comments` Cloudflare D1 database. Readers can post with a nickname and ordinary comments appear immediately. Common Chinese and English personal attacks and insults, comments with three or more links, and comments with both a promotional phrase and a link go to the review queue. An edit that triggers the filter can be submitted as a new comment for review. Use `comments: false` in a page's front matter to turn off its comment form. [Waline dashboard](https://re1nl-comments.r2-music.workers.dev/ui/)
+Waline keeps the original D1 threads. Anyone can read. Posting or replying requires GitHub or a verified email code. Ordinary comments appear immediately. Insults, three or more links, and linked promotions go to moderation. Flagged edits must be resubmitted for review. Set `comments: false` to disable discussion. [Waline dashboard](https://re1nl-comments.r2-music.workers.dev/ui/)
+
+For isolated testing, use Node 22 and run `npm ci && npm test && npm run preview` in `comments-worker/`. Run `hugo server --port 1317 --baseURL http://127.0.0.1:1317/` from the project root. GitHub and mail delivery are simulated locally. D1 resets on restart.
+
+Before release, set Worker secrets `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `COMMENT_MAIL_KEY` (Resend) and `COMMENT_FROM` (verified sender). Register the GitHub OAuth callback at `https://re1nl-comments.r2-music.workers.dev/auth/github/callback`. Keep the existing JWT secret stable. Deploy the Worker and its additive auth tables before publishing the site.
 
 To update the Worker, run `npm ci` and `npm run deploy` in `comments-worker/` with an account that can manage the Worker and database. Keep the `JWT_TOKEN` signing key in Worker Secrets. [Waline Workers deployment guide](https://waline.js.org/en/guide/deploy/worker.html)
 

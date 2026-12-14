@@ -6,6 +6,9 @@ preview_urls = false
 
 [vars]
 SITE_NAME = "Re1nL"
+COMMENT_ORIGIN = "https://re1nl.com"
+LOGIN = "force"
+MARKDOWN_TEX = "katex"
 SITE_URL = "https://pitachin.github.io"
 SERVER_URL = "https://re1nl-comments.r2-music.workers.dev"
 SECURE_DOMAINS = "re1nl.com,pitachin.github.io,re1nl-comments.r2-music.workers.dev"

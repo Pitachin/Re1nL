@@ -69,9 +69,7 @@ contact = 'Request permission'
 enable = true
 serverURL = 'https://re1nl-comments.r2-music.workers.dev'
 pageview = true
-meta = ['nick', 'link']
-requiredMeta = ['nick']
-emoji = []
+login = 'force'
 
 [params.re1nl]
 qq_number = '1346751161'

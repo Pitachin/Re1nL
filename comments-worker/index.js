@@ -1,4 +1,5 @@
 import { createWalineWorker } from '@waline/worker';
+import { auth, readerServices, readerToken } from './auth.js';
 
 const abusePatterns = [
   /傻[逼屄批]|蠢[货貨]|[脑腦][残殘]|白[痴癡]|[贱賤]人|王八蛋|狗[杂雜][种種]|[你他][妈媽]的|[操艹草]你[妈媽]|去死吧|死全家/u,
@@ -22,13 +23,24 @@ function needsReview(comment) {
 
 const app = createWalineWorker({
   oauthServices: [],
+  config: { forceLogin: true },
+  services: readerServices,
   hooks: {
     preSave(comment, _extra, context) {
+      const { userInfo, token } = context.state;
+      if (!userInfo || !readerToken(token)) return 'Verify your email or sign in with GitHub.';
+      // Use the verified profile, never the identity fields supplied by the browser.
+      comment.nick = userInfo.display_name;
+      comment.link = userInfo.url || '';
+      comment.mail = '';
       if (comment.status === 'approved' && context.state.userInfo?.type !== 'administrator' && needsReview(comment.comment)) {
         comment.status = 'waiting';
       }
     },
     preUpdate(update, _extra, context) {
+      if (context.state.userInfo?.type !== 'administrator' && !readerToken(context.state.token)) {
+        return 'Verify your email or sign in with GitHub.';
+      }
       // Waline supplies a copy here. Keep the published text if an edit needs review.
       if (typeof update.comment === 'string' && context.state.userInfo?.type !== 'administrator' && needsReview(update.comment)) {
         return 'Submit this text as a new comment for review.';
@@ -46,6 +58,13 @@ export default {
       });
     }
 
+    const path = new URL(request.url).pathname;
+    if (path.startsWith('/auth/')) return auth(request, env);
+    // Existing administrators still log in and moderate via /ui/. Registration
+    // of unverified Waline password accounts is not a reader login method.
+    if (request.method === 'POST' && /^\/(?:api\/)?user\/?$/.test(path)) {
+      return Response.json({ errno: 403, errmsg: 'Registration disabled.' }, { status: 403 });
+    }
     return app.fetch(request, env, ctx);
   },
 };
