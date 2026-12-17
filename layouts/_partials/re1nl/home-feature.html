@@ -9,7 +9,7 @@
           <button type="button" data-dimensions="2" aria-pressed="true">2D</button>
           <button type="button" data-dimensions="10" aria-pressed="false">10D</button>
         </div>
-        <button type="button" class="re1nl-home-sample" data-home-sample>{{ i18n "re1nl_home_sample" }}</button>
+        <button type="button" class="re1nl-home-sample" data-home-sample="{{ i18n "re1nl_home_sample" }}">{{ printf (i18n "re1nl_home_sample") "2,000" }}</button>
       </div>
       <div class="re1nl-home-rate" role="status" aria-atomic="true">
         <strong data-home-hit-rate>78.54%</strong> <span>{{ i18n "re1nl_home_hit_rate" }}</span>

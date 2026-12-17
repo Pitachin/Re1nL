@@ -22,7 +22,7 @@
   <div class="dc-topic" hidden>
     <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 3q0-1 1-1h10q1 0 1 1v15l-6-4-6 4z"/></svg>
     <strong></strong><a>{{ cond $zh "看原题" "View exercise" }} ↑</a>
-    <button type="button" aria-label="{{ cond $zh "取消引用" "Remove exercise" }}">×</button>
+    <button type="button">{{ cond $zh "全部评论" "All comments" }}</button>
   </div>
   <div class="dc-list" aria-live="polite">{{ cond $zh "正在加载评论…" "Loading comments…" }}</div>
   <button class="dc-more" type="button" hidden>{{ cond $zh "加载更多" "Show more" }}</button>
@@ -60,7 +60,7 @@
     </form>
     <div class="dc-status" role="status"></div>
     {{- if $preview }}
-    <aside class="dc-preview">本地预览 · GitHub 模拟授权，邮箱验证码仅投递到本页。<strong></strong></aside>
+    <aside class="dc-preview">{{ cond $zh "本地预览 · GitHub 模拟授权，邮箱验证码仅投递到本页。" "Local preview · GitHub is simulated. Email codes appear here." }} <strong></strong></aside>
     {{- end }}
     <noscript>{{ cond $zh "请启用 JavaScript 查看评论。" "Enable JavaScript to view comments." }}</noscript>
   </div>

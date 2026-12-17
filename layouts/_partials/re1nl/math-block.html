@@ -2,6 +2,13 @@
 {{- $title := i18n (printf "re1nl_math_%s" .kind) -}}
 {{- with $shortcode.Get "title" -}}{{- $title = printf "%s · %s" $title . -}}{{- end -}}
 {{- $id := $shortcode.Get "id" -}}
+{{- if and (eq .kind "exercise") (not $id) -}}
+  {{- /* Keep links stable when the exercise body or solution is edited. */ -}}
+  {{- $id = printf "exercise-%s" (substr (crypto.SHA256 $title) 0 12) -}}
+  {{- $shortcode.Page.Store.Add $id 1 -}}
+  {{- $occurrence := $shortcode.Page.Store.Get $id -}}
+  {{- if gt $occurrence 1 }}{{ $id = printf "%s-%d" $id $occurrence }}{{ end -}}
+{{- end -}}
 {{- $body := $shortcode.Page.RenderString (dict "display" "block") .body -}}
 {{- if or (eq .kind "answer") (and (eq .kind "proof") (eq (lower (string ($shortcode.Get "collapse"))) "true")) -}}
   {{- $fold := partial "re1nl/math-fold.html" (dict "kind" .kind "id" $id "title" $title "body" $body) -}}

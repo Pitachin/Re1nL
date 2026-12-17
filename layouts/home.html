@@ -2,9 +2,11 @@
   {{- $ctx := . -}}
   {{- $posts := where .Site.RegularPages "Section" "in" .Site.Params.mainSections -}}
   {{- $featured := false -}}
-  {{- with first 1 $posts.ByDate.Reverse -}}
-    {{- $featured = index . 0 -}}
-    {{- $posts = complement (slice $featured) $posts -}}
+  {{- range $posts.ByDate.Reverse -}}
+    {{- if findRE "(?i)[(（]test[)）]" .Title }}{{ continue }}{{ end -}}
+    {{- $featured = . -}}
+    {{- $posts = complement (slice .) $posts -}}
+    {{- break -}}
   {{- end -}}
   {{- $pageSize := 0 -}}
   {{- with $.Site.Params.paginate.post -}}
@@ -47,12 +49,10 @@
   {{- end -}}
   {{- partial "pagination.html" . -}}
   {{- if eq $paginator.PageNumber 1 -}}
-    {{- if $ctx.Site.Params.home_categories.enable -}}
+    {{- if and $ctx.Site.Params.home_categories.enable $ctx.Site.Taxonomies.categories -}}
       <nav class="re1nl-home-topics" aria-label="{{ i18n "re1nl_home_topics" }}">
-        {{- range $ctx.Site.Params.home_categories.content -}}
-          {{- with .categories -}}
-            <a href="{{ (printf "categories/%s/" (urlize .)) | relLangURL }}">{{ . }}</a>
-          {{- end -}}
+        {{- range $ctx.Site.Taxonomies.categories.Alphabetical -}}
+          <a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a>
         {{- end -}}
       </nav>
     {{- end -}}

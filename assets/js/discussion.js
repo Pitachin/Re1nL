@@ -99,13 +99,17 @@ function mountDiscussion() {
     return route.startsWith('/auth/') ? json : json.data;
   }
 
+  function topicPrefix(comment) {
+    const ref = /^\[.+\]\(#([\w-]+)\)\r?\n\r?\n/.exec(comment);
+    return ref && exercises.has('#discuss-' + ref[1]) ? ref[0] : '';
+  }
   function target(parent, editing = false) {
     reply = editing ? null : parent;
     edit = editing ? parent : null;
     $('.dc-reply-to').hidden = !parent;
     $('.dc-reply-to span').textContent = parent ? (editing ? t('Editing', '编辑') : t('Replying to ', '回复 ') + parent.nick) : '';
     $('.dc-editor .dc-submit').textContent = edit ? t('Save edit', '保存修改') : reply ? t('Reply', '回复') : t('Post comment', '发表评论');
-    if (edit) input.value = edit.orig;
+    if (edit) input.value = edit.orig.slice(topicPrefix(edit.orig).length);
     if (parent) focusEditor();
   }
   function focusEditor() {
@@ -117,25 +121,37 @@ function mountDiscussion() {
     target(null);
   };
 
-  function chooseExercise(block) {
+  const exercises = new Map();
+  function chooseExercise(block, initial = false) {
+    if (!initial) {
+      history.replaceState(history.state, '', block ? '#discuss-' + block.id : '#comments');
+      root.scrollIntoView({ block: 'start' });
+    }
+    if (exercise === block) return;
+    if (edit) input.value = '';
+    target(null);
     exercise = block;
     topic.hidden = !block;
     if (block) {
       topic.querySelector('strong').textContent = block.querySelector('strong').textContent.trim();
       topic.querySelector('a').href = '#' + block.id;
-      if (edit) input.value = '';
-      target(null);
-      root.scrollIntoView({ block: 'start' });
     }
+    if (!initial) loadComments();
   }
   topic.querySelector('button').onclick = () => chooseExercise(null);
   for (const block of document.querySelectorAll('.article-entry .re1nl-math-exercise[id]')) {
     const heading = block.querySelector('.re1nl-math-heading');
     if (!heading || !/^[\w-]+$/.test(block.id)) continue;
+    exercises.set('#discuss-' + block.id, block);
     heading.querySelector('.dc-discuss')?.remove();
     heading.append(button('dc-discuss', t('Discuss', '讨论这题'), () => chooseExercise(block)));
-    if (location.hash === '#discuss-' + block.id) chooseExercise(block);
   }
+  chooseExercise(exercises.get(location.hash), true);
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#comments' || exercises.has(location.hash)) {
+      chooseExercise(exercises.get(location.hash));
+    }
+  }, { signal });
 
   function resetSession() {
     session = null;
@@ -159,10 +175,11 @@ function mountDiscussion() {
     codeStep(false);
     const profile = $('.dc-profile strong');
     profile.replaceChildren();
-    if (user.avatar) {
+    if (user.avatar && !preview) {
       const avatar = document.createElement('img');
+      avatar.alt = '';
+      avatar.onerror = () => avatar.remove();
       avatar.src = user.avatar;
-      avatar.alt = user.name;
       avatar.className = 'dc-profile-avatar';
       avatar.referrerPolicy = 'no-referrer';
       profile.append(avatar);
@@ -294,6 +311,11 @@ function mountDiscussion() {
       FORBID_TAGS: ['style', 'form', 'button', 'input', 'textarea', 'select', 'iframe', 'video', 'audio'],
       FORBID_ATTR: ['style', 'id', 'name'], ALLOW_DATA_ATTR: false,
     }));
+    const reference = contents.querySelector(':scope > p:first-child > a:only-child');
+    if (exercise && reference?.getAttribute('href') === '#' + exercise.id &&
+        reference.parentElement.textContent === reference.textContent && reference.parentElement.nextElementSibling) {
+      reference.parentElement.remove();
+    }
     for (const link of contents.querySelectorAll('a[href]')) {
       if (link.hash && link.origin === location.origin && link.pathname === location.pathname) continue;
       link.target = '_blank';
@@ -341,20 +363,52 @@ function mountDiscussion() {
     return card;
   }
 
+  // Waline stores the original Markdown reference as the first link.
+  // Keep replies with their parent and older, individually tagged replies.
+  function forExercise(comments, key) {
+    const matches = c => /^<p>\s*<a\b[^>]*\bhref="#([\w-]+)"/i.exec(c.comment.trim())?.[1] === key;
+    return comments.flatMap(c => {
+      if (matches(c)) return [c];
+      const children = (c.children || []).filter(matches);
+      return children.length ? [{ ...c, children }] : [];
+    });
+  }
+
   async function loadComments(next = 1) {
     const id = ++requestId;
-    const query = new URLSearchParams({ path, sortBy: $('.dc-sort select').value, page: next, pageSize: 10 });
+    const key = exercise?.id;
+    const query = new URLSearchParams({ path, sortBy: $('.dc-sort select').value, page: next, pageSize: key ? 50 : 10 });
     more.disabled = true;
+    if (next === 1) {
+      more.hidden = true;
+      $('.dc-count').textContent = '';
+      list.replaceChildren(create('p', 'dc-empty', t('Loading comments…', '正在加载评论…')));
+    }
     try {
       const [data, purifier] = await Promise.all([request('/api/comment?' + query), purify]);
       if (signal.aborted || id !== requestId) return;
+      let rows = data.data;
+      let count = data.count;
+      if (key) {
+        rows = forExercise(rows, key);
+        // A topic may start beyond the first page of the article.
+        for (let n = 2; n <= data.totalPages; n++) {
+          query.set('page', n);
+          const batch = await request('/api/comment?' + query);
+          if (signal.aborted || id !== requestId) return;
+          rows.push(...forExercise(batch.data, key));
+        }
+        count = rows.reduce((total, row) => total + 1 + (row.children?.length || 0), 0);
+      }
       page = next;
-      $('.dc-count').textContent = data.count;
+      $('.dc-count').textContent = count;
       for (const count of document.querySelectorAll('.waline-comment-count')) count.textContent = data.count;
       if (page === 1) list.replaceChildren();
-      if (!data.count) list.append(create('p', 'dc-empty', t('No comments yet. Ask a question or share another solution.', '还没有评论。可以来提问，或分享另一种解法。')));
-      for (const c of data.data) list.append(commentNode(c, purifier));
-      more.hidden = page >= data.totalPages;
+      if (!count) list.append(create('p', 'dc-empty', key
+        ? t('No comments on this exercise yet. Where did you get stuck?', '这道题还没有讨论。你在哪一步遇到了困难？')
+        : t('No comments yet. Ask a question or share another solution.', '还没有评论。可以来提问，或分享另一种解法。')));
+      for (const c of rows) list.append(commentNode(c, purifier));
+      more.hidden = Boolean(key) || page >= data.totalPages;
     } catch (e) {
       if (signal.aborted || id !== requestId) return;
       if (next === 1) list.replaceChildren(button('dc-retry', t('Unable to load comments. Retry', '评论加载失败，点击重试'), () => loadComments()));
@@ -371,7 +425,7 @@ function mountDiscussion() {
     submit.disabled = true;
     notify();
     try {
-      let comment = input.value.trim();
+      let comment = (edit ? topicPrefix(edit.orig) : '') + input.value.trim();
       if (exercise && !edit) {
         const title = topic.querySelector('strong').textContent.replace(/[\[\]\\]/g, '\\$&');
         comment = '[' + title + '](#' + exercise.id + ')\n\n' + comment;
@@ -382,7 +436,6 @@ function mountDiscussion() {
         : await request('/api/comment', data);
       input.value = '';
       target(null);
-      chooseExercise(null);
       $('.dc-sort select').value = 'insertedAt_desc';
       notify(saved.status === 'approved' ? t('Posted.', '已发布。') : t('Submitted for review. Only you and the moderator can see it.', '已提交审核，仅你和管理员可见。'));
       await loadComments();

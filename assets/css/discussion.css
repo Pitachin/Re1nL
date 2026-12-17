@@ -82,9 +82,11 @@ html[data-theme="dark"] #comments.discussion {
   font-size: .9em;
   margin-top: .8rem;
 }
-.dc-topic strong { flex: 1 1 150px; color: var(--ink); }
+.dc-topic strong { flex: 1 1 150px; color: var(--ink); overflow-wrap: anywhere; }
 #comments .dc-topic a, #comments .dc-content a, .dc-profile button, .dc-sent button { color: var(--accent); }
-.dc-topic button { font-size: 20px; line-height: 1; }
+.discussion .dc-topic button { border-inline-start: 1px solid var(--line); padding-inline-start: .8rem; }
+.dc-topic :is(a, button) { display: inline-flex; align-items: center; min-height: 36px; }
+.re1nl-math-exercise[id] { scroll-margin-top: 5rem; }
 .article-entry .re1nl-math-exercise .re1nl-math-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: .5rem; }
 .article-entry button.dc-discuss { margin-inline-start: auto; color: var(--red-1); font-size: .85em; font-weight: 500; }
 .article-entry button.dc-discuss:hover { text-decoration: underline; }
@@ -174,9 +176,11 @@ html[data-theme="dark"] #comments.discussion {
   .dc-login, .dc-fields { align-items: stretch; flex-direction: column; }
   .dc-message { grid-template-columns: 30px minmax(0, 1fr); gap: .62rem; }
   .dc-tools button { min-height: 38px; }
+  .dc-tools { gap: .2rem .6rem; }
   .dc-topic { gap: .45rem; }
   .dc-topic svg { display: none; }
-  .dc-topic strong { flex-basis: 105px; }
+  .dc-topic strong { flex-basis: 100%; }
+  .dc-topic button { margin-inline-start: auto; }
   .dc-message .dc-message { margin-left: -14px; }
 }
 .dc-profile strong {

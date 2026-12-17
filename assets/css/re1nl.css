@@ -167,6 +167,8 @@ body:has(.re1nl-lab-page) #header {
     #sidebar .re1nl-home-profile .sidebar-description {
         align-self: start;
         margin: 0;
+        font-size: 0.82rem;
+        text-wrap: pretty;
     }
 
     #sidebar:has(.re1nl-home-profile) .sidebar-state {
@@ -204,7 +206,15 @@ body:has(.re1nl-lab-page) #header {
 
 @media (max-width: 767px) {
     body:has(.re1nl-home-feed) #header {
-        height: clamp(172px, 23vh, 205px);
+        height: clamp(165px, 21svh, 195px);
+    }
+
+    body:has(.re1nl-home-feed) #header-title {
+        bottom: 1.25rem;
+    }
+
+    body:has(.re1nl-home-feed) #header-title h1 {
+        font-size: 2.2rem;
     }
 }
 
@@ -386,6 +396,14 @@ body:has(.re1nl-home-feed) #content {
 }
 
 @media (max-width: 767px) {
+    .re1nl-home-feature {
+        reading-flow: grid-rows;
+    }
+
+    .re1nl-home-note {
+        grid-row: 1;
+    }
+
     .re1nl-home-note a:has(> img) {
         position: relative;
         display: block;
@@ -397,9 +415,40 @@ body:has(.re1nl-home-feed) #content {
         inset: 0 0 0 auto;
         width: clamp(75px, 28vw, 125px);
         height: 100%;
+        object-position: 60% 45%;
+    }
+
+    .re1nl-home-note p {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        font-size: .9rem;
+    }
+
+    .re1nl-home-lab button {
+        min-height: 42px;
+    }
+
+    .re1nl-home-lab-actions {
+        margin-block: .5rem;
     }
 
     .re1nl-home-feed .post-cover { height: 116px; }
+}
+
+@media (max-width: 365px) {
+    #sidebar:has(.re1nl-home-profile) .sidebar-wrap {
+        padding: .6rem;
+    }
+
+    #sidebar .re1nl-home-profile .sidebar-description {
+        font-size: .75rem;
+    }
+
+    .re1nl-home-note-body { padding: .85rem; }
+    .re1nl-home-note h2 { font-size: 1.1rem; }
+    .re1nl-home-lab button { padding-inline: .45rem; }
 }
 
 #main .katex-display {
@@ -715,10 +764,15 @@ body:has(.re1nl-home-feed) #content {
 
 .re1nl-volume-lab dl:not([hidden]) {
     display: grid;
-    grid-template-columns: auto 1fr;
+    grid-template-columns: auto minmax(0, 1fr);
     gap: 0.25rem 0.7rem;
     margin-top: 0.5rem;
     font-variant-numeric: tabular-nums;
+}
+
+.re1nl-volume-lab dd {
+    margin: 0;
+    overflow-wrap: anywhere;
 }
 
 .re1nl-lab-page .re1nl-volume-lab:not([hidden]) {
@@ -739,6 +793,48 @@ body:has(.re1nl-home-feed) #content {
 
 .re1nl-lab-page .re1nl-volume-lab dl {
     flex-basis: 100%;
+}
+
+@media (max-width: 540px) {
+    .re1nl-volume-lab:not([hidden]),
+    .re1nl-lab-page .re1nl-volume-lab:not([hidden]) {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .75rem;
+    }
+
+    .re1nl-volume-lab label {
+        min-width: 0;
+        margin: 0;
+    }
+
+    .re1nl-volume-lab :is(input, select) {
+        box-sizing: border-box;
+        width: 100%;
+        min-width: 0;
+        min-height: 42px;
+        font-size: 16px;
+    }
+
+    .re1nl-volume-lab :is(button, dl) {
+        grid-column: 1 / -1;
+        min-height: 42px;
+    }
+
+    .re1nl-volume-lab dl:not([hidden]) {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .re1nl-volume-lab dt {
+        font-size: .85rem;
+        margin-top: .35rem;
+    }
+
+    .re1nl-volume-lab dd {
+        color: var(--color-link);
+        font-weight: 600;
+    }
 }
 
 #searchResults p {

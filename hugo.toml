@@ -27,6 +27,9 @@ max_width = '1350px'
 [params.sidebar]
 position = 'left'
 
+[params.home_categories]
+enable = true
+
 [params.social]
 github = 'https://github.com/Pitachin'
 twitter = 'https://x.com/@f_citrus2077'
@@ -143,9 +146,10 @@ weight = 80
 source = 'static'
 target = 'static'
 
+# Match the locale Reimu uses so Hugo merges the project's Chinese strings.
 [[module.mounts]]
-source = 'themes/reimu/i18n/zh-CN.yml'
-target = 'i18n/zh.yml'
+source = 'i18n/zh.toml'
+target = 'i18n/zh-CN.toml'
 
 [[module.mounts]]
 source = 'i18n'
@@ -174,13 +178,6 @@ contact = '联系作者申请授权'
 [languages.zh.params.comment]
 title = '留言'
 
-[languages.zh.params.home_categories]
-enable = true
-content = [
-  { categories = '数学分析', cover = 'images/banner.webp' },
-  { categories = '机器学习', cover = 'posts/gaussian-integral-to-euclidean-ball/snow.png' },
-]
-
 [languages.en]
 title = 'Re1nL'
 label = 'English'
@@ -190,13 +187,6 @@ weight = 1
 [languages.en.params]
 description = '紅い月が、今宵も美しい。'
 subtitle = 'The world opens itself before those with noble hearts.'
-
-[languages.en.params.home_categories]
-enable = true
-content = [
-  { categories = 'Analysis', cover = 'images/banner.webp' },
-  { categories = 'Machine Learning', cover = 'posts/gaussian-integral-to-euclidean-ball/snow.png'}
-  ]
 
 [markup.goldmark.renderHooks.image]
 useEmbedded = 'fallback'

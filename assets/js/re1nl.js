@@ -215,6 +215,31 @@ function unitBallVolume(dimensions) {
     return volume;
 }
 
+// All three views describe the same draw. Keep the hit count, including zero,
+// so a page or language change never performs a second random experiment.
+const experimentKey = 're1nl:unit-ball';
+let experiment;
+
+function restoreExperiment(dimensions, samples) {
+    if (experiment) return experiment;
+    try {
+        const saved = JSON.parse(sessionStorage.getItem(experimentKey));
+        if (Number.isInteger(saved?.dimensions) && saved.dimensions >= 1 && saved.dimensions <= 12 &&
+            [2000, 20000, 100000].includes(saved.samples) &&
+            (saved.hits == null || (Number.isInteger(saved.hits) && saved.hits >= 0 && saved.hits <= saved.samples))) {
+            experiment = saved;
+            return experiment;
+        }
+    } catch { /* The in-memory state still works during PJAX navigation. */ }
+    saveExperiment(dimensions, samples);
+    return experiment;
+}
+
+function saveExperiment(dimensions, samples, hits = null) {
+    experiment = { dimensions, samples, hits };
+    try { sessionStorage.setItem(experimentKey, JSON.stringify(experiment)); } catch {}
+}
+
 function initializeHomeLab(signal) {
     const lab = document.querySelector('.re1nl-home-lab');
     if (!lab) return;
@@ -222,32 +247,47 @@ function initializeHomeLab(signal) {
     const format = new Intl.NumberFormat(document.documentElement.lang || undefined, { style: 'percent', maximumFractionDigits: 2 });
     const countFormat = new Intl.NumberFormat(document.documentElement.lang || undefined);
     const controls = lab.querySelector('[data-home-lab-controls]');
-    const choices = [...lab.querySelectorAll('[data-dimensions]')];
+    const options = lab.querySelector('.re1nl-dimensions');
+    const sample = lab.querySelector('[data-home-sample]');
     const rateLabel = lab.querySelector('[data-home-hit-rate]');
     const bar = lab.querySelector('[data-home-hit-bar]');
     const sampleResult = lab.querySelector('[data-home-sample-result]');
     const hitCount = lab.querySelector('[data-home-hit-count]');
-    const samples = 2000;
-    let dimensions = Number(choices.find(choice => choice.getAttribute('aria-pressed') === 'true').dataset.dimensions);
+    const { dimensions, samples } = restoreExperiment(2, 2000);
+    if (!options.querySelector(`[data-dimensions="${dimensions}"]`)) {
+        const extra = document.createElement('button');
+        extra.type = 'button';
+        extra.dataset.dimensions = String(dimensions);
+        extra.textContent = `${dimensions}D`;
+        options.append(extra);
+    }
+    sample.textContent = sample.dataset.homeSample.replace('%s', countFormat.format(samples));
+    const choices = options.querySelectorAll('[data-dimensions]');
 
     function showRate() {
+        const { dimensions, hits } = experiment;
+        for (const choice of choices) {
+            choice.setAttribute('aria-pressed', String(Number(choice.dataset.dimensions) === dimensions));
+        }
         const rate = unitBallVolume(dimensions) / 2 ** dimensions;
         rateLabel.textContent = format.format(rate);
         bar.style.width = `${rate * 100}%`;
-        sampleResult.hidden = true;
+        sampleResult.hidden = hits == null;
+        hitCount.textContent = hits == null ? '' : `${countFormat.format(hits)} / ${countFormat.format(samples)}`;
     }
 
     for (const choice of choices) {
         choice.addEventListener('click', () => {
-            dimensions = Number(choice.dataset.dimensions);
-            for (const button of choices) button.setAttribute('aria-pressed', String(button === choice));
+            const selected = Number(choice.dataset.dimensions);
+            if (selected === experiment.dimensions) return;
+            saveExperiment(selected, samples);
             showRate();
         }, { signal });
     }
-    lab.querySelector('[data-home-sample]').addEventListener('click', () => {
-        const hits = sampleUnitBall(dimensions, samples);
-        hitCount.textContent = `${countFormat.format(hits)} / ${countFormat.format(samples)}`;
-        sampleResult.hidden = false;
+    sample.addEventListener('click', () => {
+        const n = experiment.dimensions;
+        saveExperiment(n, samples, sampleUnitBall(n, samples));
+        showRate();
     }, { signal });
     showRate();
     controls.hidden = false;
@@ -256,12 +296,15 @@ function initializeHomeLab(signal) {
 function initializeLabs(signal) {
     for (const lab of document.querySelectorAll('.re1nl-volume-lab')) {
         const format = new Intl.NumberFormat(document.documentElement.lang || undefined, { maximumSignificantDigits: 6 });
-        lab.hidden = false;
-        lab.addEventListener('submit', event => {
-            event.preventDefault();
-            const dimensions = lab.elements.dimensions.valueAsNumber;
-            const samples = Number(lab.elements.samples.value);
-            const hits = sampleUnitBall(dimensions, samples);
+        const { dimensions: dimensionField, samples: sampleField } = lab.elements;
+        const saved = restoreExperiment(dimensionField.valueAsNumber, Number(sampleField.value));
+        dimensionField.value = saved.dimensions;
+        sampleField.value = saved.samples;
+        const output = lab.querySelector('dl');
+
+        function render({ dimensions, samples, hits }) {
+            output.hidden = hits == null;
+            if (output.hidden) return;
             const cubeVolume = 2 ** dimensions;
             const p = hits / samples;
             const z = 1.96;
@@ -279,7 +322,21 @@ function initializeLabs(signal) {
             for (const [name, value] of Object.entries(results)) {
                 lab.querySelector(`[data-result="${name}"]`).textContent = value;
             }
-            lab.querySelector('dl').hidden = false;
+        }
+
+        render(saved);
+        lab.hidden = false;
+        lab.addEventListener('input', () => {
+            output.hidden = true;
+            if (!dimensionField.validity.valid) return;
+            saveExperiment(dimensionField.valueAsNumber, Number(sampleField.value));
+        }, { signal });
+        lab.addEventListener('submit', event => {
+            event.preventDefault();
+            const dimensions = dimensionField.valueAsNumber;
+            const samples = Number(sampleField.value);
+            saveExperiment(dimensions, samples, sampleUnitBall(dimensions, samples));
+            render(experiment);
         }, { signal });
     }
 }

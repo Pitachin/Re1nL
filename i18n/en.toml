@@ -41,7 +41,7 @@ other = 'What happens to a ball in 10 dimensions?'
 [re1nl_home_lab_description]
 other = 'Pick a random point in a cube. What are the odds it lands inside the ball?'
 [re1nl_home_sample]
-other = 'Sample 2,000 points'
+other = 'Sample %s points'
 [re1nl_home_hit_rate]
 other = 'theoretical hit rate'
 [re1nl_home_full_experiment]

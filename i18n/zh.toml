@@ -41,7 +41,7 @@ other = '到了 10 维，球还占多大？'
 [re1nl_home_lab_description]
 other = '在立方体里随机挑一点，它落在内切球里的概率有多大？'
 [re1nl_home_sample]
-other = '随机取 2,000 个点'
+other = '随机取 %s 个点'
 [re1nl_home_hit_rate]
 other = '理论命中率'
 [re1nl_home_full_experiment]
