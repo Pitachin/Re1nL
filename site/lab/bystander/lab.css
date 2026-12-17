@@ -1,28 +1,25 @@
 :root {
   color-scheme: light;
-  --ink: #24343d;
-  --muted: #52636a;
-  --accent: #aa4745;
-  --accent-light: #f8ebe7;
-  --paper: #fffefa;
-  --background: #f6f5ef;
-  --line: #deded4;
+  --ink: #152f36;
+  --muted: #54696e;
+  --accent: #006e5e;
+  --accent-light: #e4f1eb;
+  --paper: #ffffff;
+  --background: #f5f7f3;
+  --line: #dce4df;
   --teal: #176d62;
-  --blue: #41659b;
+  --blue: #345fa4;
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", sans-serif;
   line-height: 1.55;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; background: var(--background); color: var(--ink); }
-.container { width: min(1120px, calc(100% - 42px)); margin: 0 auto; }
-.top { border-bottom: 1px solid var(--line); background: var(--paper); }
-.brand { display: flex; align-items: center; gap: 22px; height: 60px; }
+.container { width: min(1210px, calc(100% - 42px)); margin: 0 auto; }
 a { color: var(--accent); text-underline-offset: 4px; }
-.brand a { text-decoration: none; color: var(--muted); font-size: 14px; }
-.brand .wordmark { font: 700 24px Georgia, serif; color: var(--ink); }
-.wordmark span { color: var(--accent); }
-.intro { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 25px 0 21px; }
+.back-link { display: inline-block; margin-top: 14px; color: var(--muted); font-size: 13px; text-decoration: none; }
+.back-link:hover { color: var(--accent); }
+.intro { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 13px 0 20px; }
 h1, h2, h3, p { margin: 0; }
 h1 { font: 700 clamp(28px, 4vw, 43px)/1.2 "Songti SC", "Georgia", serif; letter-spacing: -.025em; }
 .intro p { margin-top: 10px; color: var(--muted); }
@@ -30,6 +27,7 @@ h1 { font: 700 clamp(28px, 4vw, 43px)/1.2 "Songti SC", "Georgia", serif; letter-
 .characters img { width: 67px; height: 70px; object-fit: contain; }
 .characters img:nth-child(2) { width: 53px; }
 .characters img:last-child { mix-blend-mode: multiply; }
+.tabs button { white-space: nowrap; }
 .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
 button, input, select { font: inherit; }
 button { cursor: pointer; }
@@ -99,6 +97,7 @@ footer { padding: 12px 0 25px; }
   .brand { height: 49px; }
   .intro { gap: 10px; align-items: flex-start; }
   .intro p { font-size: 13px; }
+  .tabs button { flex: 1; padding-inline: 6px; }
   .characters { gap: 3px; }
   .characters img { width: 39px; height: 48px; }
   .characters img:nth-child(2) { display: none; }
