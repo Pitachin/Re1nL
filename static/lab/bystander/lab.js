@@ -6,14 +6,35 @@ const results = Object.fromEntries(labIds.map((lab) => [lab, select(lab + "Resul
 let worker;
 let activeJob;
 
-for (const lab of labIds) {
+const tabs = ["relay", ...labIds];
+
+function showExperiment(lab) {
+  const dialog = select("info");
+  if (lab !== "relay" && dialog.open) {
+    dialog.close();
+  }
+  for (const name of tabs) {
+    select(name).hidden = name !== lab;
+    select(name + "Tab").setAttribute("aria-pressed", String(name === lab));
+  }
+  select(lab).dispatchEvent(new Event("experiment:show"));
+}
+
+function showFromHash() {
+  const requested = location.hash.slice(1);
+  showExperiment(tabs.includes(requested) ? requested : "relay");
+}
+
+for (const lab of tabs) {
   select(lab + "Tab").addEventListener("click", () => {
-    for (const name of labIds) {
-      select(name).hidden = name !== lab;
-      select(name + "Tab").setAttribute("aria-pressed", String(name === lab));
+    if (location.hash !== "#" + lab) {
+      history.pushState(null, "", "#" + lab);
     }
+    showExperiment(lab);
   });
 }
+window.addEventListener("hashchange", showFromHash);
+showFromHash();
 for (const output of document.querySelectorAll("output[for]")) {
   const input = select(output.htmlFor.value);
   const show = () => {
@@ -23,7 +44,7 @@ for (const output of document.querySelectorAll("output[for]")) {
   input.addEventListener("input", show);
   show();
 }
-for (const button of document.querySelectorAll("[data-preset]")) {
+for (const button of forms.conflict.querySelectorAll("[data-preset]")) {
   button.addEventListener("click", () => {
     const [clarify, attack] = button.dataset.preset.split(",");
     for (const [id, value] of [["pClarify", clarify], ["pAttack", attack]]) {

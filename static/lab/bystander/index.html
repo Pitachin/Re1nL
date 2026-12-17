@@ -3,20 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="用《看客何以训练众生》的两份 Python 实验，观察看客如何改变回击和公开的概率。">
-<title>看客实验 · Re1nL</title>
-<link rel="icon" href="/favicon.ico">
-<link rel="stylesheet" href="./lab.css">
-<script src="./lab.js" defer></script>
+<meta name="description" content="用《看客何以训练众生》的三个实验，观察看客怎样转述、改变回击和公开的概率。">
+<title>看客何以训练众生 · 交互实验</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./lab.css?v=2">
+<link rel="stylesheet" href="./relay.css">
+<script type="module" src="./lab.js?v=2"></script>
+<script type="module" src="./relay.js"></script>
 </head>
 <body>
-<header class="top"><div class="container brand">
-  <a href="/" class="wordmark">Re1nL<span>.</span></a>
-  <a href="/zh/lab/">交互实验室</a>
-</div></header>
 <main class="container">
+<a class="back-link" href="/zh/lab/">‹ 返回交互实验室</a>
 <section class="intro">
-  <div><h1>看客何以训练众生</h1><p>给同一句话换一群看客，看看当事人会学到什么。</p></div>
+  <div><h1>看客何以训练众生</h1><p>转述改变对方看见什么，点赞改变当事人学到什么。</p></div>
   <div class="characters" aria-label="主张方、看客与回应方">
     <img src="./C.svg" alt="芒果天线的主张方">
     <img src="./B.svg" alt="看客">
@@ -24,10 +23,71 @@
   </div>
 </section>
 <nav class="tabs" aria-label="实验选择">
-  <button type="button" id="conflictTab" aria-pressed="true" aria-controls="conflict">吵架实验</button>
+  <button type="button" id="relayTab" aria-pressed="true" aria-controls="relay">看客传话</button>
+  <button type="button" id="conflictTab" aria-pressed="false" aria-controls="conflict">吵架实验</button>
   <button type="button" id="accountsTab" aria-pressed="false" aria-controls="accounts">记账实验</button>
 </nav>
-<section id="conflict" class="experiment" aria-labelledby="conflictTitle">
+
+<section id="relay" class="relay-panel" aria-labelledby="relayTitle">
+  <header class="section-title relay-title paper">
+    <div>
+      <h2 id="relayTitle">看客转述了哪一句？</h2>
+      <p>双方只通过看客收到彼此的消息。传话和点赞可以分别设置。</p>
+    </div>
+    <div class="relay-actions">
+      <a class="link" href="./source/06_看客传话.py" download>下载 Python 源码</a>
+      <button type="button" id="about" class="link">模型说明</button>
+      <button type="button" id="reset" class="link">重置</button>
+      <button type="button" id="check" class="badge"><span class="ok"></span><span id="checkstatus">检验传话路径</span></button>
+    </div>
+  </header>
+<div class="grid">
+<section class="paper board">
+<div class="split boardhead"><h2>试发一条</h2><div class="flex"><div class="seg" data-control="author" role="group" aria-label="选择试发方向"><button data-v="0">C 发帖</button><button data-v="1">R 发帖</button></div><button class="primary play" id="play"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l13-8z"/></svg>传一次</button></div></div>
+<div class="stage" id="stage"><div id="network" class="net">
+<div class="node" id="sender"></div>
+<div class="wire"><div class="rail" id="original"><span id="originLabel">原帖</span><i></i></div><div class="rail back" id="feedback"><span id="like"></span><i></i></div></div>
+<div class="node" id="crowd"><div class="sprite"><img class="peer back" alt="" src="./B.svg"><img class="peer back rt" alt="" src="./B.svg"><img class="peer" alt="看客" src="./B.svg"></div><div class="role aud">看客</div><small>16 人</small></div>
+<div class="wire"><div id="delivery" class="rail"><span id="sent"></span><i></i></div></div>
+<div class="node" id="reader"></div>
+</div></div>
+<div class="msgs">
+<div class="msg"><div class="split msghead"><b id="msg1">原帖</b><select class="action" id="action" aria-label="试发内容"><option value="2">事实 + 回击</option><option value="1">只发事实</option><option value="0">保持沉默</option></select></div><div id="src"></div></div>
+<div class="msg"><div class="split msghead"><b id="msg2">实际收到</b><small id="count"></small></div><div id="dst" aria-live="polite"></div></div>
+</div>
+<div class="effect"><div class="delta"><span class="mini">发帖方社会奖励</span><strong id="social"></strong></div><p id="insight"></p></div>
+<div class="forecast"><div><b id="nextTitle"></b>　<small id="nextCount"></small></div><div id="projection"></div></div>
+</section>
+<aside class="paper side">
+<div class="split sidetitle"><h2>看客的选择</h2><button id="cut" class="sublink">双向断开</button></div>
+<div class="rules" id="routes"></div>
+<div class="controlsbody">
+<div class="split divider"><h3>点赞规则</h3><div class="seg mode" data-control="mode" role="group" aria-label="看客模式"><button data-v="fixed">固定概率</button><button data-v="learned">看客也学习</button></div></div>
+<div class="sliders">
+<label class="control fixed"><span class="split">只发事实时的获赞率<output id="pfOut"></output></span><input type="range" min="0" max="100" step="5" id="pf" aria-label="只发事实时的获赞率"></label>
+<label class="control fixed"><span class="split">含回击时的获赞率<output id="paOut"></output></span><input type="range" min="0" max="100" step="5" id="pa" aria-label="含回击时的获赞率"></label>
+<label class="control learned" hidden><span class="split">看客点赞成本 q<output id="qOut"></output></span><input type="range" min="0" max="100" step="5" id="q" aria-label="点赞成本"></label>
+<p class="hint learned" hidden>看客分别学习给事实帖、回击帖点赞的收益。愿意点赞的概率由训练得出。</p>
+<label class="control"><span class="split">当事人对掌声的权重 λ<output id="lamOut"></output></span><input type="range" min="0" max="150" step="5" id="lam" aria-label="掌声权重"></label>
+</div></div>
+<div class="presets"><button data-preset="0">只赞不传</button><button data-preset="1">只传不赞</button><button data-preset="2">只传回击</button></div>
+<p class="hint">试发只查询学到的策略。调整看客规则会重新训练模型。</p></aside>
+</div>
+<section class="lower paper" id="results">
+<div class="split lowerhead"><div><h2>学了 600 局以后，还会回击吗？</h2><p class="hint" id="runstatus" aria-live="polite"></p></div>
+<div class="cluster"><div class="seg mode" data-control="metric" role="group" aria-label="训练趋势指标"><button data-v="attack">回击率</button><button data-v="posts">发言率</button></div><button class="link" id="csv"><svg viewBox="0 0 24 24"><path d="M12 3v12M8 11l4 4 4-4M4 16v4h16v-4"/></svg>导出 CSV</button></div></div>
+<div class="statsgrid"><div>
+<div class="split"><b id="chartname">训练中的回击率</b><div class="flex legend"><span class="claim"><i class="key"></i>Claimant</span><span class="resp"><i class="key"></i>Respondent</span></div></div>
+<div class="chart" id="chart"><svg id="trends" role="img" aria-label="每二十局的训练趋势"></svg><div class="tip" id="tip" hidden></div></div>
+<div class="split"><small>每 20 局合并统计，包含随机探索</small><small>训练局数 →</small></div></div>
+<div class="chartAside"><h3 id="evalname">冻结策略后的回击率</h3><div class="stat"><div><small>Claimant</small><strong class="claim" id="cv"></strong></div><div><small>Respondent</small><strong class="resp" id="rv"></strong></div></div>
+<div id="rows"></div><p id="why"></p></div></div>
+<details id="trace"><summary>查看一局完整记录 · 第 1 组的首次评估</summary><p class="hint">每轮先各自读信，再同步行动。点赞立即给作者，传话下一轮才到对面。以下是训练后的真实模拟轨迹，和上方试发分开。</p><div class="scroll"><table><thead><tr><th>轮</th><th>C 收到</th><th>C 行动</th><th>C 赞数</th><th>C 得分</th><th>R 收到</th><th>R 行动</th><th>R 赞数</th><th>R 得分</th></tr></thead><tbody id="log"></tbody></table></div></details>
+</section>
+<div class="split footer"><div>模拟实验 · 未使用真人数据。没有消息时，也允许当事人自主发帖。</div><div class="flex"><label>随机种子 <input id="seed" class="seedinput" type="number" min="0" max="999999" step="1" value="42"></label><button class="sublink" id="rerun">换个种子 ↻</button></div></div>
+<dialog id="info"><div class="split"><h2 id="dhead"></h2><button aria-label="关闭" id="close" class="x">×</button></div><div id="dbody"></div></dialog>
+</section>
+<section id="conflict" class="experiment" aria-labelledby="conflictTitle" hidden>
   <header class="section-title"><h2 id="conflictTitle">掌声能让一场争执拖多久？</h2>
     <a href="./source/1_吵架实验.py" download>下载 Python 源码</a></header>
   <div class="grid">
@@ -111,8 +171,8 @@
     </section>
   </div>
 </section>
-<footer>模拟中的行为和反馈来自程序。选择「运行实验」后，浏览器会加载 Python 运行环境。</footer>
-<noscript><p>开启 JavaScript 后，可以直接在浏览器运行两份 Python 实验。</p></noscript>
+<footer>实验使用模拟数据。吵架和记账实验首次运行时会加载 Python。</footer>
+<noscript><p>开启 JavaScript 后即可运行交互实验。</p></noscript>
 </main>
 </body>
 </html>
