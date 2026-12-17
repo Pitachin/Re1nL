@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="用《看客何以训练众生》的两份 Python 实验，观察看客如何改变回击和公开的概率。">
+<title>看客实验 · Re1nL</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="./lab.css">
+<script src="./lab.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="container brand">
+  <a href="/" class="wordmark">Re1nL<span>.</span></a>
+  <a href="/zh/lab/">交互实验室</a>
+</div></header>
+<main class="container">
+<section class="intro">
+  <div><h1>看客何以训练众生</h1><p>给同一句话换一群看客，看看当事人会学到什么。</p></div>
+  <div class="characters" aria-label="主张方、看客与回应方">
+    <img src="./C.svg" alt="芒果天线的主张方">
+    <img src="./B.svg" alt="看客">
+    <img src="./R.png" alt="拿着试卷和咖啡的回应方">
+  </div>
+</section>
+<nav class="tabs" aria-label="实验选择">
+  <button type="button" id="conflictTab" aria-pressed="true" aria-controls="conflict">吵架实验</button>
+  <button type="button" id="accountsTab" aria-pressed="false" aria-controls="accounts">记账实验</button>
+</nav>
+<section id="conflict" class="experiment" aria-labelledby="conflictTitle">
+  <header class="section-title"><h2 id="conflictTitle">掌声能让一场争执拖多久？</h2>
+    <a href="./source/1_吵架实验.py" download>下载 Python 源码</a></header>
+  <div class="grid">
+    <form class="controls" id="conflictForm">
+      <fieldset><legend>看客怎么点赞</legend>
+        <label for="audienceMode" class="select-row">规则<select id="audienceMode" name="mode"><option value="fixed">固定概率</option><option value="learned">看客也学习</option></select></label>
+        <div id="fixedOptions">
+          <div class="presets" aria-label="预设点赞规则">
+          <button type="button" data-preset="0.4,0.4">一视同仁</button><button type="button" data-preset="0.7,0.1">鼓励澄清</button><button type="button" data-preset="0.1,0.7">鼓励回击</button>
+          </div>
+          <label class="slider"><span>给澄清点赞 <output for="pClarify" data-percent></output></span><input id="pClarify" name="clarify" type="range" min="0" max="1" step=".05" value=".3"></label>
+          <label class="slider"><span>给回击点赞 <output for="pAttack" data-percent></output></span><input id="pAttack" name="attack" type="range" min="0" max="1" step=".05" value=".5"></label>
+          <label class="check"><input name="together" type="checkbox"> 全体看客给同一票</label>
+        </div>
+        <div id="learnedOptions" hidden>
+          <label class="slider"><span>表态成本 <output for="likeCost"></output></span><input id="likeCost" name="cost" type="range" min="0" max=".9" step=".05" value=".4" disabled></label>
+          <label class="slider"><span>回击额外收益 <output for="drama"></output></span><input id="drama" name="drama" type="range" min="0" max=".5" step=".05" value=".3" disabled></label>
+        </div>
+        <label for="audience" class="select-row">看客人数<select id="audience" name="audience"><option value="1">1 人</option><option value="4">4 人</option><option value="16" selected>16 人</option><option value="64">64 人</option></select></label>
+      </fieldset>
+      <details><summary>其他实验参数</summary>
+        <label class="slider" id="misread"><span>看客认错发言类型 <output for="wrong" data-percent></output></span><input id="wrong" name="wrong" type="range" min="0" max=".5" step=".05" value="0"></label>
+        <label class="slider"><span>Claimant 的掌声权重 <output for="careC"></output></span><input id="careC" name="claimant" type="range" min="0" max="1.5" step=".05" value=".8"></label>
+        <label class="slider"><span>Respondent 的掌声权重 <output for="careR"></output></span><input id="careR" name="respondent" type="range" min="0" max="1.5" step=".05" value=".8"></label>
+        <label for="gamma" class="select-row">折扣因子<select id="gamma" name="discount"><option value=".85">0.85</option><option value=".95">0.95</option></select></label>
+        <label class="slider"><span>每轮机会成本 <output for="outside"></output></span><input id="outside" name="outside" type="range" min="0" max=".3" step=".01" value="0"></label>
+      </details>
+      <label for="pairs" class="select-row">训练规模<select id="pairs" name="pairs"><option value="8" selected>8 对 · 快跑</option><option value="16">16 对</option><option value="64">64 对 · 完整</option></select></label>
+      <div class="actions"><button class="run" type="submit">运行实验</button><button class="stop" type="button" hidden>停止</button></div>
+      <p class="status" role="status">每对训练 1,600 局，再评估 256 局。</p>
+    </form>
+    <div class="result" id="conflictResult">
+      <div class="stamp">Python 参考结果</div>
+      <div class="metrics">
+        <div><span>平均争执轮数</span><strong data-value="rounds">—</strong></div>
+        <div><span>散场率</span><strong data-value="end">—</strong></div>
+        <div><span>双方回击率</span><strong data-value="attack">—</strong></div>
+      </div>
+      <h3>每对当事人的平均争执轮数</h3>
+      <div class="plot" id="conflictPlot"></div>
+      <p class="detail">每个点是一对独立训练的当事人。争执强度归零算散场，每局最多 24 轮。</p>
+    </div>
+  </div>
+</section>
+<section id="accounts" class="experiment" aria-labelledby="accountsTitle" hidden>
+  <header class="section-title"><h2 id="accountsTitle">什么样的支持会让人下次先公开？</h2>
+    <a href="./source/2_记账实验.py" download>下载 Python 源码</a></header>
+  <div class="grid">
+    <form class="controls" id="accountsForm">
+      <fieldset><legend>朋友什么时候支持</legend>
+        <label class="choice"><input type="radio" name="style" value="放假"> 从不表态</label>
+        <label class="choice"><input type="radio" name="style" value="只赞公开" checked> 只赞公开</label>
+        <label class="choice"><input type="radio" name="style" value="在哪儿说都陪"> 私下诉说也支持</label>
+        <label class="choice"><input type="radio" name="style" value="先问再赞"> 先问再赞</label>
+        <p class="detail">条件符合时，朋友有九成概率给支持。真假分别记账。</p>
+      </fieldset>
+      <label for="people" class="select-row">模拟人数<select id="people" name="people"><option value="400" selected>400 人 · 快跑</option><option value="1000">1,000 人</option><option value="4000">4,000 人 · 完整</option></select></label>
+      <label for="events" class="select-row">每人经历的矛盾<select id="events" name="events"><option value="50">50 件</option><option value="100">100 件</option><option value="200" selected>200 件</option></select></label>
+      <div class="actions"><button class="run" type="submit">运行实验</button><button class="stop" type="button" hidden>停止</button></div>
+      <p class="status" role="status">每种规则从同一个随机种子开始。</p>
+    </form>
+    <div class="result" id="accountsResult">
+      <div class="stamp">Python 参考结果</div>
+      <div class="metrics">
+        <div><span>初次公开概率</span><strong data-value="initial">—</strong></div>
+        <div><span>末次 · 事属实</span><strong data-value="true">—</strong></div>
+        <div><span>末次 · 事不属实</span><strong data-value="false">—</strong></div>
+      </div>
+      <h3>每件事发生时，选择公开的概率</h3>
+      <div class="plot" id="accountsPlot"></div>
+      <div class="legend"><span>实线 · 事属实</span><span>虚线 · 事不属实</span></div>
+    </div>
+  </div>
+  <div class="examples">
+    <section><h3>一个赞怎样记账</h3>
+      <button type="button" id="toggleCredit" class="secondary" aria-pressed="false">私下诉说也给赞</button>
+      <p id="balances" aria-live="polite"></p>
+    </section>
+    <section><h3>同一个赞有什么短期和长期作用？</h3>
+      <p id="shortTerm"></p><p id="longTerm"></p>
+    </section>
+  </div>
+</section>
+<footer>模拟中的行为和反馈来自程序。选择「运行实验」后，浏览器会加载 Python 运行环境。</footer>
+<noscript><p>开启 JavaScript 后，可以直接在浏览器运行两份 Python 实验。</p></noscript>
+</main>
+</body>
+</html>
