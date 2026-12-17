@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Simulate two agents that exchange messages through bystanders.
 
-python3 06_看客传话.py
-python3 06_看客传话.py --cr 0 --rc 3            # 只断开 C 到 R
-python3 06_看客传话.py --mode learned --q 0.4  # 看客也学怎样点赞
-python3 06_看客传话.py --test
+python3 传话.py
+python3 传话.py --cr 0 --rc 3            # Disable relay from C to R only
+python3 传话.py --mode learned --q 0.4  # Let the audience learn which posts to like
+python3 传话.py --test
 """
 import argparse
 import json

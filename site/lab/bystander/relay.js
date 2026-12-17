@@ -133,7 +133,7 @@ $('about').onclick=()=>modal('实验 06 · 看客传话',`<h3>试发和训练分
 <h3>奖励与学习</h3><code>本轮得分 = λ × 获赞人数 / 16 − 发言成本 − 沉默损失</code><p>沉默、事实帖和含回击帖分别花费 0、0.08 和 0.25。若读到了回击却选择沉默，再扣 0.24。惩罚是一个模型假设。试发区只显示社会奖励这一项。</p>
 <p>每轮同时选择，再经过看客，在下一轮收件。双方按自己的观测执行独立 Q 学习。学习率 0.1，折扣 0.85，训练中随机探索从 20% 降到 2%。固定 12 轮，不按共同冲突强度提前停止。</p>
 <h3>看客也学习</h3><p>每位看客按来源和原帖类型分开记账。点赞时按「0.5 × 其余人点赞比例 + 0.3 × 是否含回击 − 成本 q」更新点赞估值，学习率 0.1。不点赞的基准为 0。评估冻结所有估值，平局时随机选择。</p>
-<h3>读数与复现</h3><p>回击率是含回击行动占全部评估轮次的比例，发言率还计入只发事实。每组固定评估 48 局。CSV 导出 16 组的回击率，传话编码 0 不传，1 只传事实，2 只传回击，3 全文。以下命令可在配套 Python 文件所在目录复现当前参数。</p><code>python3 06_看客传话.py --cr ${config.cr} --rc ${config.rc} --mode ${config.mode} --pf ${config.pf} --pa ${config.pa} --lam ${config.lam} --q ${config.q} --seed ${config.seed}</code>`);
+<h3>读数与复现</h3><p>回击率是含回击行动占全部评估轮次的比例，发言率还计入只发事实。每组固定评估 48 局。CSV 导出 16 组的回击率，传话编码 0 不传，1 只传事实，2 只传回击，3 全文。以下命令可在配套 Python 文件所在目录复现当前参数。</p><code>python3 传话.py --cr ${config.cr} --rc ${config.rc} --mode ${config.mode} --pf ${config.pf} --pa ${config.pa} --lam ${config.lam} --q ${config.q} --seed ${config.seed}</code>`);
 sync();compute();tests=checkCut();$('checkstatus').textContent=tests.every(x=>x.pass)?'断线检验  4/4':'检查信道';
 window.addEventListener('resize',plot);
 root.addEventListener('experiment:show',plot);

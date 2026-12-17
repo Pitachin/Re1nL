@@ -8,8 +8,8 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="./lab.css?v=2">
 <link rel="stylesheet" href="./relay.css">
-<script type="module" src="./lab.js?v=2"></script>
-<script type="module" src="./relay.js"></script>
+<script type="module" src="./lab.js?v=3"></script>
+<script type="module" src="./relay.js?v=3"></script>
 </head>
 <body>
 <main class="container">
@@ -35,7 +35,7 @@
       <p>双方只通过看客收到彼此的消息。传话和点赞可以分别设置。</p>
     </div>
     <div class="relay-actions">
-      <a class="link" href="./source/06_看客传话.py" download>下载 Python 源码</a>
+      <a class="link" href="./source/传话.py" download>下载 Python 源码</a>
       <button type="button" id="about" class="link">模型说明</button>
       <button type="button" id="reset" class="link">重置</button>
       <button type="button" id="check" class="badge"><span class="ok"></span><span id="checkstatus">检验传话路径</span></button>
@@ -89,7 +89,7 @@
 </section>
 <section id="conflict" class="experiment" aria-labelledby="conflictTitle" hidden>
   <header class="section-title"><h2 id="conflictTitle">掌声能让一场争执拖多久？</h2>
-    <a href="./source/1_吵架实验.py" download>下载 Python 源码</a></header>
+    <a href="./source/吵架.py" download>下载 Python 源码</a></header>
   <div class="grid">
     <form class="controls" id="conflictForm">
       <fieldset><legend>看客怎么点赞</legend>
@@ -134,7 +134,7 @@
 </section>
 <section id="accounts" class="experiment" aria-labelledby="accountsTitle" hidden>
   <header class="section-title"><h2 id="accountsTitle">什么样的支持会让人下次先公开？</h2>
-    <a href="./source/2_记账实验.py" download>下载 Python 源码</a></header>
+    <a href="./source/记账.py" download>下载 Python 源码</a></header>
   <div class="grid">
     <form class="controls" id="accountsForm">
       <fieldset><legend>朋友什么时候支持</legend>

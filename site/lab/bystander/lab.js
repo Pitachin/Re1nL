@@ -196,7 +196,9 @@ function run(lab) {
   const status = forms[lab].querySelector(".status");
   status.textContent = worker ? "准备运行 Python…" : "正在加载 Python，首次运行可能稍慢…";
   try {
-    worker ??= new Worker("./worker.js");
+    const workerUrl = new URL("./worker.js", import.meta.url);
+    workerUrl.search = new URL(import.meta.url).search;
+    worker ??= new Worker(workerUrl);
     worker.onmessage = ({data}) => {
       if (!activeJob) return;
       if (data.state === "running") {
