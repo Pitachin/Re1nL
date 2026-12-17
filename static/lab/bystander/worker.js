@@ -1,5 +1,5 @@
 const runtimeUrl = "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/";
-const sourceFiles = ["1_吵架实验.py", "2_记账实验.py", "web_adapter.py"];
+const sourceFiles = ["吵架.py", "记账.py", "web_adapter.py"];
 let ready;
 
 async function loadPython() {
@@ -8,6 +8,7 @@ async function loadPython() {
   interpreter.FS.mkdir("/experiments");
   await Promise.all(sourceFiles.map(async (name) => {
     const file = new URL("source/" + encodeURIComponent(name), self.location.href);
+    file.search = self.location.search;
     const response = await fetch(file);
     if (!response.ok) {
       throw new Error("Could not load " + name);

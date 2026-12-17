@@ -13,8 +13,8 @@ def load_module(name: str, filename: str):
     return module
 
 
-conflict = load_module("conflict", "1_吵架实验.py")
-accounts = load_module("accounts", "2_记账实验.py")
+conflict = load_module("conflict", "吵架.py")
+accounts = load_module("accounts", "记账.py")
 
 
 def run_conflict(options: dict) -> dict:
