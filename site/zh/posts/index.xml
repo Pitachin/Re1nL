@@ -15,7 +15,7 @@
   <p class="ink-lab-link"><a href="/lab/bystander/">配套交互实验 →</a></p>
 </aside>
         
-        <hr><p>本文2026-12-17首发于<a href='https://re1nl.com/'>Re1nL</a>，最后修改于2026-12-17</p>]]></description><category>随笔</category></item><item><title>用罗尔定理证明拉格朗日中值定理（test）</title><link>https://re1nl.com/zh/posts/mean-value-theorem/</link><pubDate>Wed, 02 Dec 2026 00:00:00 -0500</pubDate><guid>https://re1nl.com/zh/posts/mean-value-theorem/</guid><description>
+        <hr><p>本文2026-12-17首发于<a href='https://re1nl.com/'>Re1nL</a>，最后修改于2026-12-17</p>]]></description><category>学术写作</category></item><item><title>用罗尔定理证明拉格朗日中值定理（test）</title><link>https://re1nl.com/zh/posts/mean-value-theorem/</link><pubDate>Wed, 02 Dec 2026 00:00:00 -0500</pubDate><guid>https://re1nl.com/zh/posts/mean-value-theorem/</guid><description>
 <![CDATA[<h1>用罗尔定理证明拉格朗日中值定理（test）</h1><p>作者：Re1nL（）</p>
         
           <p>从曲线上两点连一条割线。拉格朗日中值定理说明，只要函数在这段区间上连续且内部可导，曲线中间就至少有一处切线与割线平行。</p>
