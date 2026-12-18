@@ -1,18 +1,16 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>学术写作 on Re1nL</title><link>https://re1nl.com/zh/categories/%E5%AD%A6%E6%9C%AF%E5%86%99%E4%BD%9C/</link><description>Recent content from Re1nL</description><generator>Hugo</generator><language>zh-CN</language><copyright>© Re1nL。原创文章保留所有权利。</copyright><lastBuildDate>Thu, 17 Dec 2026 19:50:14 -0500</lastBuildDate><atom:link href="https://re1nl.com/zh/categories/%E5%AD%A6%E6%9C%AF%E5%86%99%E4%BD%9C/index.xml" rel="self" type="application/rss+xml"/><item><title>看客何以训练众生</title><link>https://re1nl.com/zh/posts/how-bystanders-train-the-crowd/</link><pubDate>Thu, 17 Dec 2026 19:50:14 -0500</pubDate><guid>https://re1nl.com/zh/posts/how-bystanders-train-the-crowd/</guid><description>
 <![CDATA[<h1>看客何以训练众生</h1><p>作者：Re1nL（）</p>
         
-          <aside class="re1nl-ink-origin" aria-label="原创及发布记录">
-  <p class="ink-origin-label"><strong>原创 · Re1nL</strong></p>
-  <p>本文为原创作品，2026 年 12 月 17 日上午发布于本人的微信公众号，现同步至个人博客存档。原文的创作与协作署名见文末。原创内容保留所有权利。</p>
-  <details>
-    <summary>原文存档记录</summary>
-    <p>博客存档日期 2026-12-17 19:50 EST</p>
-    
-      <p>原始稿件 SHA-256 <code>a084f7921bbd30a3a5aeeb80abdfa42324714ca4e0a57c447c2527894b972c34</code></p>
-    
-  </details>
+          <div class="re1nl-ink-intro">
   <p class="ink-reading-time">本文约 16,824 字，完整阅读约需 34 分钟。</p>
   <p class="ink-lab-link"><a href="/lab/bystander/">配套交互实验 →</a></p>
-</aside>
+</div>
+
+<h2 id="00-摘要">
+<a class="header-anchor" href="#00-%e6%91%98%e8%a6%81"></a>
+00 摘要
+</h2><blockquote>
+<p>本文致力于发现一种颇为节约人力的社会分工。甲乙二人负责吵架，其他人负责告诉他们哪一次吵得好。后一项工作可以用社媒点赞、当面支持、保持沉默或者两头安慰来完成，从业者大多不曾察觉自己已经上岗。本文先用信息论清点他们的产出：同一张截图转述十遍，事实增量为零，掌声增量为十份；越铁的朋友，他的赞越不能当证据。再搭建一个多智能体强化学习场景，让两个当事人和十六位看客一起学习。没有人教看客偏爱争吵，但只要表态几乎不花费成本，争执就常常拖到程序强制下班，因为散场以后无处领赞。另一项模拟显示，支持还会记错账：如果朋友只在当事人公开时出现，经历两百件矛盾以后，他选择公开的概率是 58.5%，而没有人鼓掌时只有 6.2%。倘若朋友点赞前先问一句真假，不属实的那部分便留在 6.2%，属实的一点没有吃亏。以上数字全部来自程序，没有一位真人参加。文章最后检查了笔者本人，结果并不太理想。</p>
+</blockquote>
         
         <hr><p>本文2026-12-17首发于<a href='https://re1nl.com/'>Re1nL</a>，最后修改于2026-12-17</p>]]></description><category>学术写作</category></item></channel></rss>
