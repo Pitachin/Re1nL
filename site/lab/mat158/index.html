@@ -113,13 +113,13 @@ nav{position:sticky;top:10px}
 @media (max-width:880px){.backlab span{display:none}.backlab{font-size:13px}.backlab img{width:21px;height:21px}}
 @media (max-width:590px){.backlab{order:0}.meta{display:block;order:1;font-size:12px}.find{order:2}.top{gap:10px}.jump,.ref,.chip,.rel,.textbtn{min-height:40px}.rel{line-height:1.55}}
 @media (max-width:365px){.backlab img{display:none}.brand{gap:7px}.brand h1,.brand span{font-size:16px}.jump{font-size:12px}}
-</style>
+.top{flex-wrap:wrap}.tile,.jump,.rel span,.tagname{min-width:0;overflow-wrap:anywhere}.tile strong{line-height:1.25;text-wrap:balance}.jump{text-align:left}.rel span:last-child{white-space:normal}.tile.big strong{font-size:clamp(12px,1vw,14px)}@media(max-width:460px){.backlab img,.brand svg{display:none}.brand h1,.brand span{font-size:15px}.top{gap:8px}}</style>
 </head>
 <body>
 <header><div class="top">
 <button class="brand" data-view="all" aria-label="返回课程总图"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 33Q20 2 36 7M5 17Q22 38 36 7M8 25L31 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><g fill="currentColor"><circle cx="8" cy="25" r="3.2"/><circle cx="31" cy="11" r="3.2"/><circle cx="19.5" cy="18" r="2"/></g></svg><span>MAT158</span><h1>知识图谱</h1></button>
 <div class="meta">34 讲　/　195 页　/　64 个知识点</div>
-<a class="backlab" href="/zh/lab/" aria-label="返回 Re1nL 交互实验室"><img src="/favicon-bocchi.png" width="24" height="24" alt="">Re1nL<span> / 交互实验室</span> ↗</a>
+<a class="backlab" id="language" href="https://re1nl.com/lab/mat158/en/">English</a><a class="backlab" href="/zh/lab/" aria-label="返回 Re1nL 交互实验室"><img src="/favicon-bocchi.png" width="24" height="24" alt="">Re1nL<span> / 交互实验室</span> ↗</a>
 <label class="find"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8.5" cy="8.5" r="6.3"/><path d="m13 13 5 5"/></svg><input id="find" type="search" aria-label="检索知识点和讲次" placeholder="搜概念、英文缩写或讲次" autocomplete="off"><kbd>/</kbd></label>
 </div></header>
 <noscript>请启用 JavaScript 查看证明图和专题索引。</noscript>
@@ -300,5 +300,9 @@ window.addEventListener('resize',()=>{if(!onSmall())document.body.classList.remo
 window.addEventListener('hashchange',route);
 route();document.fonts.ready.then(draw);
 </script>
-</body>
+<script>
+const langLink=document.getElementById('language'),baseLink=langLink.href;
+function syncLang(){langLink.href=baseLink+location.hash}
+syncLang();addEventListener('hashchange',syncLang);for(const e of ['click','input','keydown','popstate'])addEventListener(e,()=>queueMicrotask(syncLang));
+</script></body>
 </html>
